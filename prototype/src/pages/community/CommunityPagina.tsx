@@ -6,10 +6,34 @@
  */
 import { Heading } from '@nl-design-system-candidate/heading-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Badge } from '../../components/Badge/Badge';
 import { ZijmenuPagina } from '../../components/Zijmenu/Zijmenu';
 import { communityMenu } from '../../content/community';
+import { useHuidigPad } from '../../navigatie';
+import { onthoudBezoek } from './laatstBekeken';
+
+/** Iconen voor het zijmenu (keuze Isabella). Alleen versiering: de naam staat altijd in de link. */
+const lijn = (inhoud: ReactNode) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {inhoud}
+  </svg>
+);
+const menuIconen: Record<string, ReactNode> = {
+  // Home: een huisje
+  '/community': lijn(<><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></>),
+  // Vergaderondersteuning: twee tekstwolkjes (overleg)
+  '/community/vergaderingen': lijn(<><path d="M4 5h11v8H8l-4 3V5z" /><path d="M15 9h5v10l-3-2.5h-6v-3.5" /></>),
+  // Stand van zaken steden: gebouwen
+  '/community/steden': lijn(<><path d="M3 21h18" /><path d="M5 21V8l6-3v16" /><path d="M11 21V10l8 3v8" /><path d="M8 11v.01M8 14v.01M8 17v.01M15 15v.01M15 18v.01" /></>),
+  // Roadmap & backlog: een route met twee punten
+  '/community/roadmap': lijn(<><circle cx="6" cy="18" r="2" /><circle cx="18" cy="6" r="2" /><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7" /></>),
+  // Initiatieven: een lampje (idee)
+  '/community/initiatieven': lijn(<><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" /></>),
+  // Account: een poppetje
+  '/community/account': lijn(<><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></>),
+};
+const menuItems = communityMenu.items.map((item) => ({ ...item, icoon: menuIconen[item.href] }));
 import './community.css';
 
 type CommunityPaginaProps = {
@@ -19,23 +43,35 @@ type CommunityPaginaProps = {
   onderdeel?: string;
   /** Label "Voorbeeld" naast de titel */
   voorbeeld?: boolean;
+  /** Eigen kop in plaats van de gewone titel en intro (alleen de homepage, keuze Isabella). Moet zelf een h1 bevatten. */
+  held?: ReactNode;
   children: ReactNode;
 };
 
-export function CommunityPagina({ titel, tekst, onderdeel = communityMenu.titel, voorbeeld, children }: CommunityPaginaProps) {
+export function CommunityPagina({ titel, tekst, onderdeel = communityMenu.titel, voorbeeld, held, children }: CommunityPaginaProps) {
+  const pad = useHuidigPad();
+  // Onthoud deze pagina voor "Laatst bekeken" op Home (keuze Isabella)
+  useEffect(() => {
+    onthoudBezoek({ href: pad, titel, onderdeel });
+  }, [pad, titel, onderdeel]);
+
   return (
-    <ZijmenuPagina titel={communityMenu.titel} items={communityMenu.items} variant="app">
-      <p className="mijninkomen-bovenkop mijninkomen-bovenkop--groen">{onderdeel}</p>
-      <Heading level={1}>
-        {titel}
-        {voorbeeld && (
-          <>
-            {' '}
-            <Badge soort="voorbeeld">Voorbeeld</Badge>
-          </>
-        )}
-      </Heading>
-      <Paragraph purpose="lead">{tekst}</Paragraph>
+    <ZijmenuPagina titel={communityMenu.titel} items={menuItems} variant="app" inklapbaar>
+      {held ?? (
+        <>
+          <p className="mijninkomen-bovenkop mijninkomen-bovenkop--groen">{onderdeel}</p>
+          <Heading level={1}>
+            {titel}
+            {voorbeeld && (
+              <>
+                {' '}
+                <Badge soort="voorbeeld">Voorbeeld</Badge>
+              </>
+            )}
+          </Heading>
+          <Paragraph purpose="lead">{tekst}</Paragraph>
+        </>
+      )}
       {children}
     </ZijmenuPagina>
   );

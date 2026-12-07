@@ -16,7 +16,7 @@
 import { Heading } from '@nl-design-system-candidate/heading-react/css';
 import { Link } from '@nl-design-system-candidate/link-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
-import heroAfbeelding from '../assets/home-netwerk.png';
+import heroFoto from '../assets/home-samenwerken.jpg';
 import { Badge } from '../components/Badge/Badge';
 import { Icon } from '../components/Icon/Icon';
 import { KnopLink } from '../components/KnopLink/KnopLink';
@@ -32,9 +32,15 @@ export function Home() {
   return (
     <>
       {/* 1. WAT IS MIJNINKOMEN */}
-      <section className="mijninkomen-hero" aria-labelledby="hero-titel">
+      {/* Keuze Isabella: een foto van mensen die samenwerken, over de hele breedte.
+          De tekst staat links op een effen lichtgroen vlak, zodat het contrast altijd goed is. */}
+      <section className="mijninkomen-hero mijninkomen-hero--foto" aria-labelledby="hero-titel">
+        <div className="mijninkomen-hero__foto">
+          {/* Decoratie, daarom een lege alt */}
+          <img src={heroFoto} alt="" width={1774} height={887} />
+        </div>
         <div className="mijninkomen-container mijninkomen-hero__inner">
-          <div>
+          <div className="mijninkomen-hero__tekst">
             <p className="mijninkomen-bovenkop mijninkomen-bovenkop--groen">{wat.bovenkop}</p>
             <Heading level={1} id="hero-titel">{wat.titel}</Heading>
             <Paragraph purpose="lead">{wat.tekst[0]}</Paragraph>
@@ -45,11 +51,6 @@ export function Home() {
                 {doorklikken.meerWeten}
               </KnopLink>
             </div>
-          </div>
-          <div className="mijninkomen-hero__beeld">
-            {/* Illustratie van verbonden gemeenten (gemaakt met ChatGPT, zie
-                AI-verantwoording). Decoratie, daarom een lege alt. */}
-            <img src={heroAfbeelding} alt="" width={1000} height={674} />
           </div>
         </div>
       </section>

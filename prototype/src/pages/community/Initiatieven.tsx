@@ -1,15 +1,21 @@
 /**
- * NIVEAU 2 › Initiatieven & innovaties
+ * NIVEAU 2 › Initiatieven
  * Een aparte backlog voor nieuwe ideeën, los van de vaste roadmap.
- * Vier eigen pagina's (keuze Isabella: elk subkopje uit het zijmenu een eigen pagina):
+ * Drie eigen pagina's (keuze Isabella: elk subkopje uit het zijmenu een eigen pagina):
  * - Ingediende initiatieven (/community/initiatieven)
  * - Zo beoordelen we (/community/initiatieven/beoordeling): stappen en criteria
  * - Initiatief indienen (/community/initiatieven/indienen)
- * - Initiatief bijwerken (/community/initiatieven/bijwerken), door de indiener
- *   via een link in een e-mail (feedback Vincent)
+ * Bijwerken (feedback Vincent: de indiener werkt zijn initiatief zelf bij) doe je direct in het
+ * overzicht. Keuze Isabella:
+ * - knop met potlood, helemaal rechts, net als bij Account;
+ * - alleen bij initiatieven die je zelf hebt ingediend (de aparte pagina Initiatief bijwerken is weg);
+ * - bij een afgewezen initiatief lees je met de knop "Lees waarom" (ook helemaal rechts) het hele bericht.
+ * Beide openen onder de rij van het initiatief; de focus gaat erheen en na Sluiten terug naar de knop.
  */
 import { Heading } from '@nl-design-system-candidate/heading-react/css';
+import { Button } from '@nl-design-system-candidate/button-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Badge } from '../../components/Badge/Badge';
 import { Formulier, type Veld } from '../../components/Formulier/Formulier';
 import { beoordelingStappen, criteria, ingediend, initiatieven } from '../../content/community';
@@ -34,16 +40,8 @@ const velden: Veld[] = [
   { naam: 'link', label: 'Link naar meer informatie', omschrijving: 'Bijvoorbeeld een GitHub-repository of projectpagina.', soort: 'tekst', verplicht: false },
 ];
 
-// Bijwerken door de indiener (feedback Vincent). Voorbeeldvragen.
+// Bijwerken door de indiener (feedback Vincent), direct in het overzicht. Voorbeeldvragen.
 const bijwerkVelden: Veld[] = [
-  {
-    naam: 'welk',
-    label: 'Welk initiatief wil je bijwerken?',
-    soort: 'keuzelijst',
-    kies: 'Kies je initiatief',
-    opties: ingediend.map((i) => ({ waarde: i.naam, label: i.naam })),
-    fout: 'Kies het initiatief dat je wilt bijwerken.',
-  },
   {
     naam: 'stand',
     label: 'Hoe ver is het initiatief nu?',
@@ -61,12 +59,74 @@ const bijwerkVelden: Veld[] = [
   { naam: 'contact', label: 'Is er een nieuwe contactpersoon? Vul dan het e-mailadres in.', soort: 'email', verplicht: false },
 ];
 
+/** Klein potlood-icoon, hetzelfde als bij Account (alleen versiering, de knop heeft zelf tekst) */
+const Potlood = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 20h4L19 9l-4-4L4 16v4z" />
+    <path d="M14 6l4 4" />
+  </svg>
+);
+
+/** Klein bericht-icoon voor "Lees waarom" (alleen versiering) */
+const Bericht = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 5h16v11H9l-5 4V5z" />
+    <path d="M8 9h8M8 12h5" />
+  </svg>
+);
+
+/** Wat er onder een rij open staat: het bijwerk-formulier of het bericht van de afwijzing */
+type Open = { naam: string; soort: 'bijwerken' | 'afwijzing' } | null;
+
 /** Ingediende initiatieven met hun beoordeling */
 export function InitiatievenOverzicht() {
+  const gebruiker = useGebruiker();
+  const [open, setOpen] = useState<Open>(null);
+  // Vinkje "Alleen mijn initiatieven" (keuze Isabella)
+  const [alleenMijn, setAlleenMijn] = useState(false);
+  const lijst = ingediend.filter((i) => !alleenMijn || i.indiener === gebruiker.naam);
+  const paneelRef = useRef<HTMLDivElement>(null);
+  const knoppen = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  // Als er iets opengaat, gaat de focus erheen (dan hoor je met een schermlezer meteen wat er staat)
+  useEffect(() => {
+    // preventScroll: anders schuift de brede tabel opzij en valt de linkerkant weg
+    if (open) paneelRef.current?.focus({ preventScroll: true });
+  }, [open]);
+
+  function wissel(naam: string, soort: 'bijwerken' | 'afwijzing') {
+    setOpen(open?.naam === naam && open.soort === soort ? null : { naam, soort });
+  }
+
+  function sluit() {
+    const sleutel = open ? `${open.naam}-${open.soort}` : '';
+    setOpen(null);
+    // Focus terug naar de knop waarmee je het opende
+    requestAnimationFrame(() => knoppen.current[sleutel]?.focus());
+  }
+
   return (
     <CommunityPagina onderdeel={initiatieven.titel} titel={initiatieven.backlogTitel} tekst={initiatieven.tekst}>
+      <div className="mijninkomen-filters">
+        <div className="mijninkomen-filters__vinkje">
+          <input
+            id="i-mijn"
+            type="checkbox"
+            checked={alleenMijn}
+            onChange={(e) => {
+              setAlleenMijn(e.target.checked);
+              setOpen(null);
+            }}
+          />
+          <label htmlFor="i-mijn">{initiatieven.alleenMijn}</label>
+        </div>
+      </div>
+      {/* aria-live: schermlezers horen hoeveel initiatieven er nu staan */}
+      <p className="mijninkomen-filters__aantal" aria-live="polite">
+        {lijst.length === 1 ? '1 initiatief' : `${lijst.length} initiatieven`}
+      </p>
       <TabelVak label={initiatieven.backlogTitel}>
-        <table className="mijninkomen-tabel">
+        <table className="mijninkomen-tabel mijninkomen-tabel--initiatieven">
           <thead>
             <tr>
               <th scope="col">Initiatief</th>
@@ -74,26 +134,108 @@ export function InitiatievenOverzicht() {
               <th scope="col">Ingediend op</th>
               <th scope="col">Laatst bijgewerkt</th>
               <th scope="col">Beoordeling</th>
+              <th scope="col"><span className="mijninkomen-visually-hidden">Bijwerken</span></th>
             </tr>
           </thead>
           <tbody>
-            {ingediend.map((i) => (
-              <tr key={i.naam}>
-                <th scope="row">{i.naam}</th>
-                <td>{i.door}</td>
-                <td><Datum iso={i.datum} /></td>
-                <td><Datum iso={i.bijgewerkt} /></td>
-                <td>
-                  <Badge soort="status">{i.status}</Badge>
-                  {i.toelichting && (
-                    <>
-                      <br />
-                      <span className="mijninkomen-tabel__klein">{i.toelichting}</span>
-                    </>
+            {lijst.map((i) => {
+              const isOpen = open?.naam === i.naam;
+              // Alleen je eigen initiatief kun je bijwerken (keuze Isabella)
+              const vanMij = i.indiener === gebruiker.naam;
+              const paneelId = `init-${i.datum}`;
+              return (
+                <Fragment key={i.naam}>
+                  <tr>
+                    <th scope="row">{i.naam}</th>
+                    <td>
+                      {i.door}
+                      {vanMij && (
+                        <>
+                          <br />
+                          <span className="mijninkomen-tabel__klein">{initiatieven.jij}</span>
+                        </>
+                      )}
+                    </td>
+                    <td><Datum iso={i.datum} /></td>
+                    <td><Datum iso={i.bijgewerkt} /></td>
+                    <td>
+                      <Badge soort="status">{i.status}</Badge>
+                      {i.toelichting && (
+                        <>
+                          <br />
+                          <span className="mijninkomen-tabel__klein">{i.toelichting}</span>
+                        </>
+                      )}
+                    </td>
+                    {/* Helemaal rechts: "Lees waarom" bij een afwijzing, of bijwerken met een potlood
+                        (alleen bij je eigen initiatief, keuze Isabella) */}
+                    <td className="mijninkomen-init-bijwerken">
+                      {i.afwijzing && (
+                        <Button
+                          ref={(el: HTMLButtonElement | null) => {
+                            knoppen.current[`${i.naam}-afwijzing`] = el;
+                          }}
+                          purpose="subtle"
+                          iconStart={<Bericht />}
+                          aria-expanded={isOpen}
+                          aria-controls={paneelId}
+                          onClick={() => wissel(i.naam, 'afwijzing')}
+                        >
+                          {initiatieven.afwijzingKnop}
+                          <span className="mijninkomen-visually-hidden">: {i.naam}</span>
+                        </Button>
+                      )}
+                      {vanMij && !i.afwijzing && (
+                        <Button
+                          ref={(el: HTMLButtonElement | null) => {
+                            knoppen.current[`${i.naam}-bijwerken`] = el;
+                          }}
+                          purpose="subtle"
+                          iconStart={<Potlood />}
+                          aria-expanded={isOpen}
+                          aria-controls={paneelId}
+                          onClick={() => wissel(i.naam, 'bijwerken')}
+                        >
+                          {initiatieven.bijwerkenKnopKort}
+                          <span className="mijninkomen-visually-hidden">: {i.naam}</span>
+                        </Button>
+                      )}
+                    </td>
+                  </tr>
+                  {isOpen && (
+                    <tr className="mijninkomen-init-open">
+                      <td colSpan={6}>
+                        <div id={paneelId} ref={paneelRef} tabIndex={-1} className="mijninkomen-init-paneel" aria-labelledby={`${paneelId}-kop`}>
+                          {open?.soort === 'afwijzing' && i.afwijzing ? (
+                            <>
+                              <Heading level={2} appearance="level-4" id={`${paneelId}-kop`}>
+                                Waarom is "{i.naam}" afgewezen?
+                              </Heading>
+                              <p className="mijninkomen-tabel__klein">
+                                Bericht van {i.afwijzing.van}, <Datum iso={i.afwijzing.datum} />
+                              </p>
+                              {i.afwijzing.tekst.map((t) => (
+                                <Paragraph key={t}>{t}</Paragraph>
+                              ))}
+                            </>
+                          ) : (
+                            <>
+                              <Heading level={2} appearance="level-4" id={`${paneelId}-kop`}>
+                                "{i.naam}" bijwerken <Badge />
+                              </Heading>
+                              <Formulier velden={bijwerkVelden} knop={initiatieven.bijwerkenKnop} bevestiging={initiatieven.bijwerkenBevestiging} />
+                            </>
+                          )}
+                          <Button purpose="subtle" onClick={sluit}>
+                            {initiatieven.sluiten}
+                          </Button>
+                        </div>
+                      </td>
+                    </tr>
                   )}
-                </td>
-              </tr>
-            ))}
+                </Fragment>
+              );
+            })}
           </tbody>
         </table>
       </TabelVak>
@@ -136,17 +278,6 @@ export function InitiatievenIndienen() {
           Je dient het initiatief in als {gebruiker.naam}, {gebruiker.gemeente === 'Programmateam' ? 'programmateam' : `gemeente ${gebruiker.gemeente}`}.
         </Paragraph>
         <Formulier velden={velden} knop={initiatieven.formulierKnop} bevestiging={initiatieven.bevestiging} />
-      </section>
-    </CommunityPagina>
-  );
-}
-
-/** Je initiatief bijwerken (feedback Vincent): de indiener krijgt hiervoor een link per e-mail */
-export function InitiatievenBijwerken() {
-  return (
-    <CommunityPagina onderdeel={initiatieven.titel} titel={initiatieven.bijwerkenTitel} tekst={initiatieven.bijwerkenTekst} voorbeeld>
-      <section className="mijninkomen-kaart mijninkomen-formulierkaart" aria-label={initiatieven.bijwerkenTitel}>
-        <Formulier velden={bijwerkVelden} knop={initiatieven.bijwerkenKnop} bevestiging={initiatieven.bijwerkenBevestiging} />
       </section>
     </CommunityPagina>
   );

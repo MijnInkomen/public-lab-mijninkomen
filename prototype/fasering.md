@@ -1,6 +1,6 @@
 # Fasering prototype MijnInkomen
 
-Door: Isabella Jansen
+Door Isabella Jansen. Dit is een levend document: ik vul het aan zodra ik een nieuwe stap zet. In de geschiedenis van GitLab is te zien wanneer ik wat heb toegevoegd.
 
 Ik heb een klikbaar prototype gemaakt van de MijnInkomen-website. Het begon met onderzoek en een schets op papier, groeide via drie versies van de openbare site (niveau 1) en staat nu aan het begin van de besloten communityomgeving (niveau 2). Hieronder vertel ik per fase wat ik deed en waarom.
 
@@ -73,6 +73,8 @@ Niveau 2 is het besloten deel voor communityleden. Het onderzoek, het bouwen, he
 Voor de demo werkt de knop Inloggen zonder gegevens, en alle namen zijn verzonnen voorbeelden. Het zijmenu stond eerst in het midden, maar belemmerde het beeld; ik zette het helemaal tegen de linkerkant, zoals in een werkprogramma. Dit is nog het begin: niveau 2 heeft nog genoeg validatie- en goedkeuringsmomenten nodig.
 
 **Bewijs:** document "Website MijnInkomen – niveau 2" van Tess (in Teams), screenshots van mijn prototype van niveau 2, branch feat/prototype-niveau-2 in GitLab.
+
+Hoe niveau 2 daarna verder is gegroeid, houd ik bij in `fasering-niveau-2.md`.
 
 ## Hoe ik werk
 

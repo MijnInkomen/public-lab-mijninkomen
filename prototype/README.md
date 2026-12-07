@@ -6,7 +6,7 @@ Het is bedoeld als voorbeeld voor de echte bouw: de structuur, componenten en hu
 - **Ontwerp** (indeling, kleuren, logica): Isabella
 - **Code**: gebouwd met hulp van AI (Claude), zie `AI-verantwoording.md`
 - **Onderbouwing van de ontwerpkeuzes**: zie `onderbouwing.md`
-- **Fasering (hoe het prototype stap voor stap is ontstaan)**: zie `fasering.md`
+- **Fasering (hoe het prototype stap voor stap is ontstaan)**: zie `fasering.md` (niveau 1) en `fasering-niveau-2.md` (niveau 2)
 - **Sitemap** (welke pagina's er zijn en waarom): zie `sitemap.md`
 - **Werking per onderdeel** (doel, bron van de informatie, gedrag): zie `componenten.md`
 

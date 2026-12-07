@@ -137,3 +137,139 @@
     padding-inline: var(--mijninkomen-space-m);
   }
 }
+
+/* ── Iconen en inklappen (niveau 2, keuze Isabella) ── */
+.mijninkomen-zijmenu a:has(.mijninkomen-zijmenu__icoon) {
+  display: flex;
+  gap: var(--mijninkomen-space-s);
+  align-items: center;
+}
+
+.mijninkomen-zijmenu__icoon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  color: var(--mijninkomen-color-groen);
+}
+
+/* Knop Menu inklappen / uitklappen */
+.mijninkomen-zijmenu__inklappen {
+  display: flex;
+  gap: var(--mijninkomen-space-s);
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: var(--mijninkomen-space-s);
+  padding: var(--mijninkomen-space-s);
+  background: none;
+  border: 0;
+  border-radius: var(--mijninkomen-border-radius);
+  color: var(--mijninkomen-text-subtle-color);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.mijninkomen-zijmenu__inklappen:hover {
+  background-color: var(--mijninkomen-color-groen-licht);
+  color: var(--mijninkomen-color-groen-donker);
+}
+
+.mijninkomen-zijmenu__inklappen:focus-visible {
+  outline: 3px solid var(--mijninkomen-focus-outline-color);
+  outline-offset: 2px;
+}
+
+.mijninkomen-zijmenu-app {
+  transition: grid-template-columns 0.2s ease;
+}
+
+/* Ingeklapt: alleen de iconen (alleen op een groot scherm) */
+@media (min-width: 48.0625rem) {
+  .mijninkomen-zijmenu-app--ingeklapt {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  .mijninkomen-zijmenu-app--ingeklapt .mijninkomen-zijmenu-app__zijkant {
+    position: relative;
+    z-index: 5; /* het labeltje valt over de inhoud heen */
+  }
+
+  .mijninkomen-zijmenu-app--ingeklapt .mijninkomen-zijmenu-app__zijkant .mijninkomen-zijmenu {
+    padding-inline: var(--mijninkomen-space-s);
+  }
+
+  .mijninkomen-zijmenu--ingeklapt a,
+  .mijninkomen-zijmenu--ingeklapt .mijninkomen-zijmenu__inklappen {
+    position: relative;
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .mijninkomen-zijmenu--ingeklapt a {
+    border-left-width: 3px;
+  }
+
+  /* Het label wordt een klein labeltje naast het icoon. Het blijft de tekst van de link,
+     dus schermlezers lezen het altijd voor. */
+  .mijninkomen-zijmenu--ingeklapt .mijninkomen-zijmenu__label {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 0.75rem);
+    transform: translateY(-50%);
+    padding: 0.3rem 0.6rem;
+    background-color: var(--mijninkomen-color-grijs-donker);
+    border-radius: 6px;
+    color: var(--mijninkomen-color-wit);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s ease;
+  }
+
+  /* Klein pijltje naar het icoon */
+  .mijninkomen-zijmenu--ingeklapt .mijninkomen-zijmenu__label::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -5px;
+    transform: translateY(-50%);
+    border-block: 5px solid transparent;
+    border-right: 5px solid var(--mijninkomen-color-grijs-donker);
+  }
+
+  /* Tonen bij muis of toetsenbord; je kunt met de muis óp het labeltje gaan (WCAG 1.4.13) */
+  .mijninkomen-zijmenu--ingeklapt a:hover .mijninkomen-zijmenu__label,
+  .mijninkomen-zijmenu--ingeklapt a:focus-visible .mijninkomen-zijmenu__label,
+  .mijninkomen-zijmenu--ingeklapt .mijninkomen-zijmenu__inklappen:hover .mijninkomen-zijmenu__label,
+  .mijninkomen-zijmenu--ingeklapt .mijninkomen-zijmenu__inklappen:focus-visible .mijninkomen-zijmenu__label {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Na Escape: labeltje weg */
+  .mijninkomen-zijmenu--label-weg .mijninkomen-zijmenu__label {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .mijninkomen-zijmenu--ingeklapt .mijninkomen-zijmenu__apart {
+    margin-inline: var(--mijninkomen-space-xs);
+  }
+}
+
+/* Telefoon: geen inklapknop, het menu staat altijd open boven de inhoud */
+@media (max-width: 48rem) {
+  .mijninkomen-zijmenu__inklappen {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mijninkomen-zijmenu-app,
+  .mijninkomen-zijmenu__label {
+    transition: none;
+  }
+}

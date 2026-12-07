@@ -14,13 +14,27 @@
  * - Klik je op een overleg, dan gaat de focus naar de details eronder.
  * - Op een telefoon kun je de maandtabel opzij scrollen; de week en de dag
  *   staan onder elkaar.
+ *
+ * Agendapunt aandragen (feedback Vincent 24 november: "hoe voer ik zaken op? Vooral agenda"):
+ * - Knop "Agendapunt aandragen" onder de balk, en bij een gekozen overleg "…voor dit overleg".
+ * - Kort formulier: overleg, datum, onderwerp, toelichting, wat je vraagt (informeren, meedenken,
+ *   besluiten) en hoeveel tijd. Het programmateam bereidt de agenda voor (Governance MijnInkomen).
+ * - Je punt staat daarna bij "Jouw agendapunten" en bij het overleg zelf.
+ *
+ * Uiterlijk (keuze Isabella): rustig en overzichtelijk, zoals je dat kent van online agenda's,
+ * maar in de stijl van MijnInkomen. Eén balk bovenaan (Vandaag, pijltjes, periode, filter,
+ * Dag/Week/Maand), lichte lijnen, en elk overleg een eigen kleur. De naam van het overleg
+ * staat er altijd bij, dus de kleur is extra (WCAG 1.4.1).
  */
 import { Button } from '@nl-design-system-candidate/button-react/css';
 import { Heading } from '@nl-design-system-candidate/heading-react/css';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import '../../components/Formulier/Formulier.css';
 import { overlegMomenten, overleggen, type OverlegMoment } from '../../content/community';
+import { Badge } from '../../components/Badge/Badge';
+import { voegAgendapuntToe, useAgendapunten, type Doel } from './agendapunten';
 import { TabelVak } from './CommunityPagina';
+import { useGebruiker } from './gebruiker';
 
 type Weergave = 'dag' | 'week' | 'maand';
 
@@ -44,6 +58,167 @@ const vandaagIso = () => naarIso(new Date());
 /** Eerste letter als hoofdletter: "november 2026" wordt "November 2026" */
 const hoofdletter = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
+/** Pijltjes voor Vorige en Volgende (alleen versiering, de knop heeft verborgen tekst) */
+const Pijl = ({ richting }: { richting: 'links' | 'rechts' }) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={richting === 'links' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
+  </svg>
+);
+
+/** Plusje voor de knop Agendapunt aandragen (alleen versiering) */
+const Plus = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
+const doelen: { doel: Doel; uitleg: string }[] = [
+  { doel: 'Informeren', uitleg: 'Je wilt iets vertellen of laten zien.' },
+  { doel: 'Meedenken', uitleg: 'Je wilt de mening of ideeën van de anderen.' },
+  { doel: 'Besluiten', uitleg: 'Je wilt dat het overleg een besluit neemt.' },
+];
+
+/**
+ * Formulier om een agendapunt aan te dragen (feedback Vincent 24 november).
+ * Volgens de NLDS-richtlijnen: label boven het veld, uitleg onder het label, fout bij het veld.
+ */
+function AgendapuntFormulier({
+  overlegId,
+  datum,
+  klaar,
+}: {
+  overlegId: string;
+  datum?: string;
+  klaar: (melding?: string) => void;
+}) {
+  const gebruiker = useGebruiker();
+  const [overleg, setOverleg] = useState(overlegId);
+  // De eerstvolgende vier keer dat dit overleg is
+  const opties = overlegMomenten(vandaagIso(), plusDagen(vandaagIso(), 120))
+    .filter((m) => m.overleg.id === overleg)
+    .slice(0, 4);
+  const [wanneer, setWanneer] = useState(datum ?? '');
+  const [onderwerp, setOnderwerp] = useState('');
+  const [toelichting, setToelichting] = useState('');
+  const [doel, setDoel] = useState<Doel>('Informeren');
+  const [minuten, setMinuten] = useState('10');
+  const [fout, setFout] = useState('');
+  const kopRef = useRef<HTMLHeadingElement>(null);
+  const onderwerpRef = useRef<HTMLInputElement>(null);
+  const gekozenDatum = opties.some((m) => m.datum === wanneer) ? wanneer : (opties[0]?.datum ?? '');
+
+  useEffect(() => {
+    kopRef.current?.focus();
+  }, []);
+
+  function opslaan(e: FormEvent) {
+    e.preventDefault();
+    if (!onderwerp.trim()) {
+      setFout('Vul het onderwerp in.');
+      onderwerpRef.current?.focus();
+      return;
+    }
+    const o = overleggen.find((x) => x.id === overleg)!;
+    voegAgendapuntToe({
+      overlegId: overleg,
+      datum: gekozenDatum,
+      onderwerp: onderwerp.trim(),
+      toelichting: toelichting.trim(),
+      doel,
+      minuten: Number(minuten),
+      door: gebruiker.naam,
+    });
+    klaar(`Je agendapunt "${onderwerp.trim()}" is aangedragen voor ${o.naam.toLowerCase()} van ${voluit(gekozenDatum)}. Het programmateam laat je weten of het op de agenda komt.`);
+  }
+
+  return (
+    <form className="mijninkomen-agendapunt" onSubmit={opslaan} noValidate aria-labelledby="agendapunt-kop">
+      <h3 id="agendapunt-kop" ref={kopRef} tabIndex={-1} className="mijninkomen-actie-form__kop">
+        Agendapunt aandragen <Badge />
+      </h3>
+      <p className="mijninkomen-formulier__uitleg">
+        Het programmateam maakt de agenda. Draag je punt uiterlijk een week voor het overleg aan. Je hoort of het op de
+        agenda komt.
+      </p>
+      <div className="mijninkomen-agendapunt__twee">
+        <div className="mijninkomen-formulier__veld">
+          <label htmlFor="ap-overleg" className="mijninkomen-formulier__label">Overleg</label>
+          <select id="ap-overleg" className="mijninkomen-formulier__invoer" value={overleg} onChange={(e) => setOverleg(e.target.value)}>
+            {overleggen.map((o) => (
+              <option key={o.id} value={o.id}>{o.naam}</option>
+            ))}
+          </select>
+        </div>
+        <div className="mijninkomen-formulier__veld">
+          <label htmlFor="ap-datum" className="mijninkomen-formulier__label">Datum</label>
+          <select id="ap-datum" className="mijninkomen-formulier__invoer" value={gekozenDatum} onChange={(e) => setWanneer(e.target.value)}>
+            {opties.map((m) => (
+              <option key={m.datum} value={m.datum}>{hoofdletter(voluit(m.datum))}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <div className="mijninkomen-formulier__veld">
+        <label htmlFor="ap-onderwerp" className="mijninkomen-formulier__label">Onderwerp</label>
+        <p id="ap-onderwerp-uitleg" className="mijninkomen-formulier__omschrijving">Kort en duidelijk, bijvoorbeeld: Planning aansluiting Amsterdam.</p>
+        {fout && (
+          <p id="ap-onderwerp-fout" className="mijninkomen-formulier__fout">{fout}</p>
+        )}
+        <input
+          id="ap-onderwerp"
+          ref={onderwerpRef}
+          type="text"
+          className={`mijninkomen-formulier__invoer${fout ? ' mijninkomen-formulier__invoer--fout' : ''}`}
+          value={onderwerp}
+          aria-describedby={`ap-onderwerp-uitleg${fout ? ' ap-onderwerp-fout' : ''}`}
+          aria-invalid={fout ? true : undefined}
+          onChange={(e) => {
+            setOnderwerp(e.target.value);
+            if (fout) setFout('');
+          }}
+        />
+      </div>
+      <fieldset className="mijninkomen-formulier__groep mijninkomen-formulier__veld">
+        <legend className="mijninkomen-formulier__label">Wat vraag je van het overleg?</legend>
+        {doelen.map((d) => (
+          <div key={d.doel} className="mijninkomen-formulier__vakje">
+            <input id={`ap-doel-${d.doel}`} type="radio" name="doel" checked={doel === d.doel} onChange={() => setDoel(d.doel)} />
+            <label htmlFor={`ap-doel-${d.doel}`}>
+              <strong>{d.doel}</strong> – {d.uitleg}
+            </label>
+          </div>
+        ))}
+      </fieldset>
+      <div className="mijninkomen-agendapunt__twee">
+        <div className="mijninkomen-formulier__veld">
+          <label htmlFor="ap-tijd" className="mijninkomen-formulier__label">Hoeveel tijd heb je nodig?</label>
+          <select id="ap-tijd" className="mijninkomen-formulier__invoer" value={minuten} onChange={(e) => setMinuten(e.target.value)}>
+            {['5', '10', '15', '30'].map((m) => (
+              <option key={m} value={m}>{m} minuten</option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <div className="mijninkomen-formulier__veld">
+        <label htmlFor="ap-toelichting" className="mijninkomen-formulier__label">Toelichting (niet verplicht)</label>
+        <p id="ap-toelichting-uitleg" className="mijninkomen-formulier__omschrijving">Wat moeten de anderen vooraf weten? Stukken kun je later mailen.</p>
+        <textarea
+          id="ap-toelichting"
+          className="mijninkomen-formulier__invoer"
+          rows={3}
+          value={toelichting}
+          aria-describedby="ap-toelichting-uitleg"
+          onChange={(e) => setToelichting(e.target.value)}
+        />
+      </div>
+      <div className="mijninkomen-button-group">
+        <Button type="submit" purpose="primary">Agendapunt aandragen</Button>
+        <Button type="button" purpose="subtle" onClick={() => klaar()}>Annuleren</Button>
+      </div>
+    </form>
+  );
+}
+
 const weekdagen = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag'];
 
 export function AgendaKalender() {
@@ -52,6 +227,21 @@ export function AgendaKalender() {
   const [filter, setFilter] = useState('');
   const [gekozen, setGekozen] = useState<OverlegMoment | null>(null);
   const vandaag = vandaagIso();
+  const gebruiker = useGebruiker();
+  const agendapunten = useAgendapunten();
+  const mijnPunten = agendapunten.filter((p) => p.door === gebruiker.naam);
+  // Agendapunt aandragen: open of dicht, en voor welk overleg (feedback Vincent)
+  const [aandragen, setAandragen] = useState<{ overlegId: string; datum?: string; vanaf: 'balk' | 'details' } | null>(null);
+  const [melding, setMelding] = useState('');
+  const aandraagKnop = useRef<HTMLButtonElement>(null);
+  const detailKnop = useRef<HTMLButtonElement>(null);
+
+  function aandragenKlaar(nieuweMelding?: string) {
+    const vanaf = aandragen?.vanaf;
+    setAandragen(null);
+    setMelding(nieuweMelding ?? '');
+    requestAnimationFrame(() => (vanaf === 'details' ? detailKnop.current : aandraagKnop.current)?.focus());
+  }
 
   // Na het kiezen van een overleg: focus naar de details (toetsenbord en schermlezer)
   useEffect(() => {
@@ -83,7 +273,10 @@ export function AgendaKalender() {
     weergave === 'maand'
       ? tekst(datum, { month: 'long', year: 'numeric' })
       : weergave === 'week'
-        ? `Week van ${tekst(van, { day: 'numeric', month: 'long' })} tot en met ${tekst(tot, { day: 'numeric', month: 'long', year: 'numeric' })}`
+        ? // Kort: "23 – 29 november 2026", of "30 november – 6 december 2026" als de week over twee maanden gaat
+          van.slice(0, 7) === tot.slice(0, 7)
+          ? `${Number(van.slice(8))} – ${tekst(tot, { day: 'numeric', month: 'long', year: 'numeric' })}`
+          : `${tekst(van, { day: 'numeric', month: 'long' })} – ${tekst(tot, { day: 'numeric', month: 'long', year: 'numeric' })}`
         : voluit(datum),
   );
 
@@ -105,9 +298,13 @@ export function AgendaKalender() {
     <button
       type="button"
       className={`mijninkomen-agenda__item mijninkomen-agenda__item--${m.overleg.id}`}
-      onClick={() => setGekozen(m)}
+      onClick={() => {
+        setGekozen(m);
+        setAandragen((a) => (a?.vanaf === 'details' ? null : a));
+      }}
     >
-      <span className="mijninkomen-agenda__tijd">{m.overleg.tijd.slice(0, 5)}</span> {m.overleg.kort}
+      <span className="mijninkomen-agenda__tijd">{m.overleg.tijd.slice(0, 5)}</span>{' '}
+      <span className="mijninkomen-agenda__naam">{m.overleg.kort}</span>
       <span className="mijninkomen-visually-hidden">, {voluit(m.datum)}</span>
     </button>
   );
@@ -144,31 +341,11 @@ export function AgendaKalender() {
 
   return (
     <div className="mijninkomen-agenda">
-      {/* ── BEDIENING ── */}
+      {/* ── BEDIENING: één rustige balk ── */}
       <div className="mijninkomen-agenda__balk">
-        <div className="mijninkomen-agenda__knoppen" role="group" aria-label="Weergave">
-          {(['dag', 'week', 'maand'] as Weergave[]).map((w) => (
-            <Button
-              key={w}
-              purpose="secondary"
-              toggle
-              pressed={weergave === w}
-              onClick={() => {
-                setWeergave(w);
-                setGekozen(null);
-              }}
-            >
-              {w[0].toUpperCase() + w.slice(1)}
-            </Button>
-          ))}
-        </div>
-
-        <div className="mijninkomen-agenda__knoppen" role="group" aria-label="Bladeren">
-          <Button purpose="subtle" onClick={() => verschuif(-1)}>
-            ← Vorige <span className="mijninkomen-visually-hidden">{eenheid}</span>
-          </Button>
+        <div className="mijninkomen-agenda__links">
           <Button
-            purpose="subtle"
+            purpose="secondary"
             onClick={() => {
               setDatum(vandaagIso());
               setGekozen(null);
@@ -176,40 +353,121 @@ export function AgendaKalender() {
           >
             Vandaag
           </Button>
-          <Button purpose="subtle" onClick={() => verschuif(1)}>
-            Volgende <span className="mijninkomen-visually-hidden">{eenheid}</span> →
-          </Button>
+          <div className="mijninkomen-agenda__pijlen" role="group" aria-label="Bladeren">
+            <Button purpose="subtle" onClick={() => verschuif(-1)}>
+              <Pijl richting="links" />
+              <span className="mijninkomen-visually-hidden">Vorige {eenheid}</span>
+            </Button>
+            <Button purpose="subtle" onClick={() => verschuif(1)}>
+              <Pijl richting="rechts" />
+              <span className="mijninkomen-visually-hidden">Volgende {eenheid}</span>
+            </Button>
+          </div>
+          {/* De periode: schermlezers horen hem opnieuw na Vorige of Volgende */}
+          <Heading level={2} appearance="level-3" className="mijninkomen-agenda__periode" aria-live="polite">
+            {periode}
+          </Heading>
         </div>
 
-        <div className="mijninkomen-formulier__veld mijninkomen-agenda__filter">
-          <label htmlFor="agenda-filter" className="mijninkomen-formulier__label">
-            Overleg
-          </label>
-          <select
-            id="agenda-filter"
-            className="mijninkomen-formulier__invoer"
-            value={filter}
-            onChange={(e) => {
-              setFilter(e.target.value);
-              setGekozen(null);
-            }}
-          >
-            <option value="">Alle overleggen</option>
-            {overleggen.map((o) => (
-              <option key={o.id} value={o.id}>
-                {o.naam}
-              </option>
+        <div className="mijninkomen-agenda__rechts">
+          <div className="mijninkomen-agenda__filter">
+            <label htmlFor="agenda-filter" className="mijninkomen-formulier__label">
+              Overleg
+            </label>
+            <select
+              id="agenda-filter"
+              className="mijninkomen-formulier__invoer"
+              value={filter}
+              onChange={(e) => {
+                setFilter(e.target.value);
+                setGekozen(null);
+              }}
+            >
+              <option value="">Alle overleggen</option>
+              {overleggen.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.naam}
+                </option>
+              ))}
+            </select>
+          </div>
+          {/* Dag / Week / Maand als één schakelaar */}
+          <div className="mijninkomen-agenda__schakelaar" role="group" aria-label="Weergave">
+            {(['dag', 'week', 'maand'] as Weergave[]).map((w) => (
+              <Button
+                key={w}
+                purpose="secondary"
+                toggle
+                pressed={weergave === w}
+                onClick={() => {
+                  setWeergave(w);
+                  setGekozen(null);
+                }}
+              >
+                {w[0].toUpperCase() + w.slice(1)}
+              </Button>
             ))}
-          </select>
+          </div>
         </div>
       </div>
 
-      {/* De periode: schermlezers horen hem opnieuw na Vorige of Volgende */}
-      <Heading level={2} appearance="level-3" className="mijninkomen-agenda__periode" aria-live="polite">
-        {periode}
-      </Heading>
-      <p className="mijninkomen-filters__aantal">
-        {momenten.length === 1 ? '1 overleg' : `${momenten.length} overleggen`}
+      {/* Welke kleur hoort bij welk overleg */}
+      <ul className="mijninkomen-agenda__legenda" aria-label="Kleuren van de overleggen">
+        {overleggen.map((o) => (
+          <li key={o.id}>
+            <span className={`mijninkomen-agenda__stip mijninkomen-agenda__stip--${o.id}`} aria-hidden="true" />
+            {o.kort}
+          </li>
+        ))}
+      </ul>
+      {/* Agendapunt aandragen (feedback Vincent: hoe voer ik zaken op?) */}
+      <div className="mijninkomen-agenda__aandragen">
+        <p>Wil je iets bespreken in een overleg?</p>
+        <Button
+          ref={aandraagKnop}
+          purpose="secondary"
+          iconStart={<Plus />}
+          aria-expanded={aandragen?.vanaf === 'balk'}
+          aria-controls="agendapunt-paneel"
+          onClick={() => {
+            setMelding('');
+            setAandragen(aandragen?.vanaf === 'balk' ? null : { overlegId: filter || gebruiker.overleggen[0] || overleggen[0].id, vanaf: 'balk' });
+          }}
+        >
+          Agendapunt aandragen
+        </Button>
+      </div>
+      <p role="status" className="mijninkomen-actie-melding">
+        {melding}
+      </p>
+      <div id="agendapunt-paneel">
+        {aandragen?.vanaf === 'balk' && <AgendapuntFormulier overlegId={aandragen.overlegId} klaar={aandragenKlaar} />}
+      </div>
+      {mijnPunten.length > 0 && (
+        <section className="mijninkomen-agenda__mijn" aria-labelledby="agenda-mijn">
+          <h2 id="agenda-mijn" className="mijninkomen-actie-form__kop">Jouw agendapunten</h2>
+          <ul>
+            {mijnPunten.map((p) => {
+              const o = overleggen.find((x) => x.id === p.overlegId)!;
+              return (
+                <li key={p.id}>
+                  <span className={`mijninkomen-agenda__stip mijninkomen-agenda__stip--${o.id}`} aria-hidden="true" />
+                  <span>
+                    <strong>{p.onderwerp}</strong>
+                    <span className="mijninkomen-tabel__klein">
+                      {o.naam}, {voluit(p.datum)} · {p.doel} · {p.minuten} minuten · Aangedragen, het programmateam beoordeelt het
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {/* Aantal overleggen: alleen voor schermlezers, de agenda laat het zelf al zien */}
+      <p className="mijninkomen-visually-hidden" aria-live="polite">
+        {momenten.length === 1 ? '1 overleg' : `${momenten.length} overleggen`} in deze periode
       </p>
 
       {/* ── MAAND ── */}
@@ -268,20 +526,27 @@ export function AgendaKalender() {
         </TabelVak>
       )}
 
-      {/* ── WEEK ── */}
+      {/* ── WEEK: zeven kolommen met de dag bovenaan ── */}
       {weergave === 'week' && (
         <ol className="mijninkomen-agenda__week">
           {Array.from({ length: 7 }, (_, i) => plusDagen(van, i)).map((dag) => (
             <li key={dag} className={dag === vandaag ? 'mijninkomen-agenda__dag--vandaag' : undefined}>
-              <Heading level={3} appearance="level-5">
-                {hoofdletter(tekst(dag, { weekday: 'long', day: 'numeric', month: 'long' }))}
-                {dag === vandaag && <span className="mijninkomen-agenda__vandaag-label"> (vandaag)</span>}
-              </Heading>
-              {opDag(dag).length > 0 ? (
-                opDag(dag).map((m) => <OverlegKnop key={m.overleg.id} m={m} />)
-              ) : (
-                <p className="mijninkomen-agenda__leeg">Geen overleg</p>
-              )}
+              <h3 className="mijninkomen-agenda__weekkop">
+                <span className="mijninkomen-agenda__weekdag">{tekst(dag, { weekday: 'short' })}</span>
+                <span className="mijninkomen-agenda__weeknummer">{Number(dag.slice(8))}</span>
+                <span className="mijninkomen-visually-hidden">
+                  {' '}
+                  {tekst(dag, { month: 'long' })}
+                  {dag === vandaag ? ' (vandaag)' : ''}
+                </span>
+              </h3>
+              <div className="mijninkomen-agenda__weekinhoud">
+                {opDag(dag).length > 0 ? (
+                  opDag(dag).map((m) => <OverlegKnop key={m.overleg.id} m={m} />)
+                ) : (
+                  <p className="mijninkomen-visually-hidden">Geen overleg</p>
+                )}
+              </div>
             </li>
           ))}
         </ol>
@@ -292,7 +557,7 @@ export function AgendaKalender() {
         (opDag(datum).length > 0 ? (
           <ul className="mijninkomen-agenda__dag">
             {opDag(datum).map((m) => (
-              <li key={m.overleg.id}>
+              <li key={m.overleg.id} className={`mijninkomen-agenda__kaart--${m.overleg.id}`}>
                 <Heading level={3}>{m.overleg.naam}</Heading>
                 <OverlegGegevens m={m} />
               </li>
@@ -304,14 +569,46 @@ export function AgendaKalender() {
 
       {/* ── DETAILS van het gekozen overleg (maand en week) ── */}
       {gekozen && weergave !== 'dag' && (
-        <section className="mijninkomen-agenda__details" aria-labelledby="agenda-details">
+        <section className={`mijninkomen-agenda__details mijninkomen-agenda__kaart--${gekozen.overleg.id}`} aria-labelledby="agenda-details">
           <Heading level={2} appearance="level-3" id="agenda-details" tabIndex={-1}>
             {gekozen.overleg.naam}
           </Heading>
           <OverlegGegevens m={gekozen} />
-          <Button purpose="secondary" onClick={() => setGekozen(null)}>
-            Sluiten
-          </Button>
+          {/* Aangedragen agendapunten voor dit overleg op deze datum */}
+          {agendapunten.some((p) => p.overlegId === gekozen.overleg.id && p.datum === gekozen.datum) && (
+            <>
+              <p className="mijninkomen-formulier__label">Aangedragen agendapunten</p>
+              <ul className="mijninkomen-agenda__punten">
+                {agendapunten
+                  .filter((p) => p.overlegId === gekozen.overleg.id && p.datum === gekozen.datum)
+                  .map((p) => (
+                    <li key={p.id}>
+                      {p.onderwerp} <span className="mijninkomen-tabel__klein">({p.doel.toLowerCase()}, {p.minuten} minuten, door {p.door})</span>
+                    </li>
+                  ))}
+              </ul>
+            </>
+          )}
+          {aandragen?.vanaf === 'details' ? (
+            <AgendapuntFormulier overlegId={gekozen.overleg.id} datum={gekozen.datum} klaar={aandragenKlaar} />
+          ) : (
+            <div className="mijninkomen-button-group">
+              <Button
+                ref={detailKnop}
+                purpose="secondary"
+                iconStart={<Plus />}
+                onClick={() => {
+                  setMelding('');
+                  setAandragen({ overlegId: gekozen.overleg.id, datum: gekozen.datum, vanaf: 'details' });
+                }}
+              >
+                Agendapunt aandragen<span className="mijninkomen-visually-hidden"> voor dit overleg</span>
+              </Button>
+              <Button purpose="subtle" onClick={() => setGekozen(null)}>
+                Sluiten
+              </Button>
+            </div>
+          )}
         </section>
       )}
 
@@ -322,7 +619,7 @@ export function AgendaKalender() {
         </Heading>
         <ul className="mijninkomen-c-agendas">
           {overleggen.map((o) => (
-            <li key={o.id}>
+            <li key={o.id} className={`mijninkomen-agenda__kaart--${o.id}`}>
               <Heading level={3} appearance="level-4">
                 {o.naam}
               </Heading>

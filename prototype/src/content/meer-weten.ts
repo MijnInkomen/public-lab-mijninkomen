@@ -25,11 +25,14 @@ export const samenwerken = {
   tekst: 'MijnInkomen is van de gemeenten samen. Hier lees je wie er meedoen en hoe de samenwerking is georganiseerd.',
   gemeentenTitel: 'Wie doen mee?',
   // De gemeenten zelf (logo + rol) staan in content/gemeenten.ts
-  rollenIntro: 'Alle deelnemende gemeenten zijn communitylid. Sommige gemeenten bouwen en betalen ook mee.',
+  // Zelfde rollen als in de communityomgeving (niveau 2), zodat beide niveaus hetzelfde zeggen
+  rollenIntro: 'Elke gemeente doet op haar eigen manier mee. Dit betekenen de rollen:',
   rollenUitleg: [
-    { rol: 'Communitylid', uitleg: 'Deze gemeenten gebruiken MijnInkomen, of gaan dat binnenkort doen. Ze denken mee en delen kennis in de community.' },
-    { rol: 'Bouwt en betaalt mee', uitleg: 'Deze gemeenten zijn ook communitylid. Daarnaast betalen ze mee aan de ontwikkeling en bepalen ze mee wat er gebouwd wordt.' },
+    { rol: 'Meefinancierende stad', uitleg: 'Betaalt mee aan de ontwikkeling en zit in de stuurgroep. Beslist mee over wat er gebouwd wordt, het geld en de planning.' },
+    { rol: 'Stapt in', uitleg: 'Gaat meebetalen en schuift aan bij de stuurgroep, het programmateam en de teams.' },
+    { rol: 'Communitylid', uitleg: 'Gebruikt MijnInkomen of bereidt de aansluiting voor, en denkt mee in de community.' },
   ],
+  inAantocht: 'Ook Enschede en Lelystad oriënteren zich op deelname.',
   organisatieTitel: 'Zo is het georganiseerd',
   organisatie: [
     { naam: 'Stuurgroep', icoon: 'tandwiel', tekst: 'Neemt de besluiten. Hierin zitten mensen van de deelnemende gemeenten.' },

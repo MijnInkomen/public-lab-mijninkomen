@@ -1,82 +1,259 @@
 /**
  * NIVEAU 2 › Stand van zaken steden
- * Twee eigen pagina's (keuze Isabella: elk subkopje uit het zijmenu een eigen pagina):
- * 1. Rollen en contactpersonen (/community/steden): per gemeente de rol
- *    (bouwt / betaalt mee, toetreder) én de contactpersoon (feedback Vincent).
+ * Drie eigen pagina's (keuze Isabella: elk subkopje uit het zijmenu een eigen pagina):
+ * 1. Rollen en contactpersonen (/community/steden): de deelnemende gemeenten met hun rol,
+ *    hun contactpersonen (feedback Vincent 24 november: alle stakeholders uit zijn analyse; keuze Isabella:
+ *    alleen de relevante rollen, elke persoon een eigen vakje, geen apart "Wie is wie" omdat het dubbel was)
+ *    en de leveranciers. Geen e-mailadressen van echte mensen.
  * 2. Status per regeling (/community/steden/regelingen), met vier statussen
  *    (feedback Vincent: niet in gebruik, in onderzoek, in ontwikkeling, in gebruik).
+ * 3. Voorwaarden voor deelname (/community/steden/voorwaarden): het document van Fares Kamel
+ *    (feedback Vincent 24 november: belangrijk voor collega's van MijnInkomen).
  * De tabellen hebben echte koppen (th met scope), zodat schermlezers bij elke
  * cel voorlezen bij welke gemeente en regeling hij hoort.
  */
-import { Link } from '@nl-design-system-candidate/link-react/css';
+import { Heading } from '@nl-design-system-candidate/heading-react/css';
+import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 import { Badge } from '../../components/Badge/Badge';
 import {
   alleGemeenten,
-  contactpersonen,
+  deelnameUitleg,
   deelnemers,
+  leveranciers,
+  stakeholders,
   regelingStatussen,
   regelingUitleg,
   regelingen,
   regelingenPerGemeente,
   steden,
 } from '../../content/community';
-import { CommunityPagina, TabelVak } from './CommunityPagina';
+import { bron, categorieen, oplevertVraagt, toetreding, uitgangspunten, vormen } from '../../content/voorwaarden';
+import { CommunityPagina, Datum, TabelVak } from './CommunityPagina';
 
-const jaNee = (b: boolean) => (b ? 'Ja' : 'Nee');
+/** Label voor iets wat in het brondocument nog niet zeker is */
+const TeBevestigen = () => <span className="mijninkomen-te-bevestigen">Nog te bevestigen</span>;
+
 const klasse = (s: string) => `mijninkomen-regeling mijninkomen-regeling--${s.toLowerCase().replace(/ /g, '-')}`;
 
-/** Rollen en contactpersonen per gemeente */
+/** Rollen en contactpersonen: gemeenten, wie is wie, leveranciers */
 export function StedenRollen() {
   return (
     <CommunityPagina onderdeel={steden.titel} titel={steden.rollenTitel} tekst={steden.rollenTekst}>
-      <TabelVak label={steden.rollenTitel}>
-        <table className="mijninkomen-tabel">
-          <thead>
-            <tr>
-              <th scope="col">Gemeente</th>
-              <th scope="col">Rol</th>
-              <th scope="col">Bouwt mee</th>
-              <th scope="col">Betaalt mee</th>
-              <th scope="col">Doet mee sinds</th>
-              <th scope="col">Contactpersoon</th>
-            </tr>
-          </thead>
-          <tbody>
-            {deelnemers.map((d) => {
-              const c = contactpersonen.find((p) => p.gemeente === d.gemeente);
-              return (
-                <tr key={d.gemeente}>
-                  <th scope="row">{d.gemeente}</th>
-                  <td><Badge soort="status">{d.rol}</Badge></td>
-                  <td>{jaNee(d.bouwtMee)}</td>
-                  <td>{jaNee(d.betaaltMee)}</td>
-                  <td>{d.sinds}</td>
-                  <td>
-                    {c && (
-                      <>
-                        <strong>{c.naam}</strong>
-                        <br />
-                        <span className="mijninkomen-tabel__klein">{c.rol}</span>
-                        <br />
-                        <Link href={`mailto:${c.email}`}>{c.email}</Link>
-                      </>
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </TabelVak>
+      {/* Deelnemende gemeenten met hun rol */}
+      <section className="mijninkomen-c-sectie" aria-labelledby="s-gemeenten">
+        <Heading level={2} id="s-gemeenten" appearance="level-3">{steden.gemeentenTitel}</Heading>
+        <TabelVak label={steden.gemeentenTitel}>
+          <table className="mijninkomen-tabel">
+            <thead>
+              <tr>
+                <th scope="col">Gemeente</th>
+                <th scope="col">Rol</th>
+                <th scope="col">Wat doet de gemeente</th>
+                <th scope="col">Contactpersonen</th>
+              </tr>
+            </thead>
+            <tbody>
+              {deelnemers.map((d) => {
+                const mensen = stakeholders.filter((p) => p.gemeente === d.gemeente);
+                return (
+                  <tr key={d.gemeente}>
+                    <th scope="row">{d.gemeente}</th>
+                    <td>
+                      <Badge soort="status">{d.rol}</Badge>
+                      {d.teBevestigen && (
+                        <>
+                          <br />
+                          <TeBevestigen />
+                        </>
+                      )}
+                      <br />
+                      <span className="mijninkomen-tabel__klein">{deelnameUitleg[d.rol]}</span>
+                    </td>
+                    <td>{d.wat}</td>
+                    {/* Elke contactpersoon een eigen vakje (keuze Isabella) */}
+                    <td>
+                      {mensen.length === 0 && <span className="mijninkomen-tabel__klein">Nog niet bekend</span>}
+                      {mensen.map((m) => (
+                        <span key={m.naam} className="mijninkomen-tabel__persoon">
+                          <strong>{m.naam}</strong>
+                          <span className="mijninkomen-tabel__klein">{m.rol}</span>
+                        </span>
+                      ))}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </TabelVak>
+        <p className="mijninkomen-tabel__klein">{steden.privacy}</p>
+      </section>
+
+      {/* Leveranciers */}
+      <section className="mijninkomen-c-sectie" aria-labelledby="s-leveranciers">
+        <Heading level={2} id="s-leveranciers" appearance="level-3">{steden.leveranciersTitel}</Heading>
+        <Paragraph>{steden.leveranciersTekst}</Paragraph>
+        <ul className="mijninkomen-leveranciers">
+          {leveranciers.map((l) => (
+            <li key={l.naam}>
+              <strong>{l.naam}</strong>
+              <span className="mijninkomen-tabel__klein">{l.wat}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
     </CommunityPagina>
   );
 }
 
-/** Status van elke regeling per gemeente */
+/** Voorwaarden voor deelname (document Fares Kamel, concept) */
+export function StedenVoorwaarden() {
+  return (
+    <CommunityPagina onderdeel={steden.titel} titel={steden.voorwaardenTitel} tekst={steden.voorwaardenTekst}>
+      <p className="mijninkomen-bron">
+        <strong>Concept.</strong> {bron.status}
+        <br />
+        <span className="mijninkomen-tabel__klein">
+          Bron: {bron.titel}, {bron.door}, <Datum iso={bron.datum} />.
+        </span>
+      </p>
+
+      <section className="mijninkomen-c-sectie" aria-labelledby="v-uitgangspunten">
+        <Heading level={2} id="v-uitgangspunten" appearance="level-3">Uitgangspunten</Heading>
+        <ol className="mijninkomen-uitgangspunten">
+          {uitgangspunten.map((u) => (
+            <li key={u.titel}>
+              <strong>{u.titel}</strong>
+              <span>{u.tekst}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mijninkomen-c-sectie" aria-labelledby="v-vormen">
+        <Heading level={2} id="v-vormen" appearance="level-3">Zo kun je meedoen</Heading>
+        <Paragraph>Hoe zwaarder de rol, hoe meer voorwaarden er gelden.</Paragraph>
+        <TabelVak label="Vormen van deelname">
+          <table className="mijninkomen-tabel">
+            <thead>
+              <tr>
+                <th scope="col">Rol</th>
+                <th scope="col">Wat houdt het in</th>
+                <th scope="col">Invloed</th>
+              </tr>
+            </thead>
+            <tbody>
+              {vormen.map((v) => (
+                <tr key={v.rol}>
+                  <th scope="row">{v.rol}</th>
+                  <td>{v.wat}</td>
+                  <td>{v.invloed}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </TabelVak>
+      </section>
+
+      <section className="mijninkomen-c-sectie" aria-labelledby="v-voorwaarden">
+        <Heading level={2} id="v-voorwaarden" appearance="level-3">De voorwaarden</Heading>
+        <Paragraph>De voorwaarden zijn verdeeld over zes onderwerpen. Open een onderwerp om de voorwaarden te zien.</Paragraph>
+        <div className="mijninkomen-uitklap-lijst">
+          {categorieen.map((c) => (
+            <details key={c.titel} className="mijninkomen-uitklap">
+              <summary>
+                {c.titel} <span className="mijninkomen-uitklap__aantal">({c.voorwaarden.length})</span>
+              </summary>
+              <TabelVak label={`Voorwaarden ${c.titel}`}>
+                <table className="mijninkomen-tabel">
+                  <thead>
+                    <tr>
+                      <th scope="col">Voorwaarde</th>
+                      <th scope="col">Geldt voor</th>
+                      <th scope="col">Bron</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {c.voorwaarden.map((v) => (
+                      <tr key={v.voorwaarde}>
+                        <td>
+                          {v.voorwaarde}
+                          {v.teBevestigen && (
+                            <>
+                              {' '}
+                              <TeBevestigen />
+                            </>
+                          )}
+                        </td>
+                        <td>{v.geldtVoor}</td>
+                        <td>{v.bron}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TabelVak>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="mijninkomen-c-sectie" aria-labelledby="v-oplevert">
+        <Heading level={2} id="v-oplevert" appearance="level-3">Wat het oplevert en wat het vraagt</Heading>
+        <TabelVak label="Wat het oplevert en wat het vraagt">
+          <table className="mijninkomen-tabel">
+            <thead>
+              <tr>
+                <th scope="col">Wat het oplevert</th>
+                <th scope="col">Wat het vraagt</th>
+              </tr>
+            </thead>
+            <tbody>
+              {oplevertVraagt.map((o) => (
+                <tr key={o.oplevert}>
+                  <td>{o.oplevert}</td>
+                  <td>
+                    {o.vraagt}
+                    {o.teBevestigen && (
+                      <>
+                        {' '}
+                        <TeBevestigen />
+                      </>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </TabelVak>
+      </section>
+
+      <section className="mijninkomen-c-sectie" aria-labelledby="v-toetreding">
+        <Heading level={2} id="v-toetreding" appearance="level-3">Zo stap je in</Heading>
+        <Paragraph>
+          Deze zeven stappen zet een gemeente om mee te doen. <TeBevestigen />
+        </Paragraph>
+        <ol className="mijninkomen-stappen mijninkomen-stappen--lijst">
+          {toetreding.map((t) => (
+            <li key={t.titel} className="mijninkomen-stappen__stap">
+              <Heading level={3} appearance="level-5">{t.titel}</Heading>
+              <Paragraph>{t.tekst}</Paragraph>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </CommunityPagina>
+  );
+}
+
+/**
+ * Status van elke regeling per gemeente.
+ * Keuze Isabella: elke status heeft een eigen kleur (groen, blauw, geel, grijs),
+ * zodat je het overzicht in één oogopslag ziet. De status staat er ook altijd als tekst.
+ */
 export function StedenRegelingen() {
   return (
     <CommunityPagina onderdeel={steden.titel} titel={steden.regelingenTitel} tekst={steden.regelingenTekst}>
-      <dl className="mijninkomen-c-fasen">
+      <dl className="mijninkomen-c-fasen mijninkomen-c-fasen--regelingen">
         {regelingStatussen.map((r) => (
           <div key={r.status}>
             <dt><span className={klasse(r.status)}>{r.status}</span></dt>
@@ -103,8 +280,8 @@ export function StedenRegelingen() {
               <tr key={g}>
                 <th scope="row">{g}</th>
                 {regelingenPerGemeente[g].map((s, i) => (
-                  <td key={regelingen[i]} className={klasse(s)}>
-                    {s}
+                  <td key={regelingen[i]}>
+                    <span className={klasse(s)}>{s}</span>
                   </td>
                 ))}
               </tr>

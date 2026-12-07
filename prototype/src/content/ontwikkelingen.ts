@@ -12,7 +12,10 @@
  * Bij de echte bouw komt deze informatie waarschijnlijk uit GitHub of het CMS
  * (zie componenten.md). De volledige roadmap hoort bij niveau 2.
  *
- * LET OP: alle projecten, statussen en datums zijn VOORBEELDEN.
+ * De regelingen, gemeenten en statussen zijn gelijk aan "Status per regeling" in de
+ * communityomgeving (niveau 2), op basis van de roadmap van Vincent van Beek.
+ * Keuze Isabella: niveau 1 en 2 tonen dezelfde, meest actuele informatie.
+ * De teksten en datums zijn nog VOORBEELDEN.
  */
 
 export const ontwikkelingenMenu = {
@@ -23,7 +26,8 @@ export const ontwikkelingenMenu = {
   ],
 };
 
-export type Status = 'Beschikbaar' | 'In ontwikkeling' | 'In test' | 'In voorbereiding';
+// Dezelfde woorden als in de communityomgeving (niveau 2)
+export type Status = 'In gebruik' | 'In ontwikkeling' | 'In onderzoek';
 
 /** Een project op de detailpagina. Niet elk project heeft al een volledige pagina. */
 export type Project = {
@@ -46,8 +50,8 @@ export const projecten: Project[] = [
     naam: 'Stadspas',
     samenvatting: 'Korting op sport, cultuur en activiteiten voor inwoners met een laag inkomen.',
     soort: 'beschikbaar',
-    status: 'Beschikbaar',
-    gemeenten: 'Den Haag, Utrecht',
+    status: 'In gebruik',
+    gemeenten: 'Den Haag',
     bijgewerkt: '2026-09-15',
     detail: {
       blokken: [
@@ -69,15 +73,14 @@ export const projecten: Project[] = [
         },
         {
           titel: 'Wat is de volgende stap?',
-          tekst: 'Andere gemeenten die aansluiten, kunnen de Stadspas ook via MijnInkomen aanbieden.',
+          tekst: 'Utrecht onderzoekt of het de U-pas ook via MijnInkomen gaat aanbieden. Andere gemeenten die aansluiten, kunnen dat ook.',
         },
       ],
     },
   },
-  { slug: 'algemene-bijstand', naam: 'Algemene bijstand (ALO)', samenvatting: 'Geld om van te leven als je te weinig inkomen hebt en geen andere uitkering kunt krijgen.', soort: 'beschikbaar', status: 'Beschikbaar', gemeenten: 'Den Haag, Utrecht', bijgewerkt: '2026-06-01' },
-  { slug: 'ioaw', naam: 'IOAW (uitkering voor oudere werklozen)', samenvatting: 'Een uitkering voor mensen die op latere leeftijd werkloos zijn geworden en geen WW meer krijgen.', soort: 'beschikbaar', status: 'Beschikbaar', gemeenten: 'Den Haag', bijgewerkt: '2026-05-12' },
-  { slug: 'bbz', naam: 'Bbz (bijstand voor zelfstandigen)', samenvatting: 'Hulp voor ondernemers die tijdelijk te weinig inkomen hebben.', soort: 'beschikbaar', status: 'Beschikbaar', gemeenten: 'Utrecht', bijgewerkt: '2026-04-20' },
-  { slug: 'bijzondere-bijstand', naam: 'Bijzondere bijstand', samenvatting: 'Geld voor kosten die je echt moet maken, maar zelf niet kunt betalen.', soort: 'beschikbaar', status: 'Beschikbaar', gemeenten: 'Den Haag, Utrecht', bijgewerkt: '2026-03-30' },
+  { slug: 'algemene-bijstand', naam: 'Algemene bijstand (ALO)', samenvatting: 'Geld om van te leven als je te weinig inkomen hebt en geen andere uitkering kunt krijgen.', soort: 'beschikbaar', status: 'In gebruik', gemeenten: 'Den Haag, Utrecht', bijgewerkt: '2026-06-01' },
+  { slug: 'bbz', naam: 'Bbz (bijstand voor zelfstandigen)', samenvatting: 'Hulp voor ondernemers die tijdelijk te weinig inkomen hebben.', soort: 'beschikbaar', status: 'In gebruik', gemeenten: 'Den Haag', bijgewerkt: '2026-04-20' },
+  { slug: 'bijzondere-bijstand', naam: 'Bijzondere bijstand', samenvatting: 'Geld voor kosten die je echt moet maken, maar zelf niet kunt betalen.', soort: 'beschikbaar', status: 'In gebruik', gemeenten: 'Den Haag', bijgewerkt: '2026-03-30' },
 
   // ── Waar we nu aan werken ──
   {
@@ -86,7 +89,7 @@ export const projecten: Project[] = [
     samenvatting: 'Eén vaste manier om bijzondere bijstand aan te vragen en af te handelen, voor alle gemeenten.',
     soort: 'bezig',
     status: 'In ontwikkeling',
-    gemeenten: 'Den Haag, Utrecht',
+    gemeenten: 'Den Haag, Utrecht, Amsterdam',
     bijgewerkt: '2026-10-10',
     detail: {
       blokken: [
@@ -104,13 +107,14 @@ export const projecten: Project[] = [
         },
         {
           titel: 'Hoe ver zijn we?',
-          tekst: 'Het basisproces is in ontwikkeling. Den Haag en Utrecht denken mee en testen de eerste versie.',
+          tekst: 'Het basisproces is in ontwikkeling. Den Haag, Utrecht en Amsterdam denken mee.',
         },
       ],
     },
   },
-  { slug: 'aansluiting-amsterdam', naam: 'Aansluiting van Amsterdam', samenvatting: 'Amsterdam gaat MijnInkomen gebruiken. We testen samen of alles goed werkt.', soort: 'bezig', status: 'In test', gemeenten: 'Amsterdam', bijgewerkt: '2026-08-28' },
-  { slug: 'aansluiting-s-hertogenbosch', naam: "Aansluiting van 's‑Hertogenbosch", samenvatting: "'s‑Hertogenbosch bereidt de overstap naar MijnInkomen voor.", soort: 'bezig', status: 'In voorbereiding', gemeenten: "'s-Hertogenbosch", bijgewerkt: '2026-10-01' },
+  { slug: 'aansluiting-amsterdam', naam: 'Aansluiting van Amsterdam', samenvatting: 'Amsterdam stapt in bij het ontwikkelteam. Samen met de andere gemeenten onderzoekt Amsterdam bijzondere bijstand.', soort: 'bezig', status: 'In onderzoek', gemeenten: 'Amsterdam', bijgewerkt: '2026-08-28' },
+  { slug: 'aansluiting-s-hertogenbosch', naam: "Aansluiting van 's‑Hertogenbosch", samenvatting: "'s‑Hertogenbosch doet een pilot met MijnInkomen voor algemene bijstand (ALO).", soort: 'bezig', status: 'In ontwikkeling', gemeenten: "'s-Hertogenbosch", bijgewerkt: '2026-10-01' },
+  { slug: 'meer-regelingen-utrecht', naam: 'Meer regelingen in Utrecht', samenvatting: 'Utrecht onderzoekt of het ook bijzondere bijstand, Bbz en de U-pas via MijnInkomen gaat aanbieden.', soort: 'bezig', status: 'In onderzoek', gemeenten: 'Utrecht', bijgewerkt: '2026-09-20' },
   { slug: 'status-voor-inwoners', naam: 'Duidelijker status voor inwoners', samenvatting: 'Inwoners zien beter waar hun aanvraag is en wat de volgende stap is.', soort: 'bezig', status: 'In ontwikkeling', gemeenten: 'Alle gemeenten', bijgewerkt: '2026-09-30' },
 ];
 

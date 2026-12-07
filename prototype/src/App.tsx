@@ -17,12 +17,11 @@ import { AccountAanvragen, AccountBeveiliging, AccountGegevens } from './pages/c
 import { CommunityHome } from './pages/community/CommunityHome';
 import {
   InitiatievenBeoordeling,
-  InitiatievenBijwerken,
   InitiatievenIndienen,
   InitiatievenOverzicht,
 } from './pages/community/Initiatieven';
-import { RoadmapKoppeling, RoadmapTijdlijn } from './pages/community/Roadmap';
-import { StedenRegelingen, StedenRollen } from './pages/community/Steden';
+import { RoadmapBacklog, RoadmapKoppeling, RoadmapTijdlijn } from './pages/community/Roadmap';
+import { StedenRegelingen, StedenRollen, StedenVoorwaarden } from './pages/community/Steden';
 import { VergaderingenActies, VergaderingenAgendas, VergaderingenBesluiten } from './pages/community/Vergaderingen';
 import { Contact } from './pages/Contact';
 import { Home } from './pages/Home';
@@ -68,12 +67,13 @@ const paginas: Record<string, Pagina> = {
   '/community/vergaderingen/actielijst': { titel: 'Actielijst – Vergaderondersteuning – Communityomgeving – MijnInkomen', inhoud: VergaderingenActies },
   '/community/steden': { titel: 'Rollen en contactpersonen – Stand van zaken steden – Communityomgeving – MijnInkomen', inhoud: StedenRollen },
   '/community/steden/regelingen': { titel: 'Status per regeling – Stand van zaken steden – Communityomgeving – MijnInkomen', inhoud: StedenRegelingen },
+  '/community/steden/voorwaarden': { titel: 'Voorwaarden voor deelname – Stand van zaken steden – Communityomgeving – MijnInkomen', inhoud: StedenVoorwaarden },
   '/community/roadmap': { titel: 'Tijdlijn – Roadmap & backlog – Communityomgeving – MijnInkomen', inhoud: RoadmapTijdlijn },
+  '/community/roadmap/backlog': { titel: 'Backlog – Roadmap & backlog – Communityomgeving – MijnInkomen', inhoud: RoadmapBacklog },
   '/community/roadmap/koppeling': { titel: 'Koppeling met Jira en GitHub – Roadmap & backlog – Communityomgeving – MijnInkomen', inhoud: RoadmapKoppeling },
-  '/community/initiatieven': { titel: 'Ingediende initiatieven – Initiatieven & innovaties – Communityomgeving – MijnInkomen', inhoud: InitiatievenOverzicht },
-  '/community/initiatieven/beoordeling': { titel: 'Zo beoordelen we – Initiatieven & innovaties – Communityomgeving – MijnInkomen', inhoud: InitiatievenBeoordeling },
-  '/community/initiatieven/indienen': { titel: 'Initiatief indienen – Initiatieven & innovaties – Communityomgeving – MijnInkomen', inhoud: InitiatievenIndienen },
-  '/community/initiatieven/bijwerken': { titel: 'Initiatief bijwerken – Initiatieven & innovaties – Communityomgeving – MijnInkomen', inhoud: InitiatievenBijwerken },
+  '/community/initiatieven': { titel: 'Ingediende initiatieven – Initiatieven – Communityomgeving – MijnInkomen', inhoud: InitiatievenOverzicht },
+  '/community/initiatieven/beoordeling': { titel: 'Zo beoordelen we – Initiatieven – Communityomgeving – MijnInkomen', inhoud: InitiatievenBeoordeling },
+  '/community/initiatieven/indienen': { titel: 'Initiatief indienen – Initiatieven – Communityomgeving – MijnInkomen', inhoud: InitiatievenIndienen },
   '/community/account': { titel: 'Mijn gegevens – Account – Communityomgeving – MijnInkomen', inhoud: AccountGegevens },
   '/community/account/aanvragen': { titel: 'Wijziging aanvragen – Account – Communityomgeving – MijnInkomen', inhoud: AccountAanvragen },
   '/community/account/beveiliging': { titel: 'Inloggen en beveiliging – Account – Communityomgeving – MijnInkomen', inhoud: AccountBeveiliging },

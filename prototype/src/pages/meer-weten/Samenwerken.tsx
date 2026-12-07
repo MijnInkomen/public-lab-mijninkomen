@@ -39,6 +39,7 @@ export function Samenwerken() {
             </div>
           ))}
         </dl>
+        <Paragraph>{samenwerken.inAantocht}</Paragraph>
       </section>
 
       <section className="mijninkomen-blok-ruimte" aria-labelledby="sw-organisatie">

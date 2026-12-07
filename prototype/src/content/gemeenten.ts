@@ -14,14 +14,15 @@ import logoSHertogenbosch from '../assets/gemeenten/logo-s-hertogenbosch.png';
 import logoUtrecht from '../assets/gemeenten/logo-utrecht.png';
 
 /**
- * Alle deelnemende gemeenten zijn communitylid. Den Haag en Utrecht bouwen en
- * betalen daarnaast ook mee aan de ontwikkeling.
+ * De rollen zijn dezelfde als in de communityomgeving (niveau 2, content/community.ts),
+ * volgens het document "Aanvaardvoorwaarden deelname MijnInkomen" (Fares Kamel).
+ * Keuze Isabella: niveau 1 en 2 tonen dezelfde, meest actuele informatie.
  */
-export type Rol = 'Bouwt en betaalt mee' | 'Communitylid';
+export type Rol = 'Meefinancierende stad' | 'Stapt in' | 'Communitylid';
 
 export const gemeenten: { naam: string; logo: string; rol: Rol }[] = [
-  { naam: 'Gemeente Den Haag', logo: logoDenHaag, rol: 'Bouwt en betaalt mee' },
-  { naam: 'Gemeente Utrecht', logo: logoUtrecht, rol: 'Bouwt en betaalt mee' },
-  { naam: 'Gemeente Amsterdam', logo: logoAmsterdam, rol: 'Communitylid' },
+  { naam: 'Gemeente Den Haag', logo: logoDenHaag, rol: 'Meefinancierende stad' },
+  { naam: 'Gemeente Utrecht', logo: logoUtrecht, rol: 'Meefinancierende stad' },
+  { naam: 'Gemeente Amsterdam', logo: logoAmsterdam, rol: 'Stapt in' },
   { naam: "Gemeente 's-Hertogenbosch", logo: logoSHertogenbosch, rol: 'Communitylid' },
 ];

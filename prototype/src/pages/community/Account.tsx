@@ -2,9 +2,9 @@
  * NIVEAU 2 › Account (staat los onderaan in het zijmenu)
  * Keuze Isabella:
  * - De naam van de gebruiker staat niet in de kop van de site, maar hier.
- * - Je naam en e-mailadres wijzig je zelf, elk apart en direct op de plek zelf
+ * - Je naam, e-mailadres en telefoonnummer wijzig je zelf, elk apart en direct op de plek zelf
  *   (met een potlood-knop), zodat je niet beide tegelijk hoeft te wijzigen.
- * - Voor al het andere (functie, gemeente, telefoon voor de inlogcode) doe je een
+ * - Voor al het andere (functie, gemeente, de app voor de inlogcode) doe je een
  *   aanvraag bij beheer. Beheer beslist of de wijziging mag.
  * Drie eigen pagina's: Mijn gegevens, Wijziging aanvragen, Inloggen en beveiliging.
  */
@@ -44,7 +44,7 @@ function WijzigbaarGegeven({
   id: string;
   label: string;
   waarde: string;
-  soort: 'text' | 'email';
+  soort: 'text' | 'email' | 'tel';
   omschrijving?: string;
   autoComplete: string;
   opslaan: (nieuw: string) => void;
@@ -74,6 +74,9 @@ function WijzigbaarGegeven({
     if (!nieuw) return setFout(`Vul je ${label.toLowerCase()} in.`);
     if (soort === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nieuw))
       return setFout('Vul een geldig e-mailadres in, bijvoorbeeld naam@gemeente.nl.');
+    // Telefoonnummer: cijfers, spaties, streepjes en een + mogen; minstens 10 cijfers
+    if (soort === 'tel' && (!/^[+\d][\d\s-]*$/.test(nieuw) || nieuw.replace(/\D/g, '').length < 10))
+      return setFout('Vul een geldig telefoonnummer in, bijvoorbeeld 06 12 34 56 78.');
     opslaan(nieuw);
     setMelding(`${label} opgeslagen. Dit is een prototype: er is niets echt opgeslagen.`);
     sluiten();
@@ -153,11 +156,11 @@ function WijzigbaarGegeven({
   );
 }
 
-/** Mijn gegevens: overzicht; naam en e-mailadres wijzig je direct op de plek zelf */
+/** Mijn gegevens: overzicht; naam, e-mailadres en telefoonnummer wijzig je direct op de plek zelf */
 export function AccountGegevens() {
   // Prototype: wijzigingen blijven bewaard zolang je de pagina open hebt
   const gebruiker = useGebruiker();
-  const bijwerken = (veld: 'naam' | 'email') => (nieuw: string) => wijzigGebruiker({ [veld]: nieuw });
+  const bijwerken = (veld: 'naam' | 'email' | 'telefoon') => (nieuw: string) => wijzigGebruiker({ [veld]: nieuw });
 
   return (
     <CommunityPagina onderdeel={account.titel} titel={account.gegevensTitel} tekst={account.gegevensTekst} voorbeeld>
@@ -172,6 +175,16 @@ export function AccountGegevens() {
           autoComplete="email"
           omschrijving="Het e-mailadres van je werk. Hiermee log je ook in."
           opslaan={bijwerken('email')}
+        />
+        <WijzigbaarGegeven
+          key={`telefoon-${gebruiker.id}`}
+          id="account-telefoon"
+          label="Telefoonnummer"
+          waarde={gebruiker.telefoon}
+          soort="tel"
+          autoComplete="tel"
+          omschrijving="Zo kunnen andere communityleden je bellen."
+          opslaan={bijwerken('telefoon')}
         />
         <div className="mijninkomen-account__rij">
           <dt>Functie</dt>
@@ -205,7 +218,7 @@ export function AccountAanvragen() {
       opties: [
         { waarde: 'functie', label: `Functie (nu: ${gebruiker.rol})` },
         { waarde: 'gemeente', label: `Gemeente (nu: ${gebruiker.gemeente})` },
-        { waarde: 'telefoon', label: 'Telefoon voor de inlogcode' },
+        { waarde: 'app', label: 'De app voor de inlogcode (nieuwe telefoon)' },
         { waarde: 'anders', label: 'Iets anders' },
       ],
       fout: 'Kies wat je wilt laten wijzigen.',

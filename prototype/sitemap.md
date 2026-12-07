@@ -90,13 +90,14 @@ Je komt erin via **Inloggen**. In het prototype werkt de knop zonder dat je iets
 /community/vergaderingen/actielijst        Vergaderondersteuning › Actielijst
 /community/steden                          Stand van zaken steden › Rollen en contactpersonen
 /community/steden/regelingen               Stand van zaken steden › Status per regeling
-/community/roadmap                         Roadmap & backlog › Tijdlijn (met uitleg van de fasen)
-/community/roadmap/koppeling               Roadmap & backlog › Koppeling met Jira en GitHub
-/community/initiatieven                    Initiatieven & innovaties › Ingediende initiatieven
-/community/initiatieven/beoordeling        Initiatieven & innovaties › Zo beoordelen we
-/community/initiatieven/indienen           Initiatieven & innovaties › Initiatief indienen
-/community/initiatieven/bijwerken          Initiatieven & innovaties › Initiatief bijwerken
-/community/account                         Account › Mijn gegevens (naam en e-mailadres zelf wijzigen)
+/community/steden/voorwaarden              Stand van zaken steden › Voorwaarden voor deelname
+/community/roadmap                         Roadmap & backlog › Tijdlijn (alle epics per ontwikkellijn en tertiaal)
+/community/roadmap/backlog                 Roadmap & backlog › Backlog (alle epics uit Jira als bord)
+/community/roadmap/koppeling               Roadmap › Koppeling met Jira en GitHub
+/community/initiatieven                    Initiatieven › Ingediende initiatieven (eigen initiatief bijwerken)
+/community/initiatieven/beoordeling        Initiatieven › Zo beoordelen we
+/community/initiatieven/indienen           Initiatieven › Initiatief indienen
+/community/account                         Account › Mijn gegevens (naam, e-mailadres en telefoonnummer zelf wijzigen)
 /community/account/aanvragen               Account › Wijziging aanvragen (bij beheer)
 /community/account/beveiliging             Account › Inloggen en beveiliging
 ```
@@ -104,8 +105,8 @@ Je komt erin via **Inloggen**. In het prototype werkt de knop zonder dat je iets
 | Pagina | Doel | Wat staat er NIET |
 |---|---|---|
 | **Home** | Binnen 30 seconden zien wat er speelt, afgestemd op je rol: snelkoppelingen, nieuws, de eerstvolgende 2 overleggen waar je bij bent, mijn acties en de laatste besluiten | Uitleg over wat MijnInkomen is (staat op niveau 1) |
-| **Vergaderondersteuning** | Agenda met dag, week en maand, besluitenlogboek (zoeken en filteren op datum, status en gemeente), actielijst met eigenaar, streefdatum en status | Webinars voor nieuwe gemeenten (niveau 1) |
-| **Stand van zaken steden** | Per gemeente de rol en de contactpersoon, en de status van elke regeling (In gebruik, In ontwikkeling, In onderzoek, Niet in gebruik) | Algemene informatie voor nieuwe gemeenten (niveau 1) |
+| **Vergaderondersteuning** | Agenda met dag, week en maand en een knop om een agendapunt aan te dragen, besluitenlogboek (zoeken en filteren op datum, status en gemeente), actielijst met eigenaar, streefdatum en status | Webinars voor nieuwe gemeenten (niveau 1) |
+| **Stand van zaken steden** | De deelnemende gemeenten met hun rol, wie is wie en de leveranciers; de status van elke regeling (In gebruik, In ontwikkeling, In onderzoek, Niet in gebruik); de voorwaarden voor deelname (concept van Fares) | Algemene informatie voor nieuwe gemeenten (niveau 1) |
 | **Roadmap & backlog** | Alle epics en features per tertiaal met hun fase, en wanneer Jira en GitHub zijn bijgewerkt (geen user stories) | Nieuwe ideeën die nog niet zijn beoordeeld |
-| **Initiatieven & innovaties** | Nieuwe ideeën los van de roadmap: wat is ingediend, hoe het wordt beoordeeld, zelf iets indienen en je initiatief bijwerken | De vaste roadmap |
-| **Account** | Je eigen gegevens. Naam en e-mailadres wijzig je zelf; voor de rest doe je een aanvraag bij beheer | Gegevens van andere communityleden (die staan bij Stand van zaken steden) |
+| **Initiatieven** | Nieuwe ideeën los van de roadmap: wat is ingediend, hoe het wordt beoordeeld, zelf iets indienen en je eigen initiatief bijwerken (in het overzicht) | De vaste roadmap |
+| **Account** | Je eigen gegevens. Naam, e-mailadres en telefoonnummer wijzig je zelf; voor de rest doe je een aanvraag bij beheer | Gegevens van andere communityleden (die staan bij Stand van zaken steden) |

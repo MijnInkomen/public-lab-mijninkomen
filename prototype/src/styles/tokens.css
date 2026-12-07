@@ -21,6 +21,9 @@
   --mijninkomen-color-geel: #e8b547;         /* alleen decoratie, nooit tekst */
   --mijninkomen-color-blauw: #003976;        /* uit het logo van 's-Hertogenbosch – alleen in het streepje */
   --mijninkomen-color-geel-licht: #fbf1d9;   /* achtergrond voor info, met donkere tekst */
+  --mijninkomen-color-blauw-licht: #e3ecf6;  /* achtergrond voor status In ontwikkeling, met blauwe tekst */
+  --mijninkomen-color-rood-licht: #f7e8ea;   /* achtergrond van het spoor Werkwijze in de roadmap */
+  --mijninkomen-color-geel-donker: #7a5c0e;  /* rand om gele vormen – contrast 5,5 op lichtgeel (WCAG 1.4.11) */
   --mijninkomen-color-wit: #ffffff;         /* pagina-achtergrond en tekst op groen */
   --mijninkomen-color-grijs-donker: #1f2a26; /* lopende tekst */
   --mijninkomen-color-grijs: #4a5651;        /* minder belangrijke tekst */
