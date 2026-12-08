@@ -34,15 +34,16 @@ export const leesDatum = (tekst: string) => {
   return bestaat ? tekst : undefined;
 };
 
-const leesTekst = (waarde: unknown) => (typeof waarde === 'string' ? waarde.trim() : '');
+/** Gedeeld met initiatieven.ts. */
+export const leesTekst = (waarde: unknown) => (typeof waarde === 'string' ? waarde.trim() : '');
 
-const controleerTekst = (waarde: string, foutLeeg: string, foutLang: string) => {
+export const controleerTekst = (waarde: string, foutLeeg: string, foutLang: string) => {
   if (!waarde) return foutLeeg;
   if (waarde.length > MAX_LENGTE) return foutLang;
   return undefined;
 };
 
-const controleerEmail = (email: string) => {
+export const controleerEmail = (email: string) => {
   if (!email) return 'Vul het e-mailadres van je werk in.';
   if (email.length > MAX_LENGTE || !E_MAILADRES.test(email)) {
     return 'Vul een geldig e-mailadres in, bijvoorbeeld naam@gemeente.nl.';

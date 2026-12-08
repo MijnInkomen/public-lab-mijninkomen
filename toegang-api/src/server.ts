@@ -1,6 +1,8 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { AccountBestaatAl, EmailInGebruik, type Account, type Keycloak } from './keycloak.ts';
 import type { Mail } from './mail.ts';
+import type { InitiatiefOpslag } from './initiatieven-opslag.ts';
+import { controleerIndiening, controleerMelding } from './initiatieven.ts';
 import type { Opslag, Resultaat } from './opslag.ts';
 import { controleerAanvraag, controleerAccountWijziging, controleerReden, controleerWijziging, FUNCTIES } from './validatie.ts';
 
@@ -11,6 +13,11 @@ const LEDEN = '/api/beheer/leden';
 const LID = /^\/api\/beheer\/leden\/([0-9a-f-]{36})$/;
 const ACCOUNT = '/api/account';
 const KEYCLOAK_ID = /^[0-9a-f-]{36}$/;
+/** Niveau 1: iedereen kan een initiatief melden. */
+const INITIATIEF_MELDEN = '/api/initiatieven';
+/** Niveau 2: een ingelogd lid dient een initiatief in. */
+const INITIATIEF_INDIENEN = '/api/initiatieven/community';
+const INITIATIEVEN_BEHEER = '/api/beheer/initiatieven';
 
 const MELDINGEN: Record<Exclude<Resultaat, 'gelukt'>, [number, string]> = {
   'niet-gevonden': [404, 'Deze aanvraag bestaat niet'],
@@ -42,13 +49,28 @@ const leesKop = (verzoek: IncomingMessage, naam: string) => {
 };
 
 
+/** Leest de JSON van een POST. Bij een andere methode of kapotte JSON staat het antwoord al klaar en komt er undefined terug. */
+const leesPost = async (verzoek: IncomingMessage, antwoord: ServerResponse): Promise<{ invoer: unknown } | undefined> => {
+  if (verzoek.method !== 'POST') {
+    antwoord.setHeader('Allow', 'POST');
+    stuurJson(antwoord, 405, { fout: 'Methode niet toegestaan' });
+    return undefined;
+  }
+  try {
+    return { invoer: await leesJson(verzoek) };
+  } catch {
+    stuurJson(antwoord, 400, { fout: 'Ongeldig verzoek' });
+    return undefined;
+  }
+};
+
 const stuurFout = (antwoord: ServerResponse, fout: unknown) => {
   // Log geen aanvraag: daar staan persoonsgegevens in.
   console.error('Verzoek mislukt:', fout instanceof Error ? fout.message : 'onbekend');
   stuurJson(antwoord, 500, { fout: 'Er ging iets mis. Probeer het later opnieuw' });
 };
 
-export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail) => {
+export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail, initiatieven: InitiatiefOpslag) => {
   /**
    * De rollen in de login kunnen tot een minuut oud zijn. Daarom vraagt de API de rollen
    * bij elk verzoek aan Keycloak: zo werkt een rolwijziging direct door.
@@ -145,6 +167,42 @@ export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail) => {
     return stuurGegevens({ ...account, ...wijziging });
   };
 
+  /** Niveau 1: een openbare melding. Iedereen mag dit, ook zonder account. */
+  const verwerkMelding = async (verzoek: IncomingMessage, antwoord: ServerResponse) => {
+    const post = await leesPost(verzoek, antwoord);
+    if (!post) return undefined;
+
+    const { initiatief, fouten } = controleerMelding(post.invoer);
+    if (!initiatief) return stuurJson(antwoord, 422, { fouten });
+
+    await initiatieven.slaInitiatiefOp(initiatief);
+    return stuurJson(antwoord, 201, { status: 'ingediend' });
+  };
+
+  /**
+   * Niveau 2: een ingelogd lid dient een initiatief in.
+   * Naam, e-mailadres en organisatie komen uit het account, zodat niemand namens een ander kan indienen.
+   */
+  const verwerkIndiening = async (verzoek: IncomingMessage, antwoord: ServerResponse) => {
+    // Nginx zet het Keycloak-id na de login-controle, net als bij Mijn gegevens.
+    const id = leesKop(verzoek, 'x-auth-user-id');
+    if (!id) return stuurJson(antwoord, 401, { fout: 'Niet ingelogd' });
+    if (!KEYCLOAK_ID.test(id)) return stuurJson(antwoord, 404, { fout: 'Dit account bestaat niet' });
+
+    const post = await leesPost(verzoek, antwoord);
+    if (!post) return undefined;
+
+    const account = await keycloak.haalAccountOp(id);
+    if (!account) return stuurJson(antwoord, 404, { fout: 'Dit account bestaat niet' });
+    const { organisatie } = await opslag.haalProfielOp(id, account.email);
+
+    const { initiatief, fouten } = controleerIndiening(post.invoer, { ...account, organisatie });
+    if (!initiatief) return stuurJson(antwoord, 422, { fouten });
+
+    await initiatieven.slaInitiatiefOp(initiatief);
+    return stuurJson(antwoord, 201, { status: 'ingediend' });
+  };
+
   const verwerkAanvraag = async (verzoek: IncomingMessage, antwoord: ServerResponse) => {
     if (verzoek.method !== 'POST') {
       antwoord.setHeader('Allow', 'POST');
@@ -170,6 +228,10 @@ export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail) => {
   const verwerkBeheer = async (verzoek: IncomingMessage, antwoord: ServerResponse, pad: string) => {
     if (pad === LEDEN || pad.startsWith(`${LEDEN}/`)) return verwerkLeden(verzoek, antwoord, pad);
     if (!(await heeftRol(verzoek, 'admin'))) return stuurJson(antwoord, 403, { fout: 'Geen toegang' });
+
+    if (pad === INITIATIEVEN_BEHEER && verzoek.method === 'GET') {
+      return stuurJson(antwoord, 200, { initiatieven: await initiatieven.haalInitiatievenOp() });
+    }
 
     if (pad === LIJST && verzoek.method === 'GET') {
       return stuurJson(antwoord, 200, { aanvragen: await opslag.haalAanvragenOp() });
@@ -215,6 +277,8 @@ export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail) => {
     try {
       if (pad === '/api/toegang-aanvragen') return await verwerkAanvraag(verzoek, antwoord);
       if (pad === ACCOUNT) return await verwerkAccount(verzoek, antwoord);
+      if (pad === INITIATIEF_MELDEN) return await verwerkMelding(verzoek, antwoord);
+      if (pad === INITIATIEF_INDIENEN) return await verwerkIndiening(verzoek, antwoord);
       if (pad.startsWith('/api/beheer/')) return await verwerkBeheer(verzoek, antwoord, pad);
       return stuurJson(antwoord, 404, { fout: 'Niet gevonden' });
     } catch (fout) {
