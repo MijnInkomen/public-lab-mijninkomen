@@ -27,6 +27,7 @@ interface Lid {
   soort: string | null;
 }
 
+// Een wijziging is óf een nieuwe rol (nooit hoofdbeheerder) óf een nieuw soort communitylid.
 type Wijziging = { rol: Exclude<Rol, 'hoofdbeheerder'> } | { soort: string };
 
 const ADRES = '/api/beheer/leden';
@@ -41,6 +42,7 @@ export const LedenTabel = () => {
   const haalOp = useCallback(async () => {
     const antwoord = await fetch(ADRES);
     if (antwoord.status === 401) return window.location.assign('/inloggen/');
+    // 403 = ingelogd, maar geen hoofdbeheerder: naar de pagina Geen toegang.
     if (antwoord.status === 403) return window.location.assign('/geen-toegang/');
     if (!antwoord.ok) throw new Error(`Status ${antwoord.status}`);
     const inhoud: { leden: Lid[] } = await antwoord.json();
@@ -51,6 +53,7 @@ export const LedenTabel = () => {
     haalOp().catch(() => setMelding({ type: 'error', tekst: STORING }));
   }, [haalOp]);
 
+  // Wordt aangeroepen zodra je een andere rol of soort kiest in de dropdown; gaat direct naar de API.
   const wijzig = async ({ id, naam }: Lid, wijziging: Wijziging) => {
     setBezig(id);
     setMelding(undefined);
@@ -70,6 +73,7 @@ export const LedenTabel = () => {
         const { fout }: { fout?: string } = await antwoord.json();
         setMelding({ type: 'error', tekst: fout ? `${fout}.` : STORING });
       }
+      // Haal de leden opnieuw op, zodat je ziet wat er nu echt in Keycloak staat.
       await haalOp();
     } catch {
       setMelding({ type: 'error', tekst: STORING });
@@ -107,6 +111,7 @@ export const LedenTabel = () => {
                   <TableCell>{lid.naam}</TableCell>
                   <TableCell className="mijninkomen-beheer__email">{lid.email}</TableCell>
                   <TableCell>
+                    {/* De hoofdbeheerder krijgt geen dropdown, alleen een label: die rol kan niet veranderen (de API controleert dit ook). */}
                     {lid.rol === 'hoofdbeheerder' ? (
                       <>
                         <Badge soort="status">{ROL_TEKST.hoofdbeheerder}</Badge>
@@ -135,6 +140,7 @@ export const LedenTabel = () => {
                       disabled={bezig === lid.id}
                       onChange={(gebeurtenis) => wijzig(lid, { soort: gebeurtenis.target.value })}
                     >
+                      {/* Nog geen soort gekozen? Toon dan 'Nog niet gekozen' als eerste, niet-kiesbare optie. */}
                       {!lid.soort && (
                         <SelectOption value="" disabled>
                           Nog niet gekozen

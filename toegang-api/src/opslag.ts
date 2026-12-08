@@ -36,6 +36,7 @@ export interface Profiel {
   organisatie: string | null;
 }
 
+// Maakt de tabellen bij het opstarten aan, als ze nog niet bestaan.
 const MAAK_TABEL = `
   CREATE TABLE IF NOT EXISTS toegangsaanvragen (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -62,12 +63,16 @@ const MAAK_TABEL = `
     WHERE status = 'in behandeling';
 `;
 
+// Nieuwe aanvraag opslaan. $1 t/m $5 zijn parameters: pg vult ze veilig in, dus geen SQL-injectie.
+// ON CONFLICT ... DO NOTHING: heeft dit e-mailadres al een open aanvraag, dan gebeurt er niets.
 const SLA_OP = `
   INSERT INTO toegangsaanvragen (naam, organisatie, functie, email, gesprek_datum)
   VALUES ($1, $2, $3, $4, $5)
   ON CONFLICT (email) WHERE status = 'in behandeling' DO NOTHING
 `;
 
+// Soort communitylid per lid: eerst de keuze van de hoofdbeheerder (leden_soort),
+// anders de functie uit de geaccepteerde aanvraag (COALESCE pakt de eerste die niet leeg is).
 const SOORTEN = `
   SELECT lid.id, COALESCE(gekozen.soort, aanvraag.functie) AS soort
   FROM unnest($1::text[], $2::text[]) AS lid (id, email)
@@ -79,11 +84,13 @@ const SOORTEN = `
   ) aanvraag ON true
 `;
 
+// Upsert: bestaat er al een soort voor dit lid, dan wordt die bijgewerkt in plaats van een tweede rij.
 const ZET_SOORT = `
   INSERT INTO leden_soort (keycloak_id, soort) VALUES ($1, $2)
   ON CONFLICT (keycloak_id) DO UPDATE SET soort = EXCLUDED.soort, gewijzigd_op = now()
 `;
 
+// Functie en gemeente voor Mijn gegevens, op dezelfde manier als SOORTEN maar voor één lid.
 const PROFIEL = `
   SELECT COALESCE(gekozen.soort, aanvraag.functie) AS functie, aanvraag.organisatie
   FROM (SELECT $1::text AS id, $2::text AS email) AS lid
@@ -95,6 +102,7 @@ const PROFIEL = `
   ) aanvraag ON true
 `;
 
+// Kolomnamen omzetten naar camelCase ("redenWeigering") zodat ze direct passen bij de TypeScript-types.
 const KOLOMMEN = `
   id, naam, organisatie, functie, email, status,
   reden_weigering AS "redenWeigering",
@@ -103,6 +111,7 @@ const KOLOMMEN = `
 `;
 
 export const maakOpslag = async (connectionString: string): Promise<Opslag> => {
+  // Een pool hergebruikt databaseverbindingen in plaats van voor elk verzoek een nieuwe te openen.
   const pool = new pg.Pool({ connectionString });
   await pool.query(MAAK_TABEL);
 
@@ -118,8 +127,10 @@ export const maakOpslag = async (connectionString: string): Promise<Opslag> => {
     },
 
     behandelAanvraag: async (id, status, actie, redenWeigering) => {
+      // Eén vaste verbinding, want een transactie moet over dezelfde verbinding lopen.
       const client = await pool.connect();
       try {
+        // Start de transactie: alles hierna wordt pas definitief bij COMMIT.
         await client.query('BEGIN');
         // FOR UPDATE: twee admins kunnen dezelfde aanvraag niet tegelijk behandelen.
         const { rows } = await client.query<OpgeslagenAanvraag>(
@@ -127,6 +138,7 @@ export const maakOpslag = async (connectionString: string): Promise<Opslag> => {
           [id],
         );
         const aanvraag = rows[0];
+        // Bestaat de aanvraag niet of is hij al behandeld? Dan stoppen we zonder iets te wijzigen.
         const resultaat: Resultaat | undefined = !aanvraag
           ? 'niet-gevonden'
           : aanvraag.status !== 'in behandeling'
@@ -137,18 +149,22 @@ export const maakOpslag = async (connectionString: string): Promise<Opslag> => {
           return resultaat;
         }
 
+        // Eerst de actie (account maken of weigeringsmail sturen). Gooit die een fout, dan komen we in de catch.
         await actie?.(aanvraag);
         await client.query('UPDATE toegangsaanvragen SET status = $2, reden_weigering = $3 WHERE id = $1', [
           id,
           status,
           redenWeigering ?? null,
         ]);
+        // Alles gelukt: maak de nieuwe status definitief.
         await client.query('COMMIT');
         return 'gelukt';
       } catch (fout) {
+        // Er ging iets mis: draai alles terug, zodat de aanvraag 'in behandeling' blijft.
         await client.query('ROLLBACK');
         throw fout;
       } finally {
+        // Geef de verbinding altijd terug aan de pool, ook bij een fout.
         client.release();
       }
     },
@@ -171,6 +187,7 @@ export const maakOpslag = async (connectionString: string): Promise<Opslag> => {
     },
 
     verhuisAanvraag: async (oudEmail, nieuwEmail) => {
+      // Nieuw e-mailadres in Mijn gegevens: zet de geaccepteerde aanvraag over naar het nieuwe adres.
       await pool.query(`UPDATE toegangsaanvragen SET email = $2 WHERE email = $1 AND status = 'toegelaten'`, [
         oudEmail.toLowerCase(),
         nieuwEmail.toLowerCase(),

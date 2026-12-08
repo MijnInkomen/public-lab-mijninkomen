@@ -17,6 +17,8 @@ const uniek = Date.now();
 const toegelaten = { naam: `Toegelaten ${uniek}`, email: `toegelaten-${uniek}@gemeente.nl` };
 const geweigerd = { naam: `Geweigerd ${uniek}`, email: `geweigerd-${uniek}@gemeente.nl` };
 
+// Maakt de 6-cijferige code die de code-app op de telefoon ook zou tonen (TOTP, 30 seconden geldig).
+// Zo kan de test de tweestapsverificatie doorlopen zonder echte telefoon.
 const maakCode = (geheim: Buffer | string) => {
   const teller = Buffer.alloc(8);
   teller.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000)));
@@ -28,6 +30,7 @@ const maakCode = (geheim: Buffer | string) => {
 // Een code werkt maar één keer. Wacht daarom op de volgende.
 const wachtOpNieuweCode = (page: Page) => page.waitForTimeout(30000 - (Date.now() % 30000) + 500);
 
+// Keycloak toont de geheime sleutel van de code-app als base32-tekst. Dit zet hem om naar bytes voor maakCode.
 const leesBase32 = (tekst: string) => {
   const bits = [...tekst.replace(/\s/g, '')]
     .map((teken) => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(teken).toString(2).padStart(5, '0'))
@@ -35,6 +38,7 @@ const leesBase32 = (tekst: string) => {
   return Buffer.from(bits.match(/.{8}/g)?.map((byte) => parseInt(byte, 2)) ?? []);
 };
 
+// Inloggen gaat in twee stappen: eerst e-mailadres en wachtwoord, daarna de code uit de app.
 const logIn = async (page: Page, email: string, wachtwoord: string, geheim: Buffer | string) => {
   await page.getByLabel('E-mailadres').fill(email);
   await page.getByLabel('Wachtwoord', { exact: true }).fill(wachtwoord);
@@ -177,12 +181,15 @@ test('een admin accepteert, weigert met reden, en de nieuwe gebruiker kan inlogg
   await nieuw.locator('#password-confirm').fill(wachtwoord);
   await nieuw.locator('input[type=submit], button[type=submit]').first().click();
 
+  // Code-app instellen. De test kan de QR-code niet scannen, dus klikt hij op "Scannen mislukt?".
+  // Dan toont Keycloak de geheime sleutel als tekst; daarmee maakt de test zelf een code.
   await nieuw.getByRole('link', { name: 'Scannen mislukt?' }).click();
   const geheim = leesBase32((await nieuw.locator('#kc-totp-secret-key').innerText()).trim());
   await nieuw.locator('#totp').fill(maakCode(geheim));
   await nieuw.locator('input[type=submit], button[type=submit]').first().click();
   await expect(nieuw.locator('body')).not.toContainText('Scannen mislukt?');
 
+  // De code is net gebruikt bij het instellen. Wacht op een nieuwe en log daarna normaal in.
   await wachtOpNieuweCode(nieuw);
   await nieuw.goto(`${websiteURL}/inloggen/`);
   await logIn(nieuw, toegelaten.email, wachtwoord, geheim);
