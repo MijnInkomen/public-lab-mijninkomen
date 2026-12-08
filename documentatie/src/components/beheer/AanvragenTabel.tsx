@@ -28,6 +28,7 @@ interface Aanvraag {
   redenWeigering: string | null;
 }
 
+// In de database heet het 'toegelaten', op het scherm tonen we 'geaccepteerd'.
 const STATUS_TEKST: Record<Aanvraag['status'], string> = {
   'in behandeling': 'in behandeling',
   toegelaten: 'geaccepteerd',
@@ -49,6 +50,7 @@ export const AanvragenTabel = () => {
 
   const haalOp = useCallback(async () => {
     const antwoord = await fetch(ADRES);
+    // Niet (meer) ingelogd? Dan naar het inlogscherm.
     if (antwoord.status === 401) return window.location.assign('/inloggen/');
     if (!antwoord.ok) throw new Error(`Status ${antwoord.status}`);
     const inhoud: { aanvragen: Aanvraag[] } = await antwoord.json();
@@ -59,11 +61,13 @@ export const AanvragenTabel = () => {
     haalOp().catch(() => setMelding({ type: 'error', tekst: STORING }));
   }, [haalOp]);
 
+  // Een klik op Accepteren of Weigeren opent eerst het bevestigingsvenster; er gebeurt nog niets.
   const kies = (aanvraag: Aanvraag, actie: Actie) => {
     setRedenFout(undefined);
     setKeuze({ aanvraag, actie });
   };
 
+  // Pas na bevestigen gaat het verzoek naar de API. Bij weigeren sturen we de reden mee.
   const behandel = async ({ id, naam }: Aanvraag, actie: Actie, reden?: string) => {
     setBezig(id);
     setMelding(undefined);
@@ -74,6 +78,7 @@ export const AanvragenTabel = () => {
           ? {}
           : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reden }) }),
       });
+      // De server keurt de reden af (leeg of te lang): toon de fout in het venster, dat blijft open.
       if (antwoord.status === 422) {
         const { fouten }: { fouten?: { reden?: string } } = await antwoord.json();
         return setRedenFout(fouten?.reden ?? STORING);
@@ -89,6 +94,7 @@ export const AanvragenTabel = () => {
         const { fout }: { fout?: string } = await antwoord.json();
         setMelding({ type: 'error', tekst: fout ? `${fout}.` : STORING });
       }
+      // Haal de lijst opnieuw op, zodat de nieuwe status meteen zichtbaar is.
       return await haalOp();
     } catch {
       setKeuze(undefined);
@@ -136,6 +142,7 @@ export const AanvragenTabel = () => {
                     )}
                   </TableCell>
                   <TableCell>
+                    {/* Alleen aanvragen die nog in behandeling zijn, kun je accepteren of weigeren. */}
                     {aanvraag.status === 'in behandeling' && (
                       <ButtonGroup>
                         <Button
@@ -163,6 +170,7 @@ export const AanvragenTabel = () => {
           </Table>
         </TableContainer>
       )}
+      {/* Het bevestigingsvenster staat alleen in beeld als er een keuze is gemaakt. */}
       {keuze && (
         <BeoordeelDialoog
           key={`${keuze.aanvraag.id}-${keuze.actie}`}

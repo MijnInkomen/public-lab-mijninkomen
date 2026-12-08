@@ -24,6 +24,7 @@ const E_MAILADRES = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const vandaag = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
 const FOUT_EMAIL = 'Vul een geldig e-mailadres in, bijvoorbeeld naam@gemeente.nl.';
 
+// Stuurt het formulier naar de API. 422 = de server vond fouten; die geven we per veld terug.
 const verstuur = async (invoer: Invoer): Promise<{ fouten?: Partial<Invoer> }> => {
   const antwoord = await fetch('/api/toegang-aanvragen', {
     method: 'POST',
@@ -41,6 +42,7 @@ export const ToegangFormulier = () => {
     handleSubmit,
     register,
     setError,
+  // react-hook-form houdt de waarden en fouten bij. We zetten de focus zelf (op de foutsamenvatting).
   } = useForm<Invoer>({ shouldFocusError: false });
   const [verzonden, setVerzonden] = useState(false);
   const [storing, setStoring] = useState(false);
@@ -58,6 +60,7 @@ export const ToegangFormulier = () => {
     try {
       const { fouten } = await verstuur(invoer);
       if (fouten) {
+        // Fouten van de server tonen we bij het juiste veld, net als fouten uit de browser.
         Object.entries(fouten).forEach(([naam, message]) => setError(naam as VeldNaam, { message }));
       } else {
         setVerzonden(true);
@@ -91,6 +94,7 @@ export const ToegangFormulier = () => {
             <Paragraph>{formulier.storing}</Paragraph>
           </Alert>
         )}
+        {/* Foutsamenvatting bovenaan, met links naar elk veld met een fout (toegankelijkheid). */}
         {foutVelden.length > 0 && (
           <Alert type="error">
             <Paragraph>
@@ -113,6 +117,7 @@ export const ToegangFormulier = () => {
           const id = veldId(naam);
           const foutTekst = errors[naam]?.message;
           const beschrijving = [omschrijving && `${id}-omschrijving`, foutTekst && `${id}-fout`].filter(Boolean);
+          // Koppel elk veld aan react-hook-form, met een controle in de browser (verplicht, uit de lijst, geldig e-mailadres).
           const veld = register(naam, {
             validate: (waarde) => {
               if (!waarde.trim()) return fout;
@@ -126,6 +131,7 @@ export const ToegangFormulier = () => {
             <FormField key={naam} type={type === 'select' ? 'text' : type} invalid={Boolean(foutTekst)}>
               <FormLabel htmlFor={id}>{label}</FormLabel>
               {omschrijving && <FormFieldDescription id={`${id}-omschrijving`}>{omschrijving}</FormFieldDescription>}
+              {/* aria-describedby koppelt de omschrijving en de fout aan het veld, zodat een schermlezer ze voorleest. */}
               {foutTekst && <FormFieldErrorMessage id={`${id}-fout`}>{foutTekst}</FormFieldErrorMessage>}
               {type === 'select' ? (
                 <Select
@@ -149,6 +155,7 @@ export const ToegangFormulier = () => {
                   type={type}
                   autoComplete={autoComplete}
                   invalid={Boolean(foutTekst)}
+                  /* In de datumkiezer kun je geen datum na vandaag kiezen. */
                   max={type === 'date' && isBrowser ? vandaag() : undefined}
                   aria-describedby={beschrijving.join(' ') || undefined}
                   {...veld}
