@@ -15,6 +15,7 @@ export const OverlegAgendas = () => {
   const [vergaderingen, setVergaderingen] = useState<Vergaderingen>();
 
   useEffect(() => {
+    // Lukt het ophalen niet, dan sturen we bewust altijd door naar het inlogscherm, ook bij een andere fout dan 401.
     haalVergaderingenOp().then(setVergaderingen, () => window.location.assign('/inloggen/'));
   }, []);
 
