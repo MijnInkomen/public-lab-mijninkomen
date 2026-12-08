@@ -340,3 +340,44 @@
 - **Impediments**: Geen.
 
 ---
+
+
+# Daily Standup - Sprint 3 Week 12
+
+Datum: 18/11/2026  
+Scrum Master: Fares  
+Deelnemers:
+- Benito
+- Isabella
+- Amin
+- Tess
+- Fares
+
+---
+
+## Besproken punten
+
+### Benito
+- Wat heb je gedaan: Alle reflecties over de workshops in Portflow toegevoegd.
+- Wat ga je doen: Verder werken aan de documentatie binnen het project en mijn individuele project.
+- Impediments: Geen.
+
+### Isabella
+- Wat heb je gedaan: -
+- Wat ga je doen: Werken aan het leerdoel over het prototype.
+- Impediments: Ik moet weer even in de flow komen.
+
+### Amin
+- Wat heb je gedaan: Gewerkt aan mijn Portflow.
+- Wat ga je doen: Verder met mijn Portflow en de voortgangsevaluatie toevoegen.
+- Impediments: Geen.
+
+### Tess
+- Wat heb je gedaan: Geen update gepost.
+- Wat ga je doen: Geen update gepost.
+- Impediments: -
+
+### Fares
+- Wat heb je gedaan: Verder gewerkt aan mijn user story en Portflow aangevuld.
+- Wat ga je doen: Portflow afronden voor de voortgangsevaluatie en als scrum master zorgen dat Tess feedback krijgt op haar document in het Teams-kanaal.
+- Impediments: Geen.
