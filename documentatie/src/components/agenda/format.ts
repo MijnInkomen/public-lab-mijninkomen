@@ -1,5 +1,6 @@
 import type { AgendaItem, Soort } from './types';
 
+//format.ts bevat de kleine hulpfuncties voor datums en namen: datum voluit schrijven, de naam bij een soort opzoeken, items op datum sorteren en bepalen welke dag het vandaag is.
 /** Zet JJJJ-MM-DD om naar bijvoorbeeld "10 december 2026". */
 export const datumVoluit = (datum: string) =>
   new Date(`${datum}T12:00:00`).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });

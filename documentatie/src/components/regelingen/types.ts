@@ -1,6 +1,6 @@
 /** Een stuk vrije tekst. Staat `aanTeVullen` aan, dan is het een plek die gemeenten zelf invullen. */
 export interface Tekst {
-  tekst: string;
+  tekst: string;kom 79 doen
   aanTeVullen?: boolean;
 }
 

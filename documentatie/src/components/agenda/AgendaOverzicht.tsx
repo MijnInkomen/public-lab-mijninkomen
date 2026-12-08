@@ -7,6 +7,10 @@ import type { AgendaItem, Soort } from './types';
 import { useAgenda } from './useAgenda';
 import './agenda.css';
 
+//"Dit bestand is de omlijsting; de inhoud komt uit AgendaOverzicht, en die haalt zijn data via useAgenda."
+
+
+// Haalt de agenda op, splitst de items in Binnenkort en Geweest, en rendert de blokken.
 const Lijst = ({ items, soorten, leeg }: { items: AgendaItem[]; soorten: Soort[]; leeg: string }) =>
   items.length === 0 ? (
     <Paragraph className="mijninkomen-agenda__leeg">{leeg}</Paragraph>
@@ -28,6 +32,7 @@ export const AgendaOverzicht = () => {
   const binnenkort = gesorteerd.filter(({ datum }) => datum >= vanaf);
   const geweest = gesorteerd.filter(({ datum }) => datum < vanaf).reverse();
 
+  // layout van de agenda pagina, met de toelichting, een link naar het aanmelden van een bijeenkomst, de lijst van komende bijeenkomsten, de lijst van afgelopen bijeenkomsten en de lijst van soorten bijeenkomsten
   return (
     <>
       {agenda.voorbeelddata && (

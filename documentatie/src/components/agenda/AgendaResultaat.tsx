@@ -33,7 +33,7 @@ export const maakItem = (invoer: Invoer): AgendaItem => {
     aanmelden: aanmelden || null,
   };
 };
-
+// In één zin: "Dit bestand maakt van de ingevulde velden een agenda-item, laat zien hoe dat eruitziet en geeft het als JSON om naar het programmateam te sturen."
 const Kopieerknop = ({ tekst }: { tekst: string }) => {
   const [gekopieerd, setGekopieerd] = useState(false);
 

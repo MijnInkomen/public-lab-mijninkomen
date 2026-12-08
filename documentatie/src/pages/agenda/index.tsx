@@ -5,6 +5,7 @@ import { Paragraph } from '@utrecht/component-library-react/dist/css-module';
 import { AgendaOverzicht } from '../../components/agenda/AgendaOverzicht';
 import '../../components/home/home.css';
 
+// Het kader van de pagina /agenda/ — de agenda zelf wordt door AgendaOverzicht gerenderd. 
 export default function AgendaPagina() {
   return (
     <>
@@ -27,3 +28,4 @@ export default function AgendaPagina() {
     </>
   );
 }
+// Dit is layout van de agenda pagina van de useAgenda.ts die hij terug geeft bij agenda

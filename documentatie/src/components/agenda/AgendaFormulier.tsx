@@ -28,7 +28,7 @@ import { vandaag } from './format';
 import type { Soort } from './types';
 import { useAgenda } from './useAgenda';
 import './agenda.css';
-
+// In één zin: "Dit bestand bouwt het formulier uit de veldenlijst, controleert de invoer en toont bij succes het resultaat in plaats van het formulier."
 export type Invoer = Record<VeldNaam, string>;
 
 const veldId = (naam: VeldNaam) => `agenda-${naam}`;
