@@ -61,6 +61,7 @@ export function PageHeader({ huidigPad, metZijmenu = false }: { huidigPad: strin
             opmaak van de officiële NLDS Button */}
         <KnopLink
           href="/inloggen"
+          purpose="secondary"
           className="mijninkomen-page-header__inloggen"
           aria-current={huidigPad === '/inloggen' ? 'page' : undefined}
         >

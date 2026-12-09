@@ -95,7 +95,7 @@ export const communitylid = {
   stappenTitel: 'Zo word je communitylid',
   stappen: [
     { titel: 'Volg een webinar', tekst: 'Je hoort wat MijnInkomen is en hoe de samenwerking werkt.', link: { label: 'Over het webinar', href: '/meer-weten/webinar' } },
-    { titel: 'Kennismakingsgesprek', tekst: 'Je bespreekt met de stuurgroep wat MijnInkomen voor jouw gemeente kan betekenen.', link: { label: 'Over het kennismakingsgesprek', href: '/meer-weten/kennismaking' } },
+    { titel: 'Plan een kennismakingsgesprek', tekst: 'Je bespreekt met de stuurgroep en het programmateam wat MijnInkomen voor jouw gemeente kan betekenen.', link: { label: 'Over het kennismakingsgesprek', href: '/meer-weten/kennismaking' } },
     { titel: 'Toegang aanvragen', tekst: 'Na het gesprek vraag je toegang aan tot de communityomgeving.', link: { label: 'Toegang aanvragen', href: '/toegang-aanvragen' } },
     { titel: 'Inloggen', tekst: 'Je krijgt een account. Je logt in met je wachtwoord en een code op je telefoon.', link: { label: 'Naar Inloggen', href: '/inloggen' } },
   ],

@@ -27,7 +27,9 @@ export function PageFooter({ metZijmenu = false }: { metZijmenu?: boolean }) {
             <Link href="/contact">Neem contact op</Link>
           </p>
           <p>
-            <Link href="https://www.linkedin.com/">Volg ons op LinkedIn</Link>
+            <Link href="https://www.linkedin.com/">
+              Volg ons op LinkedIn (externe website)
+            </Link>
           </p>
         </div>
 

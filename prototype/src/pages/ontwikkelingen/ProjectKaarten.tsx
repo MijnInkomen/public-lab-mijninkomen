@@ -27,7 +27,7 @@ export function ProjectKaarten({ projecten, toonStatus = false }: { projecten: P
             {p.naam}
           </Heading>
           <Paragraph>{p.samenvatting}</Paragraph>
-          <p className="mijninkomen-kaart__extra">Gemeenten: {p.gemeenten}</p>
+          <p className="mijninkomen-kaart__extra">Gemeenten: {p.gemeenten.replace("'s-", "'s\u2011")}</p>
           <p className="mijninkomen-kaart__meer">
             <Link href={`/ontwikkelingen/project/${p.slug}`}>
               {/* Zichtbaar: "Lees meer". Schermlezers horen ook de naam van het project */}

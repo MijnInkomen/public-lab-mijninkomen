@@ -27,7 +27,8 @@ const velden: Veld[] = [
     fout: functieFout,
   },
   { naam: 'email', label: 'E-mailadres van je werk', soort: 'email', autoComplete: 'email', omschrijving: 'Bijvoorbeeld: naam@gemeente.nl', fout: 'Vul het e-mailadres van je werk in.' },
-  { naam: 'gesprek', label: 'Wanneer had je het kennismakingsgesprek?', soort: 'tekst', omschrijving: 'Bijvoorbeeld: 12 november 2026', fout: 'Vul in wanneer je het kennismakingsgesprek had.' },
+  // Kalender in plaats van zelf typen (E-13)
+  { naam: 'gesprek', label: 'Wanneer had je het kennismakingsgesprek?', soort: 'datum', omschrijving: 'Kies de datum in de kalender.', fout: 'Kies de datum van je kennismakingsgesprek.' },
 ];
 
 export function ToegangAanvragen() {
@@ -48,10 +49,13 @@ export function ToegangAanvragen() {
             </p>
           </div>
 
-          <div className="mijninkomen-kaart mijninkomen-formulierkaart mijninkomen-blok-ruimte">
+          <section className="mijninkomen-kaart mijninkomen-formulierkaart mijninkomen-blok-ruimte" aria-labelledby="toegang-formulier">
+            <Heading level={2} appearance="level-3" id="toegang-formulier">
+              {toegang.formulierTitel}
+            </Heading>
             <PrivacyRegel />
             <Formulier velden={velden} knop={toegang.knop} bevestiging={toegang.bevestiging} />
-          </div>
+          </section>
 
           <Heading level={2}>
             {toegang.daarnaTitel} <Badge />

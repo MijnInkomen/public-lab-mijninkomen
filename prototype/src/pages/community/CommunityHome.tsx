@@ -20,7 +20,8 @@ import { Link } from '@nl-design-system-candidate/link-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 import type { ReactNode } from 'react';
 import { Badge } from '../../components/Badge/Badge';
-import { besluiten, highlights, home, isMijnActie, volgendeOverleggen } from '../../content/community';
+import { highlights, home, isMijnActie, volgendeOverleggen } from '../../content/community';
+import { useBesluiten } from './besluiten';
 import { dagenTot as dagenTotActie, useActies } from './acties';
 import { useLaatstBekeken } from './laatstBekeken';
 import { CommunityPagina, Datum } from './CommunityPagina';
@@ -79,6 +80,8 @@ export function CommunityHome() {
   const gebruiker = useGebruiker();
   // Acties uit dezelfde lijst als de Actielijst: wat je daar bijwerkt, zie je hier meteen
   const acties = useActies();
+  // Besluiten uit dezelfde lijst als het Besluitenlogboek (ook de nieuw toegevoegde)
+  const besluiten = useBesluiten();
   // Mijn acties: van mij, van mijn gemeente, of (programmamanager) alle landelijke; nog niet afgerond
   const mijnActies = acties.filter((a) => a.status !== 'Afgerond' && isMijnActie(gebruiker, a));
   // De eerstvolgende 2 overleggen waar ik bij ben, uitgerekend uit het vaste ritme

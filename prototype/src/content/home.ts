@@ -22,8 +22,8 @@ export const waarom = {
   titel: 'Eén oplossing voor meerdere gemeenten',
   punten: [
     { icoon: 'mensen', titel: 'Eén oplossing', tekst: 'Gemeenten gebruiken samen één oplossing, in plaats van ieder zijn eigen software.' },
-    { icoon: 'grafiek', titel: 'Lagere kosten', tekst: 'Samen betalen en samen beheren kost minder dan alles zelf doen.' },
-    { icoon: 'lamp', titel: 'Dezelfde goede ervaring', tekst: 'Inwoners krijgen in elke deelnemende gemeente dezelfde goede ervaring.' },
+    { icoon: 'euro', titel: 'Lagere kosten', tekst: 'Samen betalen en samen beheren kost minder dan alles zelf doen.' },
+    { icoon: 'ster', titel: 'Dezelfde goede ervaring', tekst: 'Inwoners krijgen in elke deelnemende gemeente dezelfde goede ervaring.' },
   ] satisfies { icoon: IconNaam; titel: string; tekst: string }[],
 };
 

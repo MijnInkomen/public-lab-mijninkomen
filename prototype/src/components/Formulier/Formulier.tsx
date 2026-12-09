@@ -6,8 +6,9 @@
  * - label boven het veld; uitleg (omschrijving) en foutmelding tussen label en veld,
  *   gekoppeld met aria-describedby zodat schermlezers ze samen voorlezen
  * - geen placeholders: een voorbeeld staat in de omschrijving, niet in het veld
- * - vooraf vermelden dat alle velden verplicht zijn; alleen uitzonderingen
- *   krijgen "(niet verplicht)" in het label
+ * - verplichte velden krijgen een sterretje (*) achter het label, en bovenaan staat
+ *   wat het sterretje betekent. Het sterretje is verborgen voor schermlezers;
+ *   die horen "verplicht" via aria-required
  * - bij fouten een samenvatting bovenaan, met links naar de velden
  * - geen HTML-formuliervalidatie van de browser (noValidate)
  *
@@ -24,7 +25,7 @@ import './Formulier.css';
 export type Veld = {
   naam: string;
   label: string;
-  soort: 'tekst' | 'email' | 'wachtwoord' | 'tekstvak' | 'keuzelijst' | 'aanvinken';
+  soort: 'tekst' | 'email' | 'wachtwoord' | 'tekstvak' | 'keuzelijst' | 'aanvinken' | 'datum';
   /** Voor keuzelijst en aanvinken */
   opties?: { waarde: string; label: string }[];
   verplicht?: boolean; // standaard: verplicht
@@ -60,15 +61,25 @@ function controleer(velden: Veld[], data: FormData): Fouten {
     const waarden = data.getAll(v.naam).map((w) => String(w).trim()).filter(Boolean);
     if (waarden.length === 0) fouten[v.naam] = v.fout;
     else if (v.soort === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(waarden[0])) fouten[v.naam] = FOUT_EMAIL;
+    // Een datum mag niet in de toekomst liggen (het gesprek is al geweest)
+    else if (v.soort === 'datum' && waarden[0] > vandaag()) fouten[v.naam] = FOUT_DATUM;
   }
   return fouten;
+}
+
+const FOUT_DATUM = 'Kies een datum die al geweest is.';
+
+/** De datum van vandaag als JJJJ-MM-DD, voor de kalender */
+function vandaag() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 export function Formulier({
   velden,
   knop,
   bevestiging,
-  uitleg = 'Vul alle velden in, behalve als er "(niet verplicht)" bij staat.',
+  uitleg = 'Velden met een * zijn verplicht.',
 }: FormulierProps) {
   const prefix = useId();
   const [fouten, setFouten] = useState<Fouten>({});
@@ -140,7 +151,13 @@ export function Formulier({
             {v.omschrijving}
           </p>
         );
-        const labelTekst = `${v.label}${v.verplicht === false ? ' (niet verplicht)' : ''}`;
+        const verplicht = v.verplicht !== false;
+        const labelTekst = (
+          <>
+            {v.label}
+            {verplicht && <span aria-hidden="true"> *</span>}
+          </>
+        );
         const foutmelding = fout && (
           <p id={foutId} className="mijninkomen-formulier__fout">
             <span aria-hidden="true">⚠ </span>
@@ -150,6 +167,7 @@ export function Formulier({
         const gedeeld = {
           name: v.naam,
           'aria-invalid': fout ? true : undefined,
+          'aria-required': verplicht || undefined,
           'aria-describedby': beschrijving,
           className: `mijninkomen-formulier__invoer${fout ? ' mijninkomen-formulier__invoer--fout' : ''}`,
         };
@@ -179,6 +197,8 @@ export function Formulier({
             {omschrijving}
             {foutmelding}
             {v.soort === 'tekstvak' && <textarea id={id} rows={4} {...gedeeld} />}
+            {/* Datum: een kalender om de datum te kiezen, zodat je niets hoeft te typen */}
+            {v.soort === 'datum' && <input id={id} type="date" max={vandaag()} {...gedeeld} />}
             {v.soort === 'keuzelijst' && (
               <select id={id} {...gedeeld} defaultValue="">
                 <option value="">{v.kies ?? 'Maak een keuze'}</option>

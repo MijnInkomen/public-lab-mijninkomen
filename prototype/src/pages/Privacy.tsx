@@ -33,6 +33,7 @@ export function Privacy() {
   return (
     <section className="mijninkomen-section" aria-labelledby="privacy-titel">
       <div className="mijninkomen-container">
+        <p className="mijninkomen-bovenkop mijninkomen-bovenkop--groen">Je gegevens</p>
         <Heading level={1} id="privacy-titel">
           Privacyverklaring <Badge />
         </Heading>

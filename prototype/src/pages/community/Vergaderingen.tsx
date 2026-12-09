@@ -10,22 +10,34 @@
  * Het besluitenlogboek kun je ook filteren op datum (document niveau 2).
  * Besluitenlogboek (keuze Isabella): de zoekbalk staat altijd in beeld. De andere
  * filters zitten achter een knop Filteren met een filter-icoon, zodat het rustig blijft.
+ *
+ * Feedback 25 november (kennisdelingssessie):
+ * - "Hoe voer ik nieuwe besluiten op?": knop Besluit toevoegen in het Besluitenlogboek.
+ * - "Kan je al makkelijk acties toevoegen?": knop Actie toevoegen in de Actielijst.
+ * - Besluiten en acties uit het verslag van een overleg komen hier ook vanzelf in (zie Verslag.tsx).
+ *   Bij een actie staat uit welk overleg hij komt.
+ * - "De actielijst moet echt gericht zijn op de community": de tekst bovenaan zegt dat het de
+ *   acties van de hele MijnInkomen-community zijn, en je ziet bij elke actie uit welk overleg hij komt.
  */
 import { Button } from '@nl-design-system-candidate/button-react/css';
-import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
+import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Badge } from '../../components/Badge/Badge';
 import '../../components/Formulier/Formulier.css';
 import {
   actieStatussen,
   alleGemeenten,
   besluitStatussen,
-  besluiten,
   isEigenaar,
   isMijnActie,
+  overleggen,
   vergaderingen,
   type ActieStatus,
+  type BesluitStatus,
+  type Gemeente,
+  type Overleg,
 } from '../../content/community';
-import { termijn, useActies, wijzigActie, dagenTot, type Actie } from './acties';
+import { termijn, useActies, wijzigActie, dagenTot, voegActieToe, type Actie } from './acties';
+import { useBesluiten, voegBesluitToe } from './besluiten';
 import { AgendaKalender } from './Agenda';
 import { CommunityPagina, Datum, TabelVak } from './CommunityPagina';
 import { useGebruiker } from './gebruiker';
@@ -37,7 +49,293 @@ const FilterIcoon = () => (
   </svg>
 );
 
+/** Plusje voor de knoppen Toevoegen (alleen versiering, de knop heeft zelf tekst) */
+const Plus = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
+const vandaag = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+/** Eén verplicht tekstveld met foutmelding, voor de formulieren hieronder */
+function Verplicht({ id, label, fout, children }: { id: string; label: string; fout?: string; children: ReactNode }) {
+  return (
+    <div className="mijninkomen-formulier__veld">
+      <label htmlFor={id} className="mijninkomen-formulier__label">
+        {label}
+        <span aria-hidden="true"> *</span>
+      </label>
+      {fout && (
+        <p id={`${id}-fout`} className="mijninkomen-formulier__fout">
+          <span aria-hidden="true">⚠ </span>
+          {fout}
+        </p>
+      )}
+      {children}
+    </div>
+  );
+}
+
+/** Formulier: een nieuw besluit vastleggen (feedback 25 november: "Hoe voer ik nieuwe besluiten op?") */
+function BesluitToevoegen({ klaar }: { klaar: (melding?: string) => void }) {
+  const [besluit, setBesluit] = useState('');
+  const [overleg, setOverleg] = useState<Overleg>(overleggen[0].naam);
+  const [datum, setDatum] = useState(vandaag());
+  const [voorAlle, setVoorAlle] = useState(true);
+  const [gemeenten, setGemeenten] = useState<Gemeente[]>([]);
+  const [status, setStatus] = useState<BesluitStatus>('Besloten');
+  const [fouten, setFouten] = useState<{ besluit?: string; gemeenten?: string }>({});
+  const kopRef = useRef<HTMLHeadingElement>(null);
+  const besluitRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    kopRef.current?.focus();
+  }, []);
+
+  function opslaan(e: FormEvent) {
+    e.preventDefault();
+    const nieuw: typeof fouten = {};
+    if (!besluit.trim()) nieuw.besluit = 'Schrijf op wat er is besloten.';
+    if (!voorAlle && gemeenten.length === 0) nieuw.gemeenten = 'Kies voor welke gemeenten het besluit geldt.';
+    setFouten(nieuw);
+    if (nieuw.besluit) return besluitRef.current?.focus();
+    if (nieuw.gemeenten) return document.getElementById('nb-gemeente-0')?.focus();
+    voegBesluitToe({ datum, besluit: besluit.trim(), overleg, gemeenten: voorAlle ? 'Alle' : gemeenten, status });
+    klaar('Het besluit staat nu in het Besluitenlogboek.');
+  }
+
+  return (
+    <form className="mijninkomen-init-paneel mijninkomen-toevoegen" onSubmit={opslaan} noValidate aria-labelledby="nb-kop">
+      <h2 id="nb-kop" ref={kopRef} tabIndex={-1} className="mijninkomen-actie-form__kop">
+        Besluit toevoegen
+      </h2>
+      <p className="mijninkomen-formulier__uitleg">
+        Meestal legt het programmateam de besluiten vast na het overleg, uit het verslag. Velden met een * zijn verplicht.
+      </p>
+      <Verplicht id="nb-besluit" label="Wat is er besloten?" fout={fouten.besluit}>
+        <textarea
+          id="nb-besluit"
+          ref={besluitRef}
+          rows={3}
+          className={`mijninkomen-formulier__invoer${fouten.besluit ? ' mijninkomen-formulier__invoer--fout' : ''}`}
+          value={besluit}
+          aria-required="true"
+          aria-invalid={fouten.besluit ? true : undefined}
+          aria-describedby={fouten.besluit ? 'nb-besluit-fout' : undefined}
+          onChange={(e) => setBesluit(e.target.value)}
+        />
+      </Verplicht>
+      <div className="mijninkomen-agendapunt__twee">
+        <Verplicht id="nb-overleg" label="In welk overleg?">
+          <select id="nb-overleg" className="mijninkomen-formulier__invoer" value={overleg} aria-required="true" onChange={(e) => setOverleg(e.target.value as Overleg)}>
+            {overleggen.map((o) => (
+              <option key={o.id}>{o.naam}</option>
+            ))}
+          </select>
+        </Verplicht>
+        <Verplicht id="nb-datum" label="Datum van het overleg">
+          <input id="nb-datum" type="date" max={vandaag()} className="mijninkomen-formulier__invoer" value={datum} aria-required="true" onChange={(e) => setDatum(e.target.value || datum)} />
+        </Verplicht>
+      </div>
+      <fieldset className="mijninkomen-formulier__groep mijninkomen-formulier__veld">
+        <legend className="mijninkomen-formulier__label">Voor wie geldt het besluit?</legend>
+        <div className="mijninkomen-formulier__vakje">
+          <input id="nb-alle" type="radio" name="nb-voor" checked={voorAlle} onChange={() => setVoorAlle(true)} />
+          <label htmlFor="nb-alle">Alle gemeenten</label>
+        </div>
+        <div className="mijninkomen-formulier__vakje">
+          <input id="nb-sommige" type="radio" name="nb-voor" checked={!voorAlle} onChange={() => setVoorAlle(false)} />
+          <label htmlFor="nb-sommige">Bepaalde gemeenten</label>
+        </div>
+      </fieldset>
+      {!voorAlle && (
+        <fieldset className="mijninkomen-formulier__groep mijninkomen-formulier__veld" aria-describedby={fouten.gemeenten ? 'nb-gemeente-fout' : undefined}>
+          <legend className="mijninkomen-formulier__label">
+            Welke gemeenten?<span aria-hidden="true"> *</span>
+          </legend>
+          {fouten.gemeenten && (
+            <p id="nb-gemeente-fout" className="mijninkomen-formulier__fout">
+              <span aria-hidden="true">⚠ </span>
+              {fouten.gemeenten}
+            </p>
+          )}
+          {alleGemeenten.map((g, i) => (
+            <div key={g} className="mijninkomen-formulier__vakje">
+              <input
+                id={`nb-gemeente-${i}`}
+                type="checkbox"
+                checked={gemeenten.includes(g)}
+                onChange={(e) => setGemeenten(e.target.checked ? [...gemeenten, g] : gemeenten.filter((x) => x !== g))}
+              />
+              <label htmlFor={`nb-gemeente-${i}`}>{g}</label>
+            </div>
+          ))}
+        </fieldset>
+      )}
+      <div className="mijninkomen-formulier__veld">
+        <label htmlFor="nb-status" className="mijninkomen-formulier__label">Status</label>
+        <select id="nb-status" className="mijninkomen-formulier__invoer" value={status} onChange={(e) => setStatus(e.target.value as BesluitStatus)}>
+          {besluitStatussen.map((s) => (
+            <option key={s}>{s}</option>
+          ))}
+        </select>
+      </div>
+      <div className="mijninkomen-button-group">
+        <Button type="submit" purpose="primary">Besluit opslaan</Button>
+        <Button type="button" purpose="subtle" onClick={() => klaar()}>Annuleren</Button>
+      </div>
+    </form>
+  );
+}
+
+/** Formulier: een nieuwe actie toevoegen (feedback 25 november: "Kan je al makkelijk acties toevoegen?") */
+function ActieToevoegen({ klaar }: { klaar: (melding?: string) => void }) {
+  const gebruiker = useGebruiker();
+  const [actie, setActie] = useState('');
+  const [eigenaar, setEigenaar] = useState(gebruiker.naam);
+  const [soort, setSoort] = useState<'Landelijk' | 'Lokaal'>('Landelijk');
+  const [gemeente, setGemeente] = useState<Gemeente>(gebruiker.gemeente === 'Programmateam' ? alleGemeenten[0] : gebruiker.gemeente);
+  const [streefdatum, setStreefdatum] = useState('');
+  const [overleg, setOverleg] = useState('');
+  const [fouten, setFouten] = useState<{ actie?: string; eigenaar?: string; streefdatum?: string }>({});
+  const kopRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    kopRef.current?.focus();
+  }, []);
+
+  function opslaan(e: FormEvent) {
+    e.preventDefault();
+    const nieuw: typeof fouten = {};
+    if (!actie.trim()) nieuw.actie = 'Schrijf op wat er moet gebeuren.';
+    if (!eigenaar.trim()) nieuw.eigenaar = 'Vul in wie de actie doet.';
+    if (!streefdatum) nieuw.streefdatum = 'Kies wanneer de actie klaar moet zijn.';
+    setFouten(nieuw);
+    const eerste = (['actie', 'eigenaar', 'streefdatum'] as const).find((k) => nieuw[k]);
+    if (eerste) return document.getElementById(`na-${eerste}`)?.focus();
+    voegActieToe({
+      actie: actie.trim(),
+      eigenaar: eigenaar.trim(),
+      eigenaarId: eigenaar.trim() === gebruiker.naam ? gebruiker.id : undefined,
+      overleg: (overleg || undefined) as Overleg | undefined,
+      gemeente: soort === 'Landelijk' ? 'Alle' : gemeente,
+      soort,
+      streefdatum,
+      status: 'Open',
+    });
+    klaar('De actie staat nu bovenaan de Actielijst.');
+  }
+
+  const veld = (k: keyof typeof fouten) => ({
+    'aria-required': true,
+    'aria-invalid': fouten[k] ? true : undefined,
+    'aria-describedby': fouten[k] ? `na-${k}-fout` : undefined,
+    className: `mijninkomen-formulier__invoer${fouten[k] ? ' mijninkomen-formulier__invoer--fout' : ''}`,
+  });
+
+  return (
+    <form className="mijninkomen-init-paneel mijninkomen-toevoegen" onSubmit={opslaan} noValidate aria-labelledby="na-kop">
+      <h2 id="na-kop" ref={kopRef} tabIndex={-1} className="mijninkomen-actie-form__kop">
+        Actie toevoegen
+      </h2>
+      <p className="mijninkomen-formulier__uitleg">Velden met een * zijn verplicht.</p>
+      <Verplicht id="na-actie" label="Wat moet er gebeuren?" fout={fouten.actie}>
+        <input id="na-actie" type="text" value={actie} onChange={(e) => setActie(e.target.value)} {...veld('actie')} />
+      </Verplicht>
+      <div className="mijninkomen-agendapunt__twee">
+        <Verplicht id="na-eigenaar" label="Wie doet het?" fout={fouten.eigenaar}>
+          <input id="na-eigenaar" type="text" value={eigenaar} onChange={(e) => setEigenaar(e.target.value)} {...veld('eigenaar')} />
+        </Verplicht>
+        <Verplicht id="na-streefdatum" label="Klaar op" fout={fouten.streefdatum}>
+          <input id="na-streefdatum" type="date" min={vandaag()} value={streefdatum} onChange={(e) => setStreefdatum(e.target.value)} {...veld('streefdatum')} />
+        </Verplicht>
+      </div>
+      <fieldset className="mijninkomen-formulier__groep mijninkomen-formulier__veld">
+        <legend className="mijninkomen-formulier__label">Voor wie is de actie?</legend>
+        <div className="mijninkomen-formulier__vakje">
+          <input id="na-landelijk" type="radio" name="na-soort" checked={soort === 'Landelijk'} onChange={() => setSoort('Landelijk')} />
+          <label htmlFor="na-landelijk">Landelijk: voor de hele MijnInkomen-community</label>
+        </div>
+        <div className="mijninkomen-formulier__vakje">
+          <input id="na-lokaal" type="radio" name="na-soort" checked={soort === 'Lokaal'} onChange={() => setSoort('Lokaal')} />
+          <label htmlFor="na-lokaal">Lokaal: voor één gemeente</label>
+        </div>
+      </fieldset>
+      <div className="mijninkomen-agendapunt__twee">
+        {soort === 'Lokaal' && (
+          <div className="mijninkomen-formulier__veld">
+            <label htmlFor="na-gemeente" className="mijninkomen-formulier__label">Welke gemeente?</label>
+            <select id="na-gemeente" className="mijninkomen-formulier__invoer" value={gemeente} onChange={(e) => setGemeente(e.target.value as Gemeente)}>
+              {alleGemeenten.map((g) => (
+                <option key={g}>{g}</option>
+              ))}
+            </select>
+          </div>
+        )}
+        <div className="mijninkomen-formulier__veld">
+          <label htmlFor="na-overleg" className="mijninkomen-formulier__label">Uit welk overleg?</label>
+          <select id="na-overleg" className="mijninkomen-formulier__invoer" value={overleg} onChange={(e) => setOverleg(e.target.value)}>
+            <option value="">Niet uit een overleg</option>
+            {overleggen.map((o) => (
+              <option key={o.id}>{o.naam}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <div className="mijninkomen-button-group">
+        <Button type="submit" purpose="primary">Actie opslaan</Button>
+        <Button type="button" purpose="subtle" onClick={() => klaar()}>Annuleren</Button>
+      </div>
+    </form>
+  );
+}
+
+/**
+ * Een rij met links het aantal resultaten en rechts de knop Toevoegen (keuze Isabella: rustig,
+ * onder de zoekbalk en de filters). Het formulier opent onder de rij; daarna een melding.
+ */
+function Toevoegen({ knop, aantal, formulier }: { knop: string; aantal: ReactNode; formulier: (klaar: (melding?: string) => void) => ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const [melding, setMelding] = useState('');
+  const knopRef = useRef<HTMLButtonElement>(null);
+
+  function klaar(nieuweMelding?: string) {
+    setOpen(false);
+    setMelding(nieuweMelding ?? '');
+    requestAnimationFrame(() => knopRef.current?.focus());
+  }
+
+  return (
+    <>
+      <div className="mijninkomen-toevoegen__rij">
+        {aantal}
+        <Button
+          ref={knopRef}
+          purpose="secondary"
+          iconStart={<Plus />}
+          aria-expanded={open}
+          onClick={() => {
+            setMelding('');
+            setOpen(!open);
+          }}
+        >
+          {knop}
+        </Button>
+      </div>
+      {open && formulier(klaar)}
+      <p role="status" className="mijninkomen-actie-melding">
+        {melding}
+      </p>
+    </>
+  );
+}
+
 function BesluitenLogboek() {
+  const besluiten = useBesluiten();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [zoek, setZoek] = useState('');
   const [status, setStatus] = useState('');
@@ -118,9 +416,15 @@ function BesluitenLogboek() {
         )}
       </div>
       {/* aria-live: schermlezers horen hoeveel besluiten er zijn na het filteren */}
-      <p className="mijninkomen-filters__aantal" aria-live="polite">
-        {resultaat.length === 1 ? '1 besluit' : `${resultaat.length} besluiten`}
-      </p>
+      <Toevoegen
+        knop="Besluit toevoegen"
+        aantal={
+          <p className="mijninkomen-filters__aantal" aria-live="polite">
+            {resultaat.length === 1 ? '1 besluit' : `${resultaat.length} besluiten`}
+          </p>
+        }
+        formulier={(klaar) => <BesluitToevoegen klaar={klaar} />}
+      />
       <TabelVak label="Besluitenlogboek">
         <table className="mijninkomen-tabel">
           <thead>
@@ -200,7 +504,7 @@ function ActieBijwerken({ actie, id, klaar }: { actie: Actie; id: string; klaar:
         </select>
       </div>
       <div className="mijninkomen-formulier__veld">
-        <label htmlFor={`${id}-datum`} className="mijninkomen-formulier__label">Nieuwe streefdatum (niet verplicht)</label>
+        <label htmlFor={`${id}-datum`} className="mijninkomen-formulier__label">Nieuwe streefdatum</label>
         <p id={`${id}-datum-uitleg`} className="mijninkomen-formulier__omschrijving">
           Alleen invullen als de actie later klaar is dan gepland.
         </p>
@@ -214,7 +518,7 @@ function ActieBijwerken({ actie, id, klaar }: { actie: Actie; id: string; klaar:
         />
       </div>
       <div className="mijninkomen-formulier__veld">
-        <label htmlFor={`${id}-opmerking`} className="mijninkomen-formulier__label">Opmerking (niet verplicht)</label>
+        <label htmlFor={`${id}-opmerking`} className="mijninkomen-formulier__label">Opmerking</label>
         <p id={`${id}-opmerking-uitleg`} className="mijninkomen-formulier__omschrijving">
           Bijvoorbeeld wat je al hebt gedaan, of waarom het langer duurt.
         </p>
@@ -279,9 +583,15 @@ function Actielijst() {
           </label>
         </div>
       </div>
-      <p className="mijninkomen-filters__aantal" aria-live="polite">
-        {resultaat.length === 1 ? '1 actie' : `${resultaat.length} acties`}
-      </p>
+      <Toevoegen
+        knop="Actie toevoegen"
+        aantal={
+          <p className="mijninkomen-filters__aantal" aria-live="polite">
+            {resultaat.length === 1 ? '1 actie' : `${resultaat.length} acties`}
+          </p>
+        }
+        formulier={(klaar) => <ActieToevoegen klaar={klaar} />}
+      />
       {/* Bevestiging na opslaan, wordt voorgelezen */}
       <p role="status" className="mijninkomen-actie-melding">
         {melding}
@@ -308,6 +618,12 @@ function Actielijst() {
                   <tr>
                     <td>
                       {a.actie}
+                      {a.overleg && (
+                        <>
+                          <br />
+                          <span className="mijninkomen-tabel__klein">Uit overleg: {a.overleg}</span>
+                        </>
+                      )}
                       {a.opmerking && (
                         <>
                           <br />

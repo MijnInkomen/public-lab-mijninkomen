@@ -259,9 +259,11 @@ export const vergaderingen = {
   agendaTitel: "Agenda's",
   agendaTekst: 'Hier zie je wanneer de vaste overleggen zijn en wat er op de agenda staat. Zo kun je je goed voorbereiden. Klik op een overleg voor meer informatie.',
   besluitenTitel: 'Besluitenlogboek',
-  besluitenTekst: 'Hier zie je alle besluiten uit de overleggen op één plek. Zo hoef je niet meer te zoeken in losse notulen. Zoek op een woord of gebruik de knop Filteren.',
+  // Feedback 25 november: je kunt hier ook zelf een besluit toevoegen
+  besluitenTekst: 'Hier zie je alle besluiten uit de overleggen op één plek. Zo hoef je niet meer te zoeken in losse notulen. Zoek op een woord of gebruik de knop Filteren. Een nieuw besluit voeg je toe met de knop Besluit toevoegen, of het komt vanzelf uit het verslag van een overleg.',
   actiesTitel: 'Actielijst',
-  actiesTekst: 'Hier zie je wie wat moet doen na de overleggen, en wanneer het klaar moet zijn. Zo blijft er niets liggen. Een actie is landelijk (voor iedereen) of lokaal (voor één gemeente).',
+  // Feedback 25 november: de actielijst moet echt gericht zijn op de community
+  actiesTekst: 'Hier zie je de acties van de MijnInkomen-community: wie wat doet na de overleggen, en wanneer het klaar moet zijn. Zo blijft er niets liggen. Een actie is landelijk (voor de hele community) of lokaal (voor één gemeente). Een nieuwe actie voeg je toe met de knop Actie toevoegen, of hij komt vanzelf uit het verslag van een overleg.',
 };
 
 /**
@@ -379,6 +381,9 @@ export type BesluitStatus = 'Besloten' | 'In uitvoering' | 'Uitgevoerd' | 'Uitge
 export const besluitStatussen: BesluitStatus[] = ['Besloten', 'In uitvoering', 'Uitgevoerd', 'Uitgesteld'];
 
 export const besluiten: { datum: string; besluit: string; overleg: Overleg; gemeenten: Gemeente[] | 'Alle'; status: BesluitStatus }[] = [
+  // Uit het voorbeeldverslag van 12 november (zie pages/community/verslagen.ts)
+  { datum: '2026-11-12', besluit: 'De jaarplanning voor 2027 wordt in januari vastgesteld.', overleg: 'Stuurgroepoverleg', gemeenten: 'Alle', status: 'Besloten' },
+  { datum: '2026-11-12', besluit: 'Nieuwe initiatieven worden voortaan elk kwartaal beoordeeld.', overleg: 'Stuurgroepoverleg', gemeenten: 'Alle', status: 'In uitvoering' },
   { datum: '2026-10-15', besluit: 'Enschede en Lelystad mogen toetreden tot MijnInkomen.', overleg: 'Stuurgroepoverleg', gemeenten: ['Enschede', 'Lelystad'], status: 'Besloten' },
   { datum: '2026-10-15', besluit: 'Het basisproces bijzondere bijstand wordt de standaard voor alle gemeenten.', overleg: 'Stuurgroepoverleg', gemeenten: 'Alle', status: 'In uitvoering' },
   { datum: '2026-10-08', besluit: 'Epics en user stories worden voortaan bijgehouden in GitHub, niet meer in Jira.', overleg: 'Product Owner-overleg', gemeenten: 'Alle', status: 'In uitvoering' },
@@ -397,11 +402,16 @@ export const acties: {
   eigenaarId?: string;
   /** Laatste opmerking van de eigenaar bij het bijwerken (keuze Isabella) */
   opmerking?: string;
+  /** Uit welk overleg de actie komt (feedback 25 november: acties horen bij het verslag) */
+  overleg?: Overleg;
   gemeente: Gemeente | 'Alle';
   soort: 'Landelijk' | 'Lokaal';
   streefdatum: string;
   status: ActieStatus;
 }[] = [
+  // Uit het voorbeeldverslag van 12 november (zie pages/community/verslagen.ts)
+  { actie: 'Concept-jaarplanning 2027 delen met de stuurgroep', eigenaar: 'Programmateam', overleg: 'Stuurgroepoverleg', gemeente: 'Alle', soort: 'Landelijk', streefdatum: '2026-12-18', status: 'In behandeling' },
+  { actie: 'Initiatieven van het afgelopen kwartaal klaarzetten voor beoordeling', eigenaar: 'Programmateam', overleg: 'Stuurgroepoverleg', gemeente: 'Alle', soort: 'Landelijk', streefdatum: '2027-01-08', status: 'Open' },
   { actie: 'Feedback geven op het basisproces bijzondere bijstand', eigenaar: 'Sanne de Vries', eigenaarId: 'po', gemeente: 'Utrecht', soort: 'Lokaal', streefdatum: '2026-11-10', status: 'Open' },
   { actie: 'Export van de Jira-epics omzetten naar CSV voor GitHub', eigenaar: 'Programmateam', gemeente: 'Alle', soort: 'Landelijk', streefdatum: '2026-11-14', status: 'In behandeling' },
   { actie: 'Testscenario’s ALO voor Amsterdam afronden', eigenaar: 'Fatima El Amrani', gemeente: 'Amsterdam', soort: 'Lokaal', streefdatum: '2026-11-21', status: 'Open' },
@@ -424,6 +434,8 @@ export const steden = {
   mensenTekst: 'De mensen die meedoen of meedenken in de samenwerking, per gemeente en daarbuiten.',
   leveranciersTitel: 'Leveranciers',
   leveranciersTekst: 'Deze bedrijven leveren de software waar MijnInkomen op draait. Je ziet ze ook terug in de roadmap.',
+  // Feedback 25 november: hoe werk je dit overzicht bij?
+  bijwerkenTekst: 'Je eigen gegevens wijzig je zelf bij Account. Zo blijft dit overzicht kloppen. Een nieuwe contactpersoon vraagt zelf toegang aan, en staat hier daarna vanzelf bij. De rol van een gemeente verandert alleen na een besluit van de stuurgroep.',
   privacy: 'In het prototype staan geen e-mailadressen of telefoonnummers. In de echte omgeving zie je hier hoe je iemand bereikt.',
   // Document Fares Kamel (Public Lab): Aanvaardvoorwaarden deelname MijnInkomen (concept)
   voorwaardenTitel: 'Voorwaarden voor deelname',
@@ -524,8 +536,39 @@ export const roadmap = {
   backlogBron: 'Bron: export uit Jira (project TIO, november 2026). De user stories staan in Jira.',
   fasenTitel: 'Wat betekenen de fasen?',
   synclogTitel: 'Koppeling met Jira en GitHub',
-  synclogTekst: 'Hier zie je wanneer de roadmap voor het laatst is bijgewerkt vanuit Jira (Den Haag) en GitHub. Zo weet je of je naar de nieuwste planning kijkt.',
+  synclogTekst: 'Hier zie je wanneer de roadmap voor het laatst is bijgewerkt vanuit Jira en GitHub. Zo weet je of je naar de nieuwste planning kijkt.',
 };
+
+/**
+ * Feedback 25 november (kennisdelingssessie):
+ * - "Feedback op roadmap: wil graag high-level de thema's zien"
+ * - "Wat er nog niet is, is de doelen van de jaarplanning opnemen"
+ * Keuze Isabella: bovenaan de Tijdlijn eerst de doelen van het jaar en de thema's op hoofdlijnen,
+ * daarna pas alle epics. De thema's zijn een indeling van de ontwikkellijnen uit de Excel.
+ * De doelen en de indeling zijn een voorstel: ze moeten nog worden bevestigd met de jaarplanning.
+ */
+export const roadmapHoofdlijnen = {
+  doelenTitel: 'Doelen voor 2027',
+  doelenTekst: 'Dit willen we als MijnInkomen in 2027 bereiken. Elk thema hieronder draagt bij aan deze doelen.',
+  themasTitel: "Thema's",
+  themasTekst: 'De ontwikkellijnen uit de roadmap, samengevat in vijf thema\'s. Onder de thema\'s zie je alle epics per ontwikkellijn.',
+  voorstel: 'Voorstel: nog te bevestigen met de jaarplanning',
+};
+
+export const jaardoelen: { doel: string; uitleg: string; icoon: string }[] = [
+  { doel: 'MijnInkomen 1.0 is klaar', icoon: 'vlag', uitleg: 'Alle deelnemende gemeenten werken met dezelfde basisversie.' },
+  { doel: 'Meer regelingen via MijnInkomen', icoon: 'stapel', uitleg: 'Inwoners vragen meer regelingen aan op één plek, zoals bijzondere bijstand en Bbz.' },
+  { doel: 'Nieuwe gemeenten sluiten aan', icoon: 'mensen', uitleg: 'Gemeenten die zich oriënteren, kunnen makkelijk instappen.' },
+  { doel: 'Inwoners houden overzicht', icoon: 'oog', uitleg: 'Inwoners zien wat ze hebben aangevraagd en wat de stand van zaken is.' },
+];
+
+export const themas: { thema: string; uitleg: string; icoon: string; lijnen: string[] }[] = [
+  { thema: 'Een stevige basis', icoon: 'blokken', uitleg: 'De techniek en de architectuur op orde, zodat MijnInkomen veilig en betrouwbaar werkt.', lijnen: ['Hygiëne', 'Architectuur', "API's", 'Basis'] },
+  { thema: 'Nieuwe versies van MijnInkomen', icoon: 'raket', uitleg: 'Van versie 0.7 naar 1.0: één basisversie voor alle gemeenten.', lijnen: ['MijnInkomen 0.7', 'MijnInkomen 1.0', 'Baseline UT-DH'] },
+  { thema: 'Meer regelingen en processen', icoon: 'plus', uitleg: 'Meer regelingen aanvragen via MijnInkomen, en voorbereid zijn op nieuwe wetten.', lijnen: ['Xtra regelingen', 'Xtra processen', 'Participatiewet in Balans'] },
+  { thema: 'De inwoner centraal', icoon: 'persoon', uitleg: 'Inwoners houden overzicht, geven wijzigingen door en loggen makkelijk in.', lijnen: ['Inzicht en regie', 'Wijzigingen', 'Toegang'] },
+  { thema: 'Verder verbeteren', icoon: 'pijl', uitleg: 'Wat we leren van gebruikers, en wat nog moet worden bepaald.', lijnen: ['Doorontwikkeling', 'Nog te bepalen'] },
+];
 
 // De fasen zijn de statussen uit de Excel-roadmap van Vincent (plus "Niet doen")
 export type Fase = 'Roadmap' | 'Analyse' | 'Ontwerp' | 'Realisatie' | 'Niet doen';
@@ -541,8 +584,8 @@ export type SyncStatus = 'Gelukt' | 'Waarschuwing' | 'Mislukt';
 export const synclog: { bron: string; wat: string; wanneer: string; status: SyncStatus }[] = [
   { bron: 'GitHub – roadmap', wat: 'Status van 12 epics en 31 features bijgewerkt', wanneer: '3 november 2026, 08.00 uur', status: 'Gelukt' },
   { bron: 'GitHub – website', wat: '3 issues gevonden zonder epic', wanneer: '3 november 2026, 08.00 uur', status: 'Waarschuwing' },
-  { bron: 'Jira (Den Haag)', wat: '38 epics en 104 features geëxporteerd', wanneer: '2 november 2026, 09.14 uur', status: 'Gelukt' },
-  { bron: 'Jira (Den Haag)', wat: 'Geen verbinding, automatisch opnieuw geprobeerd', wanneer: '1 november 2026, 09.00 uur', status: 'Mislukt' },
+  { bron: 'Jira MijnInkomen', wat: '38 epics en 104 features geëxporteerd', wanneer: '2 november 2026, 09.14 uur', status: 'Gelukt' },
+  { bron: 'Jira MijnInkomen', wat: 'Geen verbinding, automatisch opnieuw geprobeerd', wanneer: '1 november 2026, 09.00 uur', status: 'Mislukt' },
 ];
 
 // ── 5. INITIATIEVEN & INNOVATIES ──

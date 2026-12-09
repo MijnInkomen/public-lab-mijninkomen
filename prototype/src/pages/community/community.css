@@ -440,6 +440,14 @@
 
 .mijninkomen-agenda__pijlen {
   display: flex;
+  align-items: center;
+  gap: var(--mijninkomen-space-xs);
+}
+
+/* De periode tussen de pijltjes: vaste breedte, zodat de pijltjes niet verspringen */
+.mijninkomen-agenda__pijlen .mijninkomen-agenda__periode {
+  min-width: 11ch;
+  text-align: center;
 }
 
 .mijninkomen-agenda__pijlen .nl-button {
@@ -2228,17 +2236,16 @@
 .mijninkomen-agenda__aandragen {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  gap: var(--mijninkomen-space-xs) var(--mijninkomen-space-s);
   align-items: center;
-  margin-bottom: var(--mijninkomen-space-m);
-  padding: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
-  border-radius: var(--mijninkomen-border-radius);
-  background-color: var(--mijninkomen-color-groen-zeer-licht);
+  justify-content: flex-end;
+  margin-block: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  font-size: 1rem;
 }
 
 .mijninkomen-agenda__aandragen p {
   margin: 0;
-  font-weight: 600;
+  color: var(--mijninkomen-text-subtle-color);
 }
 
 .mijninkomen-agendapunt {
@@ -2472,4 +2479,189 @@
   .mijninkomen-bord {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── Verslag bij een overleg (feedback 25 november, kennisdelingssessie) ── */
+.mijninkomen-verslag {
+  margin: var(--mijninkomen-space-m) 0;
+  padding-top: var(--mijninkomen-space-m);
+  border-top: 1px solid var(--mijninkomen-border-color);
+}
+
+.mijninkomen-verslag__lijst {
+  margin: 0 0 var(--mijninkomen-space-m);
+  padding-left: 1.25rem;
+}
+
+.mijninkomen-verslag__opbouw dt {
+  color: var(--mijninkomen-heading-color);
+  font-weight: 700;
+}
+
+.mijninkomen-verslag__opbouw dd {
+  margin: 0 0 var(--mijninkomen-space-s);
+  color: var(--mijninkomen-text-subtle-color);
+}
+
+.mijninkomen-verslag__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-m);
+}
+
+/* ── Toevoegen op de Actielijst, het Besluitenlogboek en Rollen en contactpersonen (feedback 25 november) ── */
+.mijninkomen-toevoegen {
+  margin: var(--mijninkomen-space-m) 0;
+}
+
+/* Aantal resultaten links, knop Toevoegen rechts */
+.mijninkomen-toevoegen__rij {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-s);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mijninkomen-toevoegen__rij .mijninkomen-filters__aantal {
+  margin: 0;
+}
+
+/* ── Roadmap: doelen en thema's op hoofdlijnen (feedback 25 november) ── */
+.mijninkomen-hoofdlijnen__kop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  align-items: center;
+}
+
+.mijninkomen-hoofdlijnen__kop h2 {
+  margin: 0;
+}
+
+.mijninkomen-hoofdlijnen__sub {
+  margin: var(--mijninkomen-space-m) 0 var(--mijninkomen-space-s);
+}
+
+/* Tegels: icoon + korte naam (doelen en thema's) */
+.mijninkomen-tegels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--mijninkomen-space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mijninkomen-tegel-klein {
+  display: flex;
+  gap: var(--mijninkomen-space-s);
+  align-items: center;
+  padding: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  border: 1px solid var(--mijninkomen-border-color);
+  border-radius: var(--mijninkomen-border-radius);
+  background-color: var(--mijninkomen-color-wit);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.mijninkomen-tegel-klein__icoon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--mijninkomen-color-groen-zeer-licht);
+  color: var(--mijninkomen-color-groen-donker);
+}
+
+/* Thema-tegel als knop: klik om het thema in de tijdlijn te openen */
+.mijninkomen-tegel-klein--knop {
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mijninkomen-tegel-klein--knop:hover {
+  border-color: var(--mijninkomen-color-groen);
+}
+
+.mijninkomen-tegel-klein--knop:focus-visible {
+  outline: 3px solid var(--mijninkomen-focus-outline-color);
+  outline-offset: 2px;
+}
+
+.mijninkomen-tegel-klein--knop[aria-pressed='true'] {
+  border: 2px solid var(--mijninkomen-color-groen);
+  background-color: var(--mijninkomen-color-groen-zeer-licht);
+}
+
+.mijninkomen-tegel-klein__extra {
+  display: block;
+  color: var(--mijninkomen-text-subtle-color);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+/* ── Werkbalk boven de tijdlijn (keuze Isabella): alle knoppen en filters in één rustig vak ── */
+.mijninkomen-werkbalk {
+  margin-block: var(--mijninkomen-space-m);
+  padding: var(--mijninkomen-space-m);
+  border: 1px solid var(--mijninkomen-border-color);
+  border-radius: var(--mijninkomen-border-radius);
+  background-color: var(--mijninkomen-color-grijs-vlak);
+}
+
+.mijninkomen-werkbalk__boven {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-m);
+  align-items: flex-end;
+}
+
+.mijninkomen-werkbalk__zoek {
+  flex: 1;
+  min-width: 14rem;
+  margin: 0;
+}
+
+.mijninkomen-werkbalk__zoek .mijninkomen-formulier__invoer {
+  max-width: none;
+  background-color: var(--mijninkomen-color-wit);
+}
+
+.mijninkomen-werkbalk__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-s) var(--mijninkomen-space-l);
+  align-items: flex-end;
+  margin-top: var(--mijninkomen-space-m);
+}
+
+.mijninkomen-werkbalk__filters[hidden] {
+  display: none;
+}
+
+.mijninkomen-werkbalk__filters .mijninkomen-formulier__veld {
+  margin: 0;
+}
+
+.mijninkomen-werkbalk__onder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-s);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--mijninkomen-space-m);
+  padding-top: var(--mijninkomen-space-s);
+  border-top: 1px solid var(--mijninkomen-border-color);
+}
+
+.mijninkomen-werkbalk__onder .mijninkomen-filters__aantal {
+  margin: 0;
 }

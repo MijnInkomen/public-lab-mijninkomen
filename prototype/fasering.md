@@ -76,6 +76,27 @@ Voor de demo werkt de knop Inloggen zonder gegevens, en alle namen zijn verzonne
 
 Hoe niveau 2 daarna verder is gegroeid, houd ik bij in `fasering-niveau-2.md`.
 
+## Fase 8 – Heuristische evaluatie afgerond
+
+**Bron:** Eigen onderzoek (heuristische evaluatie met de tien heuristieken van Nielsen, zie `onderzoek/heuristische-evaluatie.md`)
+
+Ik heb de open bevindingen van niveau 1 opgelost of bewust laten staan. Het prototype is ontworpen voor een laptop; bevindingen die alleen op een telefoon spelen, heb ik weggelaten.
+
+| Bevinding | Wat ik veranderde |
+|---|---|
+| Inloggen viel het meeste op, terwijl de meeste bezoekers geen lid zijn | Inloggen is nu een secundaire knop |
+| Op de pagina Inloggen zag je niet waar je was | Inloggen in de kop krijgt dan een dikke streep, net als het menu |
+| Je zag niet dat LinkedIn een andere website is | De link heet nu "Volg ons op LinkedIn (externe website)" |
+| Hetzelfde icoon betekende op twee plekken iets anders | Eigen iconen op Home: een euroteken en een ster |
+| "'s-Hertogenbosch" brak af over twee regels | Een streepje dat niet afbreekt |
+| Stap 2 van Communitylid worden was geen actie, en noemde alleen de stuurgroep | "Plan een kennismakingsgesprek", met de stuurgroep en het programmateam |
+| De datum van het kennismakingsgesprek moest je zelf typen | Je kiest de datum nu in een kalender |
+| Het formulier Toegang aanvragen had geen eigen kopje | Kopje "Vraag toegang aan" |
+| De privacyverklaring had geen klein kopje boven de titel | Klein kopje "Je gegevens" |
+| Alleen "(niet verplicht)" bij het ene veld dat niet verplicht was | Een sterretje bij elk verplicht veld, ook voor schermlezers |
+
+Bewust niet opgelost: de dubbele naam in het kruimelpad en het kleine kopje (een vaste opbouw voor schermlezers), en "Lees meer" naar een bijna lege projectpagina (de uitleg komt later van de opdrachtgever).
+
 ## Hoe ik werk
 
 Zodra de requirements zijn opgehaald, bedenk ik per pagina wat erin moet komen. Dat leg ik vast in een schets of document, en dan laat ik het bouwen met de eisen van NL Design System, de WCAG en development erbij. Daarna bekijk ik het zelf in de browser en beslis ik wat beter moet.
@@ -107,4 +128,5 @@ De volgende stappen zijn:
 | 5 Versie 2.1 | Feedbackverslag van Vincent, link versie 2                  | [Link versie 2](https://claude.ai/artifact/GB4aieUrnUGjK1U97CM5AK), sitemap.md, componenten.md |
 | 6 Controle   | WCAG- en B1-controle                                        | AI-verantwoording.md                                                                           |
 | 7 Niveau 2   | Document van Tess, screenshots van het prototype            | Teams (document van Tess), branch feat/prototype-niveau-2                                      |
+| 8 Evaluatie  | Heuristische evaluatie en UX-onderzoek                      | onderzoek/heuristische-evaluatie.md, onderzoek/ux-onderzoek-nielsen.md                         |
 | Alle fases   | Wat ik deed en wat AI deed                                  | AI-verantwoording.md                                                                           |

@@ -56,7 +56,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
         </div>
         <div>
           <dt>{projectDetail.gemeenten}</dt>
-          <dd>{project.gemeenten}</dd>
+          <dd>{project.gemeenten.replace("'s-", "'s\u2011")}</dd>
         </div>
         <div>
           <dt>{projectDetail.bijgewerkt}</dt>

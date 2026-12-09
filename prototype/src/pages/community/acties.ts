@@ -2,6 +2,8 @@
  * De acties in het prototype, met wat de gebruiker heeft bijgewerkt (keuze Isabella:
  * je kunt je eigen acties bijwerken op de Actielijst). Home en Actielijst lezen allebei
  * uit deze lijst, dus een wijziging zie je meteen op beide pagina's.
+ * Feedback 25 november ("kan je al makkelijk acties toevoegen?"): je voegt een actie toe op de
+ * Actielijst, of hij komt uit het verslag van een overleg (zie verslagen.ts).
  * In het prototype wordt niets opgeslagen: na verversen staat alles weer op de beginwaarde.
  */
 import { useSyncExternalStore } from 'react';
@@ -11,6 +13,12 @@ export type Actie = (typeof beginActies)[number];
 
 let lijst: Actie[] = beginActies.map((a) => ({ ...a }));
 const luisteraars = new Set<() => void>();
+
+/** Voeg een nieuwe actie toe. Hij komt bovenaan de lijst. */
+export function voegActieToe(actie: Actie) {
+  lijst = [actie, ...lijst];
+  luisteraars.forEach((l) => l());
+}
 
 /** Werk één actie bij (status, nieuwe streefdatum en/of opmerking) */
 export function wijzigActie(naam: string, wijziging: { status: ActieStatus; streefdatum?: string; opmerking?: string }) {

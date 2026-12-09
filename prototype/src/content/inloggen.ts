@@ -28,6 +28,7 @@ export const geenLid = {
 
 export const toegang = {
   bovenkop: 'Alleen na een kennismakingsgesprek',
+  formulierTitel: 'Vraag toegang aan',
   titel: 'Toegang aanvragen',
   tekst: 'Heb je een kennismakingsgesprek gehad? Dan kun je hier toegang tot de communityomgeving aanvragen.',
   letOp: 'Nog geen kennismakingsgesprek gehad? Dan kun je nog geen toegang aanvragen.',

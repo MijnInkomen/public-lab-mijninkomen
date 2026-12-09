@@ -9,6 +9,10 @@
  *    (feedback Vincent: niet in gebruik, in onderzoek, in ontwikkeling, in gebruik).
  * 3. Voorwaarden voor deelname (/community/steden/voorwaarden): het document van Fares Kamel
  *    (feedback Vincent 24 november: belangrijk voor collega's van MijnInkomen).
+ * Feedback 25 november ("Hoe werk ik het overzicht van rollen en contactpersonen bij?"):
+ * keuze Isabella: niemand wijzigt de gegevens van een ander. Je eigen gegevens wijzig je zelf bij
+ * Account. Een nieuwe contactpersoon vraagt zelf toegang aan. De rol van een gemeente verandert
+ * alleen na een besluit van de stuurgroep. Dat staat boven de tabel, met een link naar Account.
  * De tabellen hebben echte koppen (th met scope), zodat schermlezers bij elke
  * cel voorlezen bij welke gemeente en regeling hij hoort.
  */
@@ -42,6 +46,9 @@ export function StedenRollen() {
       {/* Deelnemende gemeenten met hun rol */}
       <section className="mijninkomen-c-sectie" aria-labelledby="s-gemeenten">
         <Heading level={2} id="s-gemeenten" appearance="level-3">{steden.gemeentenTitel}</Heading>
+        <Paragraph>
+          {steden.bijwerkenTekst} <a href="/community/account">Naar Account</a>
+        </Paragraph>
         <TabelVak label={steden.gemeentenTitel}>
           <table className="mijninkomen-tabel">
             <thead>

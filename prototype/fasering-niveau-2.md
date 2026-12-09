@@ -96,11 +96,43 @@ Eigen keuzes in deze fase:
 
 **Bewijs:** WhatsApp-berichten van Vincent, stakeholderanalyse, Roadmap MijnInkomen.xlsx, Jira-export, document van Fares, link naar het prototype.
 
+## Fase 6 – Feedback uit de kennisdelingssessie van 25 november verwerkt
+
+**Bron:** Feedback (kennisdelingssessie met de stakeholders van MijnInkomen, 25 november)
+
+Tijdens de live demo gaven de stakeholders veel reacties. Vincent: "Ze worden hier hebberig!" Hun punten heb ik zo verwerkt:
+
+| Feedback | Wat ik veranderde | Bron |
+|---|---|---|
+| Bij een vergadering maak je notulen, en daar horen de besluiten en actiepunten bij (José) | Bij elk overleg dat geweest is, zie je in de agenda wat er uit het verslag komt: de samenvatting, de besluiten en de actiepunten, met een link naar het Besluitenlogboek en de Actielijst. Bij het stuurgroepoverleg van 12 november staat een ingevuld voorbeeld. | Feedback José |
+| Kan een vergadering in Teams worden opgenomen, met het verslag erin en de acties en besluiten automatisch verwerkt? | Het voorbeeldverslag komt "uit de opname in Teams". Hoe je het verslag uit Teams in de omgeving zet, komt in het handboek. Het echte automatisch verwerken hoort bij de bouw, niet bij het prototype. | Feedback stakeholders |
+| Hoe voer ik nieuwe besluiten op? | Knop "Besluit toevoegen" in het Besluitenlogboek | Feedback stakeholders |
+| Kan je al makkelijk acties toevoegen? | Knop "Actie toevoegen" in de Actielijst | Feedback stakeholders |
+| De actielijst moet echt gericht zijn op de community | De tekst bovenaan zegt nu dat het de acties van de hele MijnInkomen-community zijn. Bij elke actie zie je uit welk overleg hij komt. | Feedback stakeholders |
+| Hoe werk ik het overzicht van rollen en contactpersonen bij? | Boven de tabel staat nu hoe het werkt: je eigen gegevens wijzig je zelf bij Account (met een link), een nieuwe contactpersoon vraagt zelf toegang aan, en de rol van een gemeente verandert alleen na een besluit van de stuurgroep. | Feedback stakeholders |
+| Roadmap: graag de thema's op hoofdlijnen | Bovenaan de Tijdlijn staat het blok "Op hoofdlijnen" met vijf thema's als tegels (icoon, naam en aantal epics). Daaronder staan alle epics. | Feedback stakeholders |
+| De tijdlijn is te technisch | De inhoud blijft hetzelfde, maar het is makkelijker te lezen: bovenaan staat een rustig blok "Op hoofdlijnen" met tegels voor de doelen en de thema's. Klik je op een thema, dan gaan in de tijdlijn alleen de ontwikkellijnen van dat thema open. De kolommen heten naar de maanden ("sep – dec 2026") in plaats van "T3 2026". Alle knoppen en filters staan samen in één werkbalk. | Feedback stakeholders |
+| De doelen van de jaarplanning ontbreken | Bovenaan de Tijdlijn staan de doelen voor 2027, met het label "Voorstel: nog te bevestigen met de jaarplanning" | Feedback stakeholders |
+| Overal alleen over MijnInkomen spreken, niet over een stad | "Jira (Den Haag)" heet nu "Jira MijnInkomen" | Feedback stakeholders |
+
+Eigen keuzes in deze fase:
+
+- Niemand wijzigt de gegevens van een ander. Je wijzigt alleen je eigen gegevens, bij Account. Dat is veiliger en beter voor de privacy.
+- In de agenda staat de maand nu tussen de pijltjes, en "Agendapunt aandragen" staat klein onder de agenda. Bovenaan was het te druk.
+- Op de Tijdlijn staan alle knoppen en filters nu samen in één rustige werkbalk. Alleen zoeken staat altijd in beeld; de andere filters zitten achter Filteren, net als in het Besluitenlogboek. Er is één knop met pijltjes in plaats van twee: "Alles uitklappen" wordt "Alles inklappen" zodra er iets open staat.
+- De knoppen "Besluit toevoegen" en "Actie toevoegen" staan rechts naast het aantal resultaten, onder de zoekbalk. Zo blijft het rustig.
+- Bij een verslag hoef je in het prototype niets in te vullen. Ik laat alleen zien wat erin komt.
+- De doelen voor 2027 en de indeling in thema's zijn een voorstel van mij, omdat ik de echte jaarplanning niet heb. Daarom staat er een label bij.
+- Alle nieuwe formulieren werken zoals de andere: een sterretje bij verplichte velden, de foutmelding bij het veld, en de focus gaat naar het formulier en daarna terug naar de knop (WCAG).
+- Een paar punten horen in het handboek, en niet in het prototype: vergaderen in Teams en laten transcriberen, het verslag bij het overleg zetten, de actielijst gebruiken, en de rollen en contactpersonen bijwerken. Die heb ik doorgegeven voor het handboek.
+
+**Bewijs:** aantekeningen van de kennisdelingssessie van 25 november, link naar het prototype.
+
 ## Wat er nog komt
 
-1. Uitzoeken of er ook features in Jira staan, en die dan toevoegen.
-2. Valideren met Selmar en José.
-3. De laatste puntjes op de i met mijn team, en daarna de overdracht.
+1. De doelen en de thema's van de roadmap bevestigen met de jaarplanning.
+2. Valideren met Selmar en José, en de testrondes met medestudenten en ouders.
+3. De laatste puntjes op de i met mijn team, en daarna de overdracht en het handboek.
 
 ## Bewijsstukken per fase
 
@@ -111,4 +143,5 @@ Eigen keuzes in deze fase:
 | 3 Structuur en bediening | Eigen keuze | Screenshots, AI-verantwoording |
 | 4 Overzichtelijker en levendiger | Eigen keuze | [Prototype versie 3](https://claude.ai/artifact/JhQMAcutRmxA7buTSndGDT), screenshots |
 | 5 Feedback op prototype | Feedback en document | Berichten van Vincent, stakeholderanalyse, Excel-roadmap, document van Fares |
+| 6 Feedback kennisdelingssessie | Feedback | Aantekeningen van 25 november, prototype |
 | Alle fases | | AI-verantwoording.md, geschiedenis in GitLab |
