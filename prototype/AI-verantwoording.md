@@ -156,6 +156,21 @@ Isabella controleert de uitkomst en beslist wat er blijft.
 
 **Wat Claude deed:** de wijziging uitgevoerd volgens de NLDS-richtlijnen voor Breadcrumb Navigation, met de NLDS Link, en getest op toegankelijkheid op een groot en een klein scherm.
 
+## Mascotte Bij, de assistent (niveau 2)
+
+**Gevraagd:** Isabella dacht na over hoe ze MijnInkomen echt helemaal naar de wensen van de samenwerking kon maken. Toen kwam ze op het idee van een hulpje: een AI-assistent die je helpt met de moeilijkste vragen, zoals "Welke deadlines heb ik deze week?" of "Wat is er de afgelopen maand besloten?". Ze vindt dieren vaak leuker dan een poppetje van een mens, en een dier staat ook voor iedereen. Ze dacht na over welke dieren passen en kwam op twee opties:
+
+- **Een bij:** een bijenvolk werkt samen aan één doel, net als de gemeenten in MijnInkomen, en iedereen kent "zo bezig als een bij".
+- **Een bever:** een bezige bever bouwt samen aan iets dat lang meegaat, net als de gemeenten samen één oplossing bouwen.
+
+Uiteindelijk koos ze voor de bij, omdat die echt laat zien wat we maken (samenwerken) en omdat het geel van de bij in het kleurenpalet van MijnInkomen valt (het streepje van het logo).
+
+**Wat ChatGPT deed:** de afbeelding van de bij gemaakt, op vraag van Isabella.
+
+**Wat Claude deed:** Isabella geholpen met het afwegen van de dieren, drie versies van een bever getekend om te vergelijken, en de assistent in het prototype gebouwd: een rond knopje rechtsonder met een paneel waarin je een vraag stelt. In het prototype antwoordt Bij met vaste regels op basis van de gegevens in de omgeving; dat staat ook in het paneel. Claude zorgde ervoor dat het toegankelijk is (toetsenbord, schermlezer, zichtbaar label) en dat in het paneel staat dat het een AI-assistent is (AI Act).
+
+**Wat Isabella deed:** het idee voor een assistent en een mascotte, de keuze voor een dier in plaats van een poppetje, de afweging tussen bij en bever, de keuze voor de bij, en de afbeelding laten maken. Ze test het idee nog met de opdrachtgever: vindt hij het niets, dan haalt ze het weg.
+
 ---
 
 ## Bronvermelding

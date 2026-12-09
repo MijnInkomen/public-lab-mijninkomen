@@ -41,6 +41,7 @@ import { useBesluiten, voegBesluitToe } from './besluiten';
 import { AgendaKalender } from './Agenda';
 import { CommunityPagina, Datum, TabelVak } from './CommunityPagina';
 import { useGebruiker } from './gebruiker';
+import { gemeenteLink } from './links';
 
 /** Filter-icoon (alleen versiering, de knop heeft zelf tekst) */
 const FilterIcoon = () => (
@@ -311,7 +312,7 @@ function Toevoegen({ knop, aantal, formulier }: { knop: string; aantal: ReactNod
 
   return (
     <>
-      <div className="mijninkomen-toevoegen__rij">
+      <div className="mijninkomen-toevoegen__rij mijninkomen-werkbalk__onder">
         {aantal}
         <Button
           ref={knopRef}
@@ -365,8 +366,10 @@ function BesluitenLogboek() {
 
   return (
     <>
-      <div className="mijninkomen-zoekbalk">
-        <div className="mijninkomen-formulier__veld mijninkomen-zoekbalk__veld">
+      {/* Werkbalk (review 9 december): zoeken, filters en toevoegen in één vak, zoals op de Tijdlijn en de Backlog */}
+      <div className="mijninkomen-werkbalk">
+      <div className="mijninkomen-werkbalk__boven">
+        <div className="mijninkomen-formulier__veld mijninkomen-werkbalk__zoek">
           <label htmlFor="b-zoek" className="mijninkomen-formulier__label">Zoeken</label>
           <input id="b-zoek" type="search" className="mijninkomen-formulier__invoer" value={zoek} onChange={(e) => setZoek(e.target.value)} />
         </div>
@@ -382,7 +385,7 @@ function BesluitenLogboek() {
           {aantalFilters > 0 && <span className="mijninkomen-visually-hidden"> filters aan</span>}
         </Button>
       </div>
-      <div id="b-filters" className="mijninkomen-filters mijninkomen-filters--paneel" hidden={!filtersOpen}>
+      <div id="b-filters" className="mijninkomen-werkbalk__filters" hidden={!filtersOpen}>
         <div className="mijninkomen-formulier__veld">
           <label htmlFor="b-status" className="mijninkomen-formulier__label">Status</label>
           <select id="b-status" className="mijninkomen-formulier__invoer" value={status} onChange={(e) => setStatus(e.target.value)}>
@@ -425,6 +428,7 @@ function BesluitenLogboek() {
         }
         formulier={(klaar) => <BesluitToevoegen klaar={klaar} />}
       />
+      </div>
       <TabelVak label="Besluitenlogboek">
         <table className="mijninkomen-tabel">
           <thead>
@@ -564,7 +568,8 @@ function Actielijst() {
 
   return (
     <>
-      <div className="mijninkomen-filters">
+      <div className="mijninkomen-werkbalk">
+      <div className="mijninkomen-werkbalk__boven">
         <div className="mijninkomen-formulier__veld">
           <label htmlFor="a-status" className="mijninkomen-formulier__label">Status</label>
           <select id="a-status" className="mijninkomen-formulier__invoer" value={status} onChange={(e) => setStatus(e.target.value)}>
@@ -592,6 +597,7 @@ function Actielijst() {
         }
         formulier={(klaar) => <ActieToevoegen klaar={klaar} />}
       />
+      </div>
       {/* Bevestiging na opslaan, wordt voorgelezen */}
       <p role="status" className="mijninkomen-actie-melding">
         {melding}
@@ -635,7 +641,7 @@ function Actielijst() {
                       {a.eigenaar}
                       {vanMij && <span className="mijninkomen-tabel__klein"> (jij)</span>}
                       <br />
-                      <span className="mijninkomen-tabel__klein">{a.gemeente === 'Alle' ? 'Alle gemeenten' : `Gemeente ${a.gemeente}`}</span>
+                      <span className="mijninkomen-tabel__klein">{a.gemeente === 'Alle' ? 'Alle gemeenten' : <a href={gemeenteLink(a.gemeente)}>Gemeente {a.gemeente}</a>}</span>
                     </td>
                     <td>{a.soort}</td>
                     <td>

@@ -1,2 +1,5 @@
 node_modules
 dist
+
+# Bestand dat TypeScript maakt bij het controleren van de code; hoort niet in GitLab
+*.tsbuildinfo

@@ -234,8 +234,11 @@ export function RoadmapTijdlijn() {
           ))}
         </ul>
 
-        <Heading level={3} appearance="level-5" className="mijninkomen-hoofdlijnen__sub">{roadmapHoofdlijnen.themasTitel}</Heading>
-        <ul className="mijninkomen-tegels">
+        <Heading level={3} appearance="level-5" className="mijninkomen-hoofdlijnen__sub">
+          {roadmapHoofdlijnen.themasTitel}
+          <span className="mijninkomen-hoofdlijnen__tip"> · klik op een thema om het in de tijdlijn te openen</span>
+        </Heading>
+        <ul className="mijninkomen-tegels mijninkomen-tegels--vijf">
           {themas.map((t) => {
             const aantal = epics.filter((e) => t.lijnen.includes(e.lijn) && e.status !== 'Niet doen').length;
             // Klik op een thema: in de tijdlijn gaan alleen de ontwikkellijnen van dat thema open
@@ -252,7 +255,8 @@ export function RoadmapTijdlijn() {
                   <span>
                     {t.thema}
                     <span className="mijninkomen-tegel-klein__extra">
-                      {aantal} epics · {gekozenThema === t.thema ? 'open in de tijdlijn' : 'bekijk in de tijdlijn'}
+                      {aantal} epics
+                      <span className="mijninkomen-visually-hidden">, open in de tijdlijn</span>
                     </span>
                   </span>
                 </button>
@@ -262,8 +266,9 @@ export function RoadmapTijdlijn() {
         </ul>
       </section>
 
-      <section className="mijninkomen-c-sectie" aria-labelledby="c-fasen">
-        <Heading level={2} id="c-fasen" appearance="level-3">{roadmap.fasenTitel}</Heading>
+      {/* Uitleg van de fasen: in- en uitklapbaar, zodat de pagina rustig blijft (review 9 december) */}
+      <details className="mijninkomen-rm-uitleg">
+        <summary>{roadmap.fasenTitel}</summary>
         <dl className="mijninkomen-c-fasen mijninkomen-c-fasen--vijf">
           {fasen.map((f) => (
             <div key={f.fase}>
@@ -272,7 +277,7 @@ export function RoadmapTijdlijn() {
             </div>
           ))}
         </dl>
-      </section>
+      </details>
 
       <section className="mijninkomen-c-sectie" aria-labelledby="c-tijdlijn">
         <Heading level={2} id="c-tijdlijn" className="mijninkomen-visually-hidden">Alle epics per ontwikkellijn</Heading>
@@ -520,12 +525,12 @@ function BacklogKaart({ e }: { e: BacklogEpic }) {
   return (
     <li className={`mijninkomen-bord__kaart${e.voortgang ? ` mijninkomen-bord__kaart--${voortgangKlasse(e.voortgang)}` : ''}`}>
       <button type="button" className="mijninkomen-bord__knop" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        <span className="mijninkomen-bord__code">{e.code}</span>
         <span className="mijninkomen-bord__naam">{e.naam}</span>
       </button>
       <span className="mijninkomen-bord__labels">
+        {/* Maanden in plaats van "T3 2026" (review 9 december: minder technisch) */}
         {e.tertialen?.map((t) => (
-          <span key={t} className="mijninkomen-bord__label">{t}</span>
+          <span key={t} className="mijninkomen-bord__label">{kolomNaam(t)}</span>
         ))}
         {e.stretch && <span className="mijninkomen-bord__label mijninkomen-bord__label--stretch">Stretch</span>}
         {e.voortgang && (
@@ -536,6 +541,8 @@ function BacklogKaart({ e }: { e: BacklogEpic }) {
       </span>
       <div id={id} hidden={!open} className="mijninkomen-bord__details">
         <dl>
+          <dt>Code in Jira</dt>
+          <dd>{e.code}</dd>
           {e.componenten && e.componenten.length > 0 && (
             <>
               <dt>Onderdelen</dt>
@@ -574,6 +581,8 @@ export function RoadmapBacklog() {
   const [tertiaal, setTertiaal] = useState('');
   const [alleenRisico, setAlleenRisico] = useState(false);
   const [alles, setAlles] = useState<Set<string>>(new Set());
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const aantalFilters = [onderdeel, tertiaal, alleenRisico].filter(Boolean).length;
 
   const zichtbaar = backlog.filter(
     (e) =>
@@ -586,37 +595,66 @@ export function RoadmapBacklog() {
   return (
     <CommunityPagina onderdeel={roadmap.titel} titel={roadmap.backlogTitel} tekst={roadmap.backlogTekst}>
       <p className="mijninkomen-tabel__klein mijninkomen-rm2__bron">{roadmap.backlogBron}</p>
-      <div className="mijninkomen-filters">
-        <div className="mijninkomen-formulier__veld">
-          <label htmlFor="b-zoek-jira" className="mijninkomen-formulier__label">Zoeken</label>
-          <input id="b-zoek-jira" type="search" className="mijninkomen-formulier__invoer" value={zoek} onChange={(e) => setZoek(e.target.value)} />
+      {/* Dezelfde werkbalk als op de Tijdlijn (review 9 december): alleen zoeken in beeld, de rest achter Filteren */}
+      <div className="mijninkomen-werkbalk">
+        <div className="mijninkomen-werkbalk__boven">
+          <div className="mijninkomen-formulier__veld mijninkomen-werkbalk__zoek">
+            <label htmlFor="b-zoek-jira" className="mijninkomen-formulier__label">Zoeken</label>
+            <input id="b-zoek-jira" type="search" className="mijninkomen-formulier__invoer" value={zoek} onChange={(e) => setZoek(e.target.value)} />
+          </div>
+          <Button
+            purpose="secondary"
+            iconStart={<FilterIcoon />}
+            aria-expanded={filtersOpen}
+            aria-controls="b-filters-jira"
+            onClick={() => setFiltersOpen(!filtersOpen)}
+          >
+            Filteren{aantalFilters > 0 && ` (${aantalFilters})`}
+            {aantalFilters > 0 && <span className="mijninkomen-visually-hidden"> filters aan</span>}
+          </Button>
         </div>
-        <div className="mijninkomen-formulier__veld">
-          <label htmlFor="b-onderdeel" className="mijninkomen-formulier__label">Onderdeel</label>
-          <select id="b-onderdeel" className="mijninkomen-formulier__invoer" value={onderdeel} onChange={(e) => setOnderdeel(e.target.value)}>
-            <option value="">Alle onderdelen</option>
-            {alleOnderdelen.map((o) => (
-              <option key={o}>{o}</option>
-            ))}
-          </select>
+        <div id="b-filters-jira" className="mijninkomen-werkbalk__filters" hidden={!filtersOpen}>
+          <div className="mijninkomen-formulier__veld">
+            <label htmlFor="b-onderdeel" className="mijninkomen-formulier__label">Onderdeel</label>
+            <select id="b-onderdeel" className="mijninkomen-formulier__invoer" value={onderdeel} onChange={(e) => setOnderdeel(e.target.value)}>
+              <option value="">Alle onderdelen</option>
+              {alleOnderdelen.map((o) => (
+                <option key={o}>{o}</option>
+              ))}
+            </select>
+          </div>
+          <div className="mijninkomen-formulier__veld">
+            <label htmlFor="b-tertiaal" className="mijninkomen-formulier__label">Wanneer</label>
+            <select id="b-tertiaal" className="mijninkomen-formulier__invoer" value={tertiaal} onChange={(e) => setTertiaal(e.target.value)}>
+              <option value="">Alle periodes</option>
+              <option value="T2 2026">{kolomNaam('T2 2026')}</option>
+              <option value="T3 2026">{kolomNaam('T3 2026')}</option>
+              <option value="geen">Nog niet ingepland</option>
+            </select>
+          </div>
+          <div className="mijninkomen-filters__vinkje">
+            <input id="b-risico" type="checkbox" checked={alleenRisico} onChange={(e) => setAlleenRisico(e.target.checked)} />
+            <label htmlFor="b-risico">Alleen epics met een risico</label>
+          </div>
+          {aantalFilters > 0 && (
+            <Button
+              purpose="subtle"
+              onClick={() => {
+                setOnderdeel('');
+                setTertiaal('');
+                setAlleenRisico(false);
+              }}
+            >
+              Filters wissen
+            </Button>
+          )}
         </div>
-        <div className="mijninkomen-formulier__veld">
-          <label htmlFor="b-tertiaal" className="mijninkomen-formulier__label">Tertiaal</label>
-          <select id="b-tertiaal" className="mijninkomen-formulier__invoer" value={tertiaal} onChange={(e) => setTertiaal(e.target.value)}>
-            <option value="">Alle tertialen</option>
-            <option value="T2 2026">T2 2026</option>
-            <option value="T3 2026">T3 2026</option>
-            <option value="geen">Nog niet ingepland</option>
-          </select>
-        </div>
-        <div className="mijninkomen-filters__vinkje">
-          <input id="b-risico" type="checkbox" checked={alleenRisico} onChange={(e) => setAlleenRisico(e.target.checked)} />
-          <label htmlFor="b-risico">Alleen epics met een risico</label>
+        <div className="mijninkomen-werkbalk__onder">
+          <p className="mijninkomen-filters__aantal" aria-live="polite">
+            {zichtbaar.length === 1 ? '1 epic' : `${zichtbaar.length} epics`}
+          </p>
         </div>
       </div>
-      <p className="mijninkomen-filters__aantal" aria-live="polite">
-        {zichtbaar.length === 1 ? '1 epic' : `${zichtbaar.length} epics`}
-      </p>
 
       {/* Het bord: van links naar rechts de werkstroom in Jira */}
       <div className="mijninkomen-bord">

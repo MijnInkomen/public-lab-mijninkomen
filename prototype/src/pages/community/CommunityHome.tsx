@@ -10,8 +10,11 @@
  *   (open acties, volgend overleg) die elk naar hun pagina linken. Bewust compact,
  *   zodat de balk niet te veel aandacht trekt (keuze Isabella: "In de bouw" en de intro
  *   zijn weg, en de blokjes zijn plat en breed).
- * - Verder waar je was: je laatst bekeken pagina's als tegels met een icoon (niet meer per functie).
- * - Overleggen met een datumblokje, acties met "nog X dagen" of "te laat".
+ * - Jouw planning (review 9 december, keuze Isabella: geen aparte pagina, maar op Home, zodat het
+ *   minder druk is): één lijst op datum met wat jij moet doen of bijwonen. Eerst wat te laat is,
+ *   dan deze week, dan later. Overleggen, acties en je aangedragen agendapunten door elkaar,
+ *   elk met een eigen icoon. "Mijn acties", "Eerstvolgende overleggen" en "Verder waar je was" zijn weg.
+ * - Sinds je laatste bezoek: wat er nieuw is.
  * - Laatste besluiten als een tijdlijn.
  * Alle iconen zijn versiering (aria-hidden); de tekst zegt altijd wat er staat.
  */
@@ -20,10 +23,13 @@ import { Link } from '@nl-design-system-candidate/link-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 import type { ReactNode } from 'react';
 import { Badge } from '../../components/Badge/Badge';
-import { highlights, home, isMijnActie, volgendeOverleggen } from '../../content/community';
+import { highlights, home, ingediend, isMijnActie, volgendeOverleggen } from '../../content/community';
+import { useState } from 'react';
+import { dertigDagenTerug, vorigBezoek } from './laatsteBezoek';
+import { overlegLink } from './links';
 import { useBesluiten } from './besluiten';
 import { dagenTot as dagenTotActie, useActies } from './acties';
-import { useLaatstBekeken } from './laatstBekeken';
+import { useAgendapunten } from './agendapunten';
 import { CommunityPagina, Datum } from './CommunityPagina';
 import { useGebruiker } from './gebruiker';
 
@@ -45,20 +51,6 @@ const iconen: Record<string, ReactNode> = {
   backlog: lijn(<><rect x="3" y="4" width="5" height="16" rx="1" /><rect x="10" y="4" width="5" height="10" rx="1" /><rect x="17" y="4" width="4" height="13" rx="1" /></>),
   initiatieven: lijn(<><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" /></>),
 };
-/** Welk icoon hoort bij een snelkoppeling */
-function iconVoor(href: string) {
-  if (href.includes('actielijst')) return iconen.acties;
-  if (href.includes('besluitenlogboek')) return iconen.besluiten;
-  if (href.includes('vergaderingen')) return iconen.agenda;
-  if (href.includes('koppeling')) return iconen.koppeling;
-  if (href.includes('backlog')) return iconen.backlog;
-  if (href.includes('account')) return iconen.account;
-  if (href.includes('roadmap')) return iconen.roadmap;
-  if (href.includes('regelingen')) return iconen.regelingen;
-  if (href.includes('steden')) return iconen.steden;
-  return iconen.initiatieven;
-}
-
 // ── Datums ──
 const vandaagIso = () => {
   const d = new Date();
@@ -84,20 +76,37 @@ export function CommunityHome() {
   const besluiten = useBesluiten();
   // Mijn acties: van mij, van mijn gemeente, of (programmamanager) alle landelijke; nog niet afgerond
   const mijnActies = acties.filter((a) => a.status !== 'Afgerond' && isMijnActie(gebruiker, a));
+  // Voortgang (review 9 december, 'goal-gradient effect': wie ziet hoe ver hij is, maakt het eerder af)
+  const alleMijn = acties.filter((a) => isMijnActie(gebruiker, a));
+  const afgerond = alleMijn.length - mijnActies.length;
   // De eerstvolgende 2 overleggen waar ik bij ben, uitgerekend uit het vaste ritme
   const volgende = volgendeOverleggen(12)
     .filter((m) => gebruiker.overleggen.includes(m.overleg.id))
     .slice(0, 2);
-  const actiesTekst =
-    gebruiker.gemeente === 'Programmateam'
-      ? 'Openstaande acties voor jou en alle landelijke acties.'
-      : `Openstaande acties voor jou of voor de gemeente ${gebruiker.gemeente}.`;
   const dagenTotOverleg = volgende[0] ? dagenTot(volgende[0].datum) : null;
   const vandaag = vandaagIso();
-  // Laatst bekeken pagina's; nog niets bekeken? Dan de handige pagina's voor je rol
-  const laatst = useLaatstBekeken();
-  const tegels: { href: string; label: string; onderdeel?: string }[] =
-    laatst.length > 0 ? laatst.map((b) => ({ href: b.href, label: b.titel, onderdeel: b.onderdeel })) : gebruiker.snelNaar;
+  // Sinds je laatste bezoek: wat is er nieuw? (review 9 december) Eén keer bepalen bij het openen.
+  const [vorig] = useState(vorigBezoek);
+  const sinds = vorig ?? dertigDagenTerug();
+  const nieuweBesluiten = besluiten.filter((b) => b.datum > sinds).length;
+  const nieuweInitiatieven = ingediend.filter((i) => i.datum > sinds).length;
+  const telaat = mijnActies.filter((a) => dagenTotActie(a.streefdatum) < 0).length;
+  // ── Jouw planning: alles wat jij moet doen of bijwonen, op datum ──
+  type PlanItem = { datum: string; soort: 'overleg' | 'actie' | 'agendapunt'; titel: string; href: string; extra: string; status?: string };
+  const mijnPunten = useAgendapunten().filter((p) => p.door === gebruiker.naam);
+  const planning: PlanItem[] = [
+    ...volgendeOverleggen(12)
+      .filter((m) => gebruiker.overleggen.includes(m.overleg.id))
+      .slice(0, 3)
+      .map((m) => ({ datum: m.datum, soort: 'overleg' as const, titel: m.overleg.naam, href: overlegLink(m.overleg.id, m.datum), extra: `${m.overleg.tijd}, ${m.overleg.waar}` })),
+    ...mijnActies.map((a) => ({ datum: a.streefdatum, soort: 'actie' as const, titel: a.actie, href: '/community/vergaderingen/actielijst', extra: 'Deadline actie', status: a.status })),
+    ...mijnPunten.map((p) => ({ datum: p.datum, soort: 'agendapunt' as const, titel: p.onderwerp, href: '/community/vergaderingen', extra: 'Jouw agendapunt' })),
+  ].sort((x, y) => x.datum.localeCompare(y.datum));
+  const groepen: { titel: string; items: PlanItem[] }[] = [
+    { titel: 'Te laat', items: planning.filter((i) => dagenTot(i.datum) < 0) },
+    { titel: 'Deze week', items: planning.filter((i) => dagenTot(i.datum) >= 0 && dagenTot(i.datum) < 7) },
+    { titel: 'Later', items: planning.filter((i) => dagenTot(i.datum) >= 7) },
+  ].filter((g) => g.items.length > 0);
 
   // ── Welkomstbalk ──
   const held = (
@@ -158,120 +167,137 @@ export function CommunityHome() {
 
   return (
     <CommunityPagina titel={`${home.welkom}, ${gebruiker.voornaam}`} tekst={home.tekst} held={held}>
-      {/* VERDER WAAR JE WAS: je laatst bekeken pagina's als tegels met een icoon (keuze Isabella).
-          Nog niets bekeken? Dan de handige pagina's voor je rol. */}
-      <section className="mijninkomen-c-sectie" aria-labelledby="c-snel">
-        <Heading level={2} id="c-snel">{home.snelTitel}</Heading>
-        {laatst.length === 0 && <Paragraph>{home.snelTekstStart}</Paragraph>}
-        <ul className="mijninkomen-tegels">
-          {tegels.map((s) => (
-            <li key={s.href}>
-              <a href={s.href} className="mijninkomen-tegel">
-                <span className="mijninkomen-tegel__icoon">{iconVoor(s.href)}</span>
-                <span className="mijninkomen-tegel__label">
-                  {s.label}
-                  {s.onderdeel && <span className="mijninkomen-tegel__onderdeel">{s.onderdeel}</span>}
-                </span>
-                <span className="mijninkomen-tegel__pijl" aria-hidden="true">→</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* NIEUWS: het nieuwste bericht met een groene lijn en het label Nieuw */}
-      <section className="mijninkomen-c-sectie" aria-labelledby="c-highlights">
-        <Heading level={2} id="c-highlights">{home.highlightsTitel}</Heading>
-        <ul className="mijninkomen-nieuws">
-          {highlights.map((h, i) => (
-            <li key={h.titel} className={i === 0 ? 'mijninkomen-nieuws__eerste' : undefined}>
-              <p className="mijninkomen-nieuws__meta">
-                {i === 0 && <span className="mijninkomen-nieuws__nieuw">{home.nieuw}</span>}
-                <Datum iso={h.datum} />
-              </p>
-              <h3 className="mijninkomen-nieuws__titel">{h.titel}</h3>
-              <p>{h.tekst}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <div className="mijninkomen-c-twee mijninkomen-c-sectie">
-        {/* EERSTVOLGENDE OVERLEGGEN: met een datumblokje */}
-        <section aria-labelledby="c-overleg">
-          <Heading level={2} id="c-overleg">{home.overlegTitel}</Heading>
-          <ul className="mijninkomen-c-lijst">
-            {volgende.map(({ datum, overleg: o }) => (
-              <li key={o.id + datum} className="mijninkomen-c-overleg">
-                <span className="mijninkomen-datumblok" aria-hidden="true">
-                  <span className="mijninkomen-datumblok__dag">{Number(datum.slice(8))}</span>
-                  <span className="mijninkomen-datumblok__maand">{deel(datum, { month: 'short' }).replace('.', '')}</span>
-                </span>
-                <span>
-                  <strong>{o.naam}</strong>
-                  <span className="mijninkomen-c-lijst__meta">
-                    <Datum iso={datum} /> ({wanneer(dagenTot(datum))}), {o.tijd}
-                    <br />
-                    {o.waar}
-                  </span>
-                </span>
+      {/* SINDS JE LAATSTE BEZOEK: wat is er nieuw voor jou? (review 9 december) */}
+      <section className="mijninkomen-home__sinds" aria-labelledby="c-sinds">
+        <h2 id="c-sinds" className="mijninkomen-home__sinds-kop">
+          {vorig ? `Sinds je laatste bezoek op ${deel(vorig, { day: 'numeric', month: 'long' })}` : 'De afgelopen 30 dagen'}
+        </h2>
+        {nieuweBesluiten + nieuweInitiatieven + telaat === 0 ? (
+          <p className="mijninkomen-home__sub">Er is niets nieuws. Je bent helemaal bij.</p>
+        ) : (
+          <ul>
+            {nieuweBesluiten > 0 && (
+              <li>
+                <a href="/community/vergaderingen/besluitenlogboek">
+                  <strong>{nieuweBesluiten}</strong> {nieuweBesluiten === 1 ? 'nieuw besluit' : 'nieuwe besluiten'}
+                </a>
               </li>
-            ))}
+            )}
+            {nieuweInitiatieven > 0 && (
+              <li>
+                <a href="/community/initiatieven">
+                  <strong>{nieuweInitiatieven}</strong> {nieuweInitiatieven === 1 ? 'nieuw initiatief' : 'nieuwe initiatieven'}
+                </a>
+              </li>
+            )}
+            {telaat > 0 && (
+              <li>
+                <a href="/community/vergaderingen/actielijst">
+                  <strong>{telaat}</strong> {telaat === 1 ? 'actie van jou is te laat' : 'acties van jou zijn te laat'}
+                </a>
+              </li>
+            )}
           </ul>
-          <Link href="/community/vergaderingen">
-            {home.overlegLink} <span aria-hidden="true">→</span>
-          </Link>
-        </section>
-
-        {/* MIJN ACTIES: met "nog X dagen" of "te laat" */}
-        <section aria-labelledby="c-acties">
-          <Heading level={2} id="c-acties">{home.actiesTitel}</Heading>
-          <Paragraph>{actiesTekst}</Paragraph>
-          {mijnActies.length === 0 && <Paragraph>Je hebt geen openstaande acties.</Paragraph>}
-          <ul className="mijninkomen-c-lijst">
-            {mijnActies.map((a) => {
-              const dagen = dagenTot(a.streefdatum);
-              return (
-                <li
-                  key={a.actie}
-                  className={`mijninkomen-c-actie${dagen < 0 ? ' mijninkomen-c-actie--laat' : dagen <= 7 ? ' mijninkomen-c-actie--bijna' : ''}`}
-                >
-                  <strong>{a.actie}</strong>
-                  <span className="mijninkomen-c-lijst__meta">
-                    Uiterlijk <Datum iso={a.streefdatum} /> ·{' '}
-                    <span className="mijninkomen-visually-hidden">Status: </span>
-                    <Badge soort="status">{a.status}</Badge>
-                  </span>
-                  <span className="mijninkomen-c-actie__termijn">
-                    {dagen < 0 ? `${-dagen} dagen te laat` : dagen === 0 ? 'Vandaag' : `Nog ${dagen} ${dagen === 1 ? 'dag' : 'dagen'}`}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-          <Link href="/community/vergaderingen/actielijst">
-            {home.actiesLink} <span aria-hidden="true">→</span>
-          </Link>
-        </section>
-      </div>
-
-      {/* LAATSTE BESLUITEN: als een tijdlijn */}
-      <section className="mijninkomen-c-sectie" aria-labelledby="c-besluiten">
-        <Heading level={2} id="c-besluiten">{home.besluitenTitel}</Heading>
-        <ol className="mijninkomen-besluit-tijdlijn">
-          {besluiten.slice(0, 3).map((b) => (
-            <li key={b.besluit}>
-              <span className="mijninkomen-c-lijst__meta">
-                <Datum iso={b.datum} /> · {b.overleg}
-              </span>
-              <strong>{b.besluit}</strong>
-            </li>
-          ))}
-        </ol>
-        <Link href="/community/vergaderingen/besluitenlogboek">
-          {home.besluitenLink} <span aria-hidden="true">→</span>
-        </Link>
+        )}
       </section>
+
+      {/* Twee kolommen (review 9 december): links wat jij moet doen, rechts wat er speelt */}
+      <div className="mijninkomen-home__raster">
+        <div className="mijninkomen-home__hoofd">
+          {/* JOUW PLANNING: wat jij moet doen of bijwonen, op datum (review 9 december) */}
+          <section className="mijninkomen-home__vak" aria-labelledby="c-planning">
+            <Heading level={2} appearance="level-3" id="c-planning">Jouw planning</Heading>
+            {/* Voortgangsbalk: een echte progress, zodat een schermlezer ook hoort hoe ver je bent */}
+            {alleMijn.length > 0 && (
+              <div className="mijninkomen-voortgang">
+                <label htmlFor="c-voortgang" className="mijninkomen-voortgang__tekst">
+                  {afgerond} van de {alleMijn.length} acties afgerond
+                </label>
+                <progress id="c-voortgang" className="mijninkomen-voortgang__balk" max={alleMijn.length} value={afgerond}>
+                  {afgerond} van {alleMijn.length}
+                </progress>
+              </div>
+            )}
+            {groepen.length === 0 && <Paragraph>Je hebt niets gepland. Goed bezig!</Paragraph>}
+            {groepen.map((g) => (
+              <div key={g.titel} className="mijninkomen-planning">
+                <h3 className={`mijninkomen-planning__kop${g.titel === 'Te laat' ? ' mijninkomen-planning__kop--laat' : ''}`}>{g.titel}</h3>
+                <ul>
+                  {g.items.map((i) => {
+                    const dagen = dagenTot(i.datum);
+                    return (
+                      <li key={i.soort + i.titel + i.datum} className={`mijninkomen-planning__item${dagen < 0 ? ' mijninkomen-planning__item--laat' : ''}`}>
+                        <span className="mijninkomen-planning__icoon">{i.soort === 'actie' ? iconen.acties : iconen.agenda}</span>
+                        <span className="mijninkomen-planning__tekst">
+                          <a href={i.href}>{i.titel}</a>
+                          <span className="mijninkomen-c-lijst__meta">
+                            {i.soort === 'overleg' ? 'Overleg' : i.extra} · <Datum iso={i.datum} />
+                            {i.soort === 'overleg' && `, ${i.extra}`}
+                            {i.status && (
+                              <>
+                                {' '}
+                                <Badge soort="status">{i.status}</Badge>
+                              </>
+                            )}
+                          </span>
+                        </span>
+                        <span className={`mijninkomen-planning__wanneer${dagen < 0 ? ' mijninkomen-planning__wanneer--laat' : ''}`}>
+                          {dagen < 0 ? `${-dagen} ${dagen === -1 ? 'dag' : 'dagen'} te laat` : wanneer(dagen)}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+            <p className="mijninkomen-planning__links">
+              <Link href="/community/vergaderingen/actielijst">
+                Alle acties <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/community/vergaderingen">
+                Naar de agenda <span aria-hidden="true">→</span>
+              </Link>
+            </p>
+          </section>
+        </div>
+
+        <div className="mijninkomen-home__zij">
+          {/* NIEUWS: compact, het nieuwste bovenaan met het label Nieuw */}
+          <section className="mijninkomen-home__vak" aria-labelledby="c-highlights">
+            <Heading level={2} appearance="level-3" id="c-highlights">{home.highlightsTitel}</Heading>
+            <ul className="mijninkomen-home__nieuws">
+              {highlights.map((h, i) => (
+                <li key={h.titel}>
+                  <p className="mijninkomen-nieuws__meta">
+                    {i === 0 && <span className="mijninkomen-nieuws__nieuw">{home.nieuw}</span>}
+                    <Datum iso={h.datum} />
+                  </p>
+                  <h3 className="mijninkomen-nieuws__titel">{h.titel}</h3>
+                  <p>{h.tekst}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* LAATSTE BESLUITEN: als een tijdlijn */}
+          <section className="mijninkomen-home__vak" aria-labelledby="c-besluiten">
+            <Heading level={2} appearance="level-3" id="c-besluiten">{home.besluitenTitel}</Heading>
+            <ol className="mijninkomen-besluit-tijdlijn">
+              {besluiten.slice(0, 3).map((b) => (
+                <li key={b.besluit}>
+                  <span className="mijninkomen-c-lijst__meta">
+                    <Datum iso={b.datum} /> · {b.overleg}
+                  </span>
+                  <strong>{b.besluit}</strong>
+                </li>
+              ))}
+            </ol>
+            <Link href="/community/vergaderingen/besluitenlogboek">
+              {home.besluitenLink} <span aria-hidden="true">→</span>
+            </Link>
+          </section>
+        </div>
+      </div>
     </CommunityPagina>
   );
 }

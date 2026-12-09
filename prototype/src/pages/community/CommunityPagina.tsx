@@ -12,6 +12,7 @@ import { ZijmenuPagina } from '../../components/Zijmenu/Zijmenu';
 import { communityMenu } from '../../content/community';
 import { useHuidigPad } from '../../navigatie';
 import { onthoudBezoek } from './laatstBekeken';
+import { Bij } from './Bij';
 
 /** Iconen voor het zijmenu (keuze Isabella). Alleen versiering: de naam staat altijd in de link. */
 const lijn = (inhoud: ReactNode) => (
@@ -73,6 +74,8 @@ export function CommunityPagina({ titel, tekst, onderdeel = communityMenu.titel,
         </>
       )}
       {children}
+      {/* Bij, de assistent: rechtsonder op elke pagina van niveau 2 (review 10 december) */}
+      <Bij />
     </ZijmenuPagina>
   );
 }

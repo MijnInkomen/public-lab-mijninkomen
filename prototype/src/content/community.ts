@@ -57,7 +57,8 @@ export const communityMenu = {
       sub: [
         { label: 'Ingediende initiatieven', href: '/community/initiatieven' },
         { label: 'Zo beoordelen we', href: '/community/initiatieven/beoordeling' },
-        { label: 'Initiatief indienen', href: '/community/initiatieven/indienen' },
+        // Zelfde naam als op niveau 1 (heuristische evaluatie A-03)
+        { label: 'Initiatief melden', href: '/community/initiatieven/melden' },
       ],
     },
     // Account staat los onderaan (keuze Isabella: de naam staat niet meer in de kop)
@@ -114,7 +115,8 @@ export const voorbeeldGebruikers: Gebruiker[] = [
     email: 's.devries@voorbeeld.nl',
     telefoon: '06 12 34 56 78',
     lidSinds: '2024',
-    overleggen: ['community'],
+    // Een informatieanalist schuift aan bij het PO-overleg (team analyse)
+    overleggen: ['po-overleg', 'community'],
     landelijk: false,
     snelNaar: [
       { label: 'Actielijst', href: '/community/vergaderingen/actielijst' },
@@ -257,13 +259,13 @@ export const vergaderingen = {
   titel: 'Vergaderondersteuning',
   tekst: 'De vaste overleggen met hun agenda, alle besluiten en de openstaande acties op één plek.',
   agendaTitel: "Agenda's",
-  agendaTekst: 'Hier zie je wanneer de vaste overleggen zijn en wat er op de agenda staat. Zo kun je je goed voorbereiden. Klik op een overleg voor meer informatie.',
+  agendaTekst: 'De vaste overleggen en wat er op de agenda staat. Klik op een overleg voor meer informatie.',
   besluitenTitel: 'Besluitenlogboek',
   // Feedback 25 november: je kunt hier ook zelf een besluit toevoegen
-  besluitenTekst: 'Hier zie je alle besluiten uit de overleggen op één plek. Zo hoef je niet meer te zoeken in losse notulen. Zoek op een woord of gebruik de knop Filteren. Een nieuw besluit voeg je toe met de knop Besluit toevoegen, of het komt vanzelf uit het verslag van een overleg.',
+  besluitenTekst: 'Alle besluiten uit de overleggen op één plek. Zo hoef je niet te zoeken in losse notulen.',
   actiesTitel: 'Actielijst',
   // Feedback 25 november: de actielijst moet echt gericht zijn op de community
-  actiesTekst: 'Hier zie je de acties van de MijnInkomen-community: wie wat doet na de overleggen, en wanneer het klaar moet zijn. Zo blijft er niets liggen. Een actie is landelijk (voor de hele community) of lokaal (voor één gemeente). Een nieuwe actie voeg je toe met de knop Actie toevoegen, of hij komt vanzelf uit het verslag van een overleg.',
+  actiesTekst: 'Wie wat doet na de overleggen, en wanneer het klaar moet zijn. Voor de hele MijnInkomen-community.',
 };
 
 /**
@@ -428,14 +430,14 @@ export const steden = {
   tekst: 'Welke gemeenten meedoen, wie de mensen achter MijnInkomen zijn, welke regelingen ze gebruiken en wat deelname vraagt.',
   // Feedback Vincent: rollen en contactpersonen samen in één overzicht per gemeente
   rollenTitel: 'Rollen en contactpersonen',
-  rollenTekst: 'Hier zie je welke gemeenten meedoen, in welke rol, en wie je per gemeente kunt benaderen. Zo weet je snel bij wie je moet zijn.',
+  rollenTekst: 'Welke gemeenten meedoen, in welke rol, en bij wie je terechtkunt.',
   gemeentenTitel: 'Deelnemende gemeenten',
   mensenTitel: 'Wie is wie',
   mensenTekst: 'De mensen die meedoen of meedenken in de samenwerking, per gemeente en daarbuiten.',
   leveranciersTitel: 'Leveranciers',
   leveranciersTekst: 'Deze bedrijven leveren de software waar MijnInkomen op draait. Je ziet ze ook terug in de roadmap.',
   // Feedback 25 november: hoe werk je dit overzicht bij?
-  bijwerkenTekst: 'Je eigen gegevens wijzig je zelf bij Account. Zo blijft dit overzicht kloppen. Een nieuwe contactpersoon vraagt zelf toegang aan, en staat hier daarna vanzelf bij. De rol van een gemeente verandert alleen na een besluit van de stuurgroep.',
+  bijwerkenTekst: 'Je eigen gegevens wijzig je zelf bij Account. De rol van een gemeente verandert alleen na een besluit van de stuurgroep.',
   privacy: 'In het prototype staan geen e-mailadressen of telefoonnummers. In de echte omgeving zie je hier hoe je iemand bereikt.',
   // Document Fares Kamel (Public Lab): Aanvaardvoorwaarden deelname MijnInkomen (concept)
   voorwaardenTitel: 'Voorwaarden voor deelname',
@@ -526,13 +528,13 @@ export const roadmap = {
   titel: 'Roadmap & backlog',
   // Feedback Vincent: alleen epics en features, de user stories blijven in Jira en GitHub
   // Feedback Vincent (24 november): alle epics uit de roadmap-Excel, per ontwikkellijn (herkenning)
-  tekst: 'Hier zie je alle epics (grote onderdelen) van MijnInkomen, per ontwikkellijn en per tertiaal. Klik op een epic voor de toelichting, de eigenaar en de leverancier. Zo weet je wat eraan komt.',
+  tekst: 'Wat MijnInkomen gaat bouwen, en wanneer. Klik op een epic (een groot onderdeel) voor meer informatie.',
   bron: 'Bron: roadmap MijnInkomen van Vincent van Beek (Excel, versie 15 mei 2026). De features en user stories staan in Jira en GitHub.',
   tijdlijnTitel: 'Tijdlijn',
   // Feedback Vincent (24 november): alle epics uit de Jira-export. Keuze Isabella: als eigen pagina
   // "Backlog", want dat is de backlog uit "Roadmap & backlog".
   backlogTitel: 'Backlog',
-  backlogTekst: 'Hier zie je alle epics die in Jira staan, en hoe ver ze zijn. Zo zie je waar nu aan gewerkt wordt en wat eraan komt. Klik op een epic voor meer informatie.',
+  backlogTekst: 'Alle epics uit Jira, en hoe ver ze zijn. Klik op een epic voor meer informatie.',
   backlogBron: 'Bron: export uit Jira (project TIO, november 2026). De user stories staan in Jira.',
   fasenTitel: 'Wat betekenen de fasen?',
   synclogTitel: 'Koppeling met Jira en GitHub',
@@ -563,10 +565,10 @@ export const jaardoelen: { doel: string; uitleg: string; icoon: string }[] = [
 ];
 
 export const themas: { thema: string; uitleg: string; icoon: string; lijnen: string[] }[] = [
-  { thema: 'Een stevige basis', icoon: 'blokken', uitleg: 'De techniek en de architectuur op orde, zodat MijnInkomen veilig en betrouwbaar werkt.', lijnen: ['Hygiëne', 'Architectuur', "API's", 'Basis'] },
-  { thema: 'Nieuwe versies van MijnInkomen', icoon: 'raket', uitleg: 'Van versie 0.7 naar 1.0: één basisversie voor alle gemeenten.', lijnen: ['MijnInkomen 0.7', 'MijnInkomen 1.0', 'Baseline UT-DH'] },
-  { thema: 'Meer regelingen en processen', icoon: 'plus', uitleg: 'Meer regelingen aanvragen via MijnInkomen, en voorbereid zijn op nieuwe wetten.', lijnen: ['Xtra regelingen', 'Xtra processen', 'Participatiewet in Balans'] },
-  { thema: 'De inwoner centraal', icoon: 'persoon', uitleg: 'Inwoners houden overzicht, geven wijzigingen door en loggen makkelijk in.', lijnen: ['Inzicht en regie', 'Wijzigingen', 'Toegang'] },
+  { thema: 'Stevige basis', icoon: 'blokken', uitleg: 'De techniek en de architectuur op orde, zodat MijnInkomen veilig en betrouwbaar werkt.', lijnen: ['Hygiëne', 'Architectuur', "API's", 'Basis'] },
+  { thema: 'Nieuwe versies', icoon: 'raket', uitleg: 'Van versie 0.7 naar 1.0: één basisversie voor alle gemeenten.', lijnen: ['MijnInkomen 0.7', 'MijnInkomen 1.0', 'Baseline UT-DH'] },
+  { thema: 'Meer regelingen', icoon: 'plus', uitleg: 'Meer regelingen aanvragen via MijnInkomen, en voorbereid zijn op nieuwe wetten.', lijnen: ['Xtra regelingen', 'Xtra processen', 'Participatiewet in Balans'] },
+  { thema: 'Inwoner centraal', icoon: 'persoon', uitleg: 'Inwoners houden overzicht, geven wijzigingen door en loggen makkelijk in.', lijnen: ['Inzicht en regie', 'Wijzigingen', 'Toegang'] },
   { thema: 'Verder verbeteren', icoon: 'pijl', uitleg: 'Wat we leren van gebruikers, en wat nog moet worden bepaald.', lijnen: ['Doorontwikkeling', 'Nog te bepalen'] },
 ];
 
@@ -592,16 +594,16 @@ export const synclog: { bron: string; wat: string; wanneer: string; status: Sync
 export const initiatieven = {
   titel: 'Initiatieven',
   // Keuze Isabella: kort en duidelijk, één intro in plaats van twee alinea's
-  tekst: 'Hier zie je alle nieuwe ideeën uit het land en hoe ver de beoordeling is. Zo weet je wat er speelt. Je eigen initiatief werk je hier bij.',
+  tekst: 'Nieuwe ideeën uit het land, en hoe ver de beoordeling is. Je eigen initiatief werk je hier bij.',
   backlogTitel: 'Ingediende initiatieven',
   procesTitel: 'Zo beoordelen we',
   procesTekst: 'Hier zie je welke stappen een initiatief doorloopt en waar we op letten. Zo weet je vooraf of je idee kans maakt.',
   criteriaTitel: 'Waar letten we op?',
-  formulierTitel: 'Initiatief indienen',
-  formulierKnop: 'Initiatief indienen',
-  bevestiging: 'Bedankt! Dit is een prototype: je initiatief is niet echt ingediend en er zijn geen gegevens opgeslagen.',
+  formulierTitel: 'Initiatief melden',
+  formulierKnop: 'Initiatief versturen',
+  bevestiging: 'Bedankt! Dit is een prototype: je initiatief is niet echt verstuurd en er zijn geen gegevens opgeslagen.',
   // Feedback Vincent: welke vragen in het formulier komen, wordt nog afgestemd
-  formulierVoorbeeld: 'Hier dien je een nieuw idee in. Het programmateam bekijkt het en je hoort wat ermee gebeurt. Welke vragen in het formulier komen, wordt nog afgestemd: de vragen hieronder zijn een voorbeeld.',
+  formulierVoorbeeld: 'Meld een nieuw idee. Het programmateam bekijkt het, en je hoort wat ermee gebeurt. De vragen zijn een voorbeeld: ze worden nog afgestemd.',
   // Feedback Vincent: de indiener werkt zijn initiatief zelf bij en krijgt daarvoor regelmatig een e-mail.
   // Keuze Isabella: dat doe je direct in het overzicht (de aparte pagina Initiatief bijwerken is weg),
   // en alleen bij initiatieven die je zelf hebt ingediend.
@@ -618,11 +620,15 @@ export const initiatieven = {
 export type Beoordeling = 'Ingediend' | 'In beoordeling' | 'Naar de roadmap' | 'Afgewezen';
 
 // afwijzing: het volledige bericht waarom een initiatief is afgewezen (keuze Isabella: te openen met een knop)
-export const ingediend: { naam: string; door: string; indiener: string; datum: string; bijgewerkt: string; status: Beoordeling; toelichting?: string; afwijzing?: { van: string; datum: string; tekst: string[] } }[] = [
+// fase: hoe ver een initiatief op de roadmap is (review 9 december: 'van idee tot inwoner').
+// Alleen bij status "Naar de roadmap": "In ontwikkeling" of "Live" (bij inwoners in gebruik).
+export type IdeeFase = 'In ontwikkeling' | 'Live';
+export const ingediend: { naam: string; door: string; indiener: string; datum: string; bijgewerkt: string; status: Beoordeling; fase?: IdeeFase; toelichting?: string; afwijzing?: { van: string; datum: string; tekst: string[] } }[] = [
   { naam: 'Herinnering als een aanvraag bijna verloopt', door: 'Gemeente Utrecht', indiener: 'Sanne de Vries', datum: '2026-11-02', bijgewerkt: '2026-11-16', status: 'In beoordeling' },
   { naam: 'Chatbot voor vragen over bijzondere bijstand', door: 'Gemeente Enschede', indiener: 'Lotte Meijer', datum: '2026-10-20', bijgewerkt: '2026-11-03', status: 'In beoordeling' },
   { naam: 'Koppeling met schuldhulpverlening', door: 'Stichting Schuldhulp (voorbeeld)', indiener: 'Stichting Schuldhulp', datum: '2026-10-05', bijgewerkt: '2026-10-05', status: 'Ingediend' },
-  { naam: 'Inkomen automatisch ophalen bij een aanvraag', door: 'Gemeente Utrecht', indiener: 'Sanne de Vries', datum: '2026-09-12', bijgewerkt: '2026-10-28', status: 'Naar de roadmap' },
+  { naam: 'Inkomen automatisch ophalen bij een aanvraag', door: 'Gemeente Utrecht', indiener: 'Sanne de Vries', datum: '2026-09-12', bijgewerkt: '2026-10-28', status: 'Naar de roadmap', fase: 'In ontwikkeling' },
+  { naam: 'Status van je aanvraag zien in MijnInkomen', door: 'Gemeente Den Haag', indiener: 'Programmateam', datum: '2026-03-10', bijgewerkt: '2026-10-30', status: 'Naar de roadmap', fase: 'Live' },
   { naam: 'Eigen app voor de Stadspas', door: 'Leverancier (voorbeeld)', indiener: 'Leverancier', datum: '2026-08-30', bijgewerkt: '2026-09-24', status: 'Afgewezen',
     toelichting: 'Kan al met de bestaande Stadspas in MijnInkomen.',
     afwijzing: {

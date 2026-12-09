@@ -33,6 +33,7 @@ import {
 } from '../../content/community';
 import { bron, categorieen, oplevertVraagt, toetreding, uitgangspunten, vormen } from '../../content/voorwaarden';
 import { CommunityPagina, Datum, TabelVak } from './CommunityPagina';
+import { gemeenteLink } from './links';
 
 /** Label voor iets wat in het brondocument nog niet zeker is */
 const TeBevestigen = () => <span className="mijninkomen-te-bevestigen">Nog te bevestigen</span>;
@@ -64,7 +65,7 @@ export function StedenRollen() {
                 const mensen = stakeholders.filter((p) => p.gemeente === d.gemeente);
                 return (
                   <tr key={d.gemeente}>
-                    <th scope="row">{d.gemeente}</th>
+                    <th scope="row"><a href={gemeenteLink(d.gemeente)}>{d.gemeente}</a></th>
                     <td>
                       <Badge soort="status">{d.rol}</Badge>
                       {d.teBevestigen && (
@@ -285,7 +286,7 @@ export function StedenRegelingen() {
           <tbody>
             {alleGemeenten.map((g) => (
               <tr key={g}>
-                <th scope="row">{g}</th>
+                <th scope="row"><a href={gemeenteLink(g)}>{g}</a></th>
                 {regelingenPerGemeente[g].map((s, i) => (
                   <td key={regelingen[i]}>
                     <span className={klasse(s)}>{s}</span>

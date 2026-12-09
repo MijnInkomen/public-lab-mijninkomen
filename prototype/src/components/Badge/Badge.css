@@ -20,3 +20,11 @@
   background-color: var(--mijninkomen-color-groen-licht);
   color: var(--mijninkomen-color-groen-donker);
 }
+
+/* Kleur per betekenis (contrast tekst op achtergrond: groen 9:1, blauw 11:1, geel 6,3:1, rood 6,3:1, grijs 7:1) */
+.mijninkomen-badge--groen { background-color: var(--mijninkomen-color-groen-licht); color: var(--mijninkomen-color-groen-donker); }
+.mijninkomen-badge--blauw { background-color: var(--mijninkomen-color-blauw-licht); color: var(--mijninkomen-color-blauw); }
+.mijninkomen-badge--geel { background-color: var(--mijninkomen-color-geel-licht); color: var(--mijninkomen-color-geel-donker); }
+.mijninkomen-badge--rood { background-color: var(--mijninkomen-color-rood-licht); color: var(--mijninkomen-color-rood); }
+.mijninkomen-badge--grijs { background-color: var(--mijninkomen-color-grijs-vlak); color: var(--mijninkomen-color-grijs); }
+

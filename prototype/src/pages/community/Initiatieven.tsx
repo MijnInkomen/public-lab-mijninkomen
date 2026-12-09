@@ -4,7 +4,7 @@
  * Drie eigen pagina's (keuze Isabella: elk subkopje uit het zijmenu een eigen pagina):
  * - Ingediende initiatieven (/community/initiatieven)
  * - Zo beoordelen we (/community/initiatieven/beoordeling): stappen en criteria
- * - Initiatief indienen (/community/initiatieven/indienen)
+ * - Initiatief melden (/community/initiatieven/melden): dezelfde naam als op niveau 1
  * Bijwerken (feedback Vincent: de indiener werkt zijn initiatief zelf bij) doe je direct in het
  * overzicht. Keuze Isabella:
  * - knop met potlood, helemaal rechts, net als bij Account;
@@ -21,6 +21,11 @@ import { Formulier, type Veld } from '../../components/Formulier/Formulier';
 import { beoordelingStappen, criteria, ingediend, initiatieven } from '../../content/community';
 import { CommunityPagina, Datum, TabelVak } from './CommunityPagina';
 import { useGebruiker } from './gebruiker';
+import { IdeePad } from './IdeePad';
+import { gemeenteLink, gemeenteUitSlug, gemeenteSlug } from './links';
+
+/** "Gemeente Utrecht" → "Utrecht" (alleen als het een deelnemende gemeente is) */
+const gemeenteUitNaam = (door: string) => gemeenteUitSlug(gemeenteSlug(door.replace(/^Gemeente /, '')));
 
 const velden: Veld[] = [
   { naam: 'initiatief', label: 'Naam van het initiatief', soort: 'tekst', fout: 'Vul de naam van het initiatief in.' },
@@ -133,7 +138,7 @@ export function InitiatievenOverzicht() {
               <th scope="col">Ingediend door</th>
               <th scope="col">Ingediend op</th>
               <th scope="col">Laatst bijgewerkt</th>
-              <th scope="col">Beoordeling</th>
+              <th scope="col">Waar staat het?</th>
               <th scope="col"><span className="mijninkomen-visually-hidden">Bijwerken</span></th>
             </tr>
           </thead>
@@ -148,7 +153,8 @@ export function InitiatievenOverzicht() {
                   <tr>
                     <th scope="row">{i.naam}</th>
                     <td>
-                      {i.door}
+                      {/* Een gemeente is een link naar de pagina van die gemeente */}
+                      {gemeenteUitNaam(i.door) ? <a href={gemeenteLink(gemeenteUitNaam(i.door)!)}>{i.door}</a> : i.door}
                       {vanMij && (
                         <>
                           <br />
@@ -158,8 +164,9 @@ export function InitiatievenOverzicht() {
                     </td>
                     <td><Datum iso={i.datum} /></td>
                     <td><Datum iso={i.bijgewerkt} /></td>
+                    {/* Van idee tot inwoner: de weg die het initiatief aflegt (review 9 december) */}
                     <td>
-                      <Badge soort="status">{i.status}</Badge>
+                      <IdeePad status={i.status} fase={i.fase} />
                       {i.toelichting && (
                         <>
                           <br />
@@ -268,14 +275,14 @@ export function InitiatievenBeoordeling() {
   );
 }
 
-/** Een nieuw initiatief indienen */
-export function InitiatievenIndienen() {
+/** Een nieuw initiatief melden */
+export function InitiatievenMelden() {
   const gebruiker = useGebruiker();
   return (
     <CommunityPagina onderdeel={initiatieven.titel} titel={initiatieven.formulierTitel} tekst={initiatieven.formulierVoorbeeld} voorbeeld>
       <section className="mijninkomen-kaart mijninkomen-formulierkaart" aria-label={initiatieven.formulierTitel}>
         <Paragraph>
-          Je dient het initiatief in als {gebruiker.naam}, {gebruiker.gemeente === 'Programmateam' ? 'programmateam' : `gemeente ${gebruiker.gemeente}`}.
+          Je meldt het initiatief als {gebruiker.naam}, {gebruiker.gemeente === 'Programmateam' ? 'programmateam' : `gemeente ${gebruiker.gemeente}`}.
         </Paragraph>
         <Formulier velden={velden} knop={initiatieven.formulierKnop} bevestiging={initiatieven.bevestiging} />
       </section>

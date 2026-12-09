@@ -95,6 +95,8 @@ Ik heb de open bevindingen van niveau 1 opgelost of bewust laten staan. Het prot
 | De privacyverklaring had geen klein kopje boven de titel | Klein kopje "Je gegevens" |
 | Alleen "(niet verplicht)" bij het ene veld dat niet verplicht was | Een sterretje bij elk verplicht veld, ook voor schermlezers |
 
+Daarnaast een frissere uitstraling voor niveau 1 en 2 samen, zodat ze op elkaar aansluiten: het lettertype Source Sans 3 in plaats van Segoe UI (het standaardlettertype van Windows), en kleine kopjes in gewone letters in plaats van HOOFDLETTERS. Eerst probeerde ik Atkinson Hyperlegible (streep door de 0) en Lexend (te breed en rond). Zie ook `fasering-niveau-2.md`, fase 6.
+
 Bewust niet opgelost: de dubbele naam in het kruimelpad en het kleine kopje (een vaste opbouw voor schermlezers), en "Lees meer" naar een bijna lege projectpagina (de uitleg komt later van de opdrachtgever).
 
 ## Hoe ik werk

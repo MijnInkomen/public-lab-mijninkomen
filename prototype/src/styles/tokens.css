@@ -29,11 +29,18 @@
   --mijninkomen-color-grijs: #4a5651;        /* minder belangrijke tekst */
   --mijninkomen-color-grijs-lijn: #d9dcd7;   /* randen van kaarten */
   --mijninkomen-color-grijs-vlak: #f4f4f1;   /* lichtgrijze blokken */
+  /* Frisse stijl niveau 2 (review 9 december): lichte achtergrond met witte vlakken erop */
+  --mijninkomen-color-app-achtergrond: #f6f8f6; /* tekst #1f2a26 hierop: contrast 14:1 */
+  --mijninkomen-schaduw-zacht: 0 1px 2px rgb(23 76 57 / 6%), 0 4px 12px rgb(23 76 57 / 6%);
+  --mijninkomen-radius-groot: 12px;
 
   /* 2. ALGEMENE TOKENS */
   --mijninkomen-document-background-color: var(--mijninkomen-color-wit);
   --mijninkomen-document-color: var(--mijninkomen-color-grijs-donker);
-  --mijninkomen-document-font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  /* Source Sans 3 (Adobe): open, rustig en goed leesbaar, ook in kleine maten. Frisser dan het
+     standaardlettertype van Windows. Keuze Isabella: geen streep door de 0 (Atkinson Hyperlegible)
+     en niet te breed en rond (Lexend voelde 'bollig' en vol). */
+  --mijninkomen-document-font-family: 'Source Sans 3', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   --mijninkomen-document-font-size: 1.125rem; /* 18px: goed leesbaar */
   --mijninkomen-document-line-height: 1.6;
   --mijninkomen-heading-color: var(--mijninkomen-color-groen-donker);
@@ -68,9 +75,9 @@
 
   /* Heading (koppen) */
   --nl-heading-level-1-color: var(--mijninkomen-heading-color);
-  --nl-heading-level-1-font-size: clamp(2rem, 4vw, 2.75rem);
+  --nl-heading-level-1-font-size: clamp(2rem, 3.5vw, 2.6rem);
   --nl-heading-level-1-font-weight: 700;
-  --nl-heading-level-1-line-height: 1.2;
+  --nl-heading-level-1-line-height: 1.1;
   --nl-heading-level-1-margin-block-start: 0;
   --nl-heading-level-1-margin-block-end: var(--mijninkomen-space-m);
   --nl-heading-level-2-color: var(--mijninkomen-heading-color);

@@ -118,7 +118,8 @@
 
 .mijninkomen-zijmenu-app__inhoud {
   min-width: 0;
-  max-width: 72rem;
+  /* Breder (review 10 december): op een laptop de ruimte van de pagina beter gebruiken */
+  max-width: 84rem;
   padding: var(--mijninkomen-space-l) var(--mijninkomen-space-xl) var(--mijninkomen-space-xl);
 }
 

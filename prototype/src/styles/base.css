@@ -42,12 +42,11 @@ body {
 
 /* Klein kopje in hoofdletters boven een titel */
 .mijninkomen-bovenkop {
-  margin: 0 0 var(--mijninkomen-space-s);
+  /* Gewone schrijfwijze in plaats van HOOFDLETTERS: rustiger en makkelijker te lezen (review 9 december) */
+  margin: 0 0 var(--mijninkomen-space-xs);
   color: var(--mijninkomen-text-subtle-color);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 /* Groene variant van het kleine kopje (groen op wit: contrast 6,4) */

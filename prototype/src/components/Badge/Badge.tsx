@@ -17,6 +17,23 @@ type BadgeProps = {
   children?: ReactNode;
 };
 
+/**
+ * Statussen krijgen een kleur die past bij de betekenis (review 9 december: in één oogopslag zien
+ * hoe het ervoor staat). De status staat er altijd in tekst bij, de kleur is extra (WCAG 1.4.1).
+ */
+const statusKleur: Record<string, 'groen' | 'blauw' | 'geel' | 'rood' | 'grijs'> = {
+  Besloten: 'groen', Uitgevoerd: 'groen', Afgerond: 'groen', 'In gebruik': 'groen', 'Naar de roadmap': 'groen',
+  'In uitvoering': 'blauw', 'In behandeling': 'blauw', 'In beoordeling': 'blauw', 'In ontwikkeling': 'blauw',
+  Open: 'geel', Ingediend: 'geel', 'In onderzoek': 'geel', Uitgesteld: 'geel',
+  Afgewezen: 'rood',
+  'Niet in gebruik': 'grijs',
+};
+
 export function Badge({ soort = 'voorbeeld', children }: BadgeProps) {
-  return <span className={`mijninkomen-badge mijninkomen-badge--${soort}`}>{children ?? 'Voorbeeld'}</span>;
+  const kleur = soort === 'status' && typeof children === 'string' ? statusKleur[children] : undefined;
+  return (
+    <span className={`mijninkomen-badge mijninkomen-badge--${soort}${kleur ? ` mijninkomen-badge--${kleur}` : ''}`}>
+      {children ?? 'Voorbeeld'}
+    </span>
+  );
 }

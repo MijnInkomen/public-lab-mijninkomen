@@ -38,6 +38,7 @@ import { Badge } from '../../components/Badge/Badge';
 import { voegAgendapuntToe, useAgendapunten, type Doel } from './agendapunten';
 import { TabelVak } from './CommunityPagina';
 import { OverlegVerslag } from './Verslag';
+import { overlegLink } from './links';
 import { useGebruiker } from './gebruiker';
 
 type Weergave = 'dag' | 'week' | 'maand';
@@ -86,7 +87,7 @@ const doelen: { doel: Doel; uitleg: string }[] = [
  * Formulier om een agendapunt aan te dragen (feedback Vincent 24 november).
  * Volgens de NLDS-richtlijnen: label boven het veld, uitleg onder het label, fout bij het veld.
  */
-function AgendapuntFormulier({
+export function AgendapuntFormulier({
   overlegId,
   datum,
   klaar,
@@ -524,6 +525,7 @@ export function AgendaKalender() {
                 <Heading level={3}>{m.overleg.naam}</Heading>
                 <OverlegGegevens m={m} />
                 <OverlegVerslag m={m} />
+                <a href={overlegLink(m.overleg.id, m.datum)}>Alles van dit overleg</a>
               </li>
             ))}
           </ul>
@@ -600,22 +602,29 @@ export function AgendaKalender() {
               </ul>
             </>
           )}
+          {/* Naar de pagina van dit overleg: voorbereiden, tijdens en na (review 9 december) */}
+          <p>
+            <a href={overlegLink(gekozen.overleg.id, gekozen.datum)}>Alles van dit overleg: voorbereiden, tijdens en na</a>
+          </p>
           <OverlegVerslag m={gekozen} />
           {aandragen?.vanaf === 'details' ? (
             <AgendapuntFormulier overlegId={gekozen.overleg.id} datum={gekozen.datum} klaar={aandragenKlaar} />
           ) : (
             <div className="mijninkomen-button-group">
-              <Button
-                ref={detailKnop}
-                purpose="secondary"
-                iconStart={<Plus />}
-                onClick={() => {
-                  setMelding('');
-                  setAandragen({ overlegId: gekozen.overleg.id, datum: gekozen.datum, vanaf: 'details' });
-                }}
-              >
-                Agendapunt aandragen<span className="mijninkomen-visually-hidden"> voor dit overleg</span>
-              </Button>
+              {/* Alleen vóór het overleg kun je nog een punt aandragen (review 10 december) */}
+              {gekozen.datum > vandaag && (
+                <Button
+                  ref={detailKnop}
+                  purpose="secondary"
+                  iconStart={<Plus />}
+                  onClick={() => {
+                    setMelding('');
+                    setAandragen({ overlegId: gekozen.overleg.id, datum: gekozen.datum, vanaf: 'details' });
+                  }}
+                >
+                  Agendapunt aandragen<span className="mijninkomen-visually-hidden"> voor dit overleg</span>
+                </Button>
+              )}
               <Button purpose="subtle" onClick={() => setGekozen(null)}>
                 Sluiten
               </Button>

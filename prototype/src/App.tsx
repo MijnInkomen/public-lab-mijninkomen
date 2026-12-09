@@ -17,7 +17,7 @@ import { AccountAanvragen, AccountBeveiliging, AccountGegevens } from './pages/c
 import { CommunityHome } from './pages/community/CommunityHome';
 import {
   InitiatievenBeoordeling,
-  InitiatievenIndienen,
+  InitiatievenMelden,
   InitiatievenOverzicht,
 } from './pages/community/Initiatieven';
 import { RoadmapBacklog, RoadmapKoppeling, RoadmapTijdlijn } from './pages/community/Roadmap';
@@ -36,6 +36,10 @@ import { NuBezig } from './pages/ontwikkelingen/NuBezig';
 import { ProjectDetail } from './pages/ontwikkelingen/ProjectDetail';
 import { Privacy } from './pages/Privacy';
 import { ToegangAanvragen } from './pages/ToegangAanvragen';
+import { GemeentePagina } from './pages/community/Gemeente';
+import { OverlegPagina } from './pages/community/Overleg';
+import { gemeenteUitSlug } from './pages/community/links';
+import { overleggen } from './content/community';
 
 type Pagina = { titel: string; inhoud: ComponentType };
 
@@ -73,7 +77,8 @@ const paginas: Record<string, Pagina> = {
   '/community/roadmap/koppeling': { titel: 'Koppeling met Jira en GitHub – Roadmap & backlog – Communityomgeving – MijnInkomen', inhoud: RoadmapKoppeling },
   '/community/initiatieven': { titel: 'Ingediende initiatieven – Initiatieven – Communityomgeving – MijnInkomen', inhoud: InitiatievenOverzicht },
   '/community/initiatieven/beoordeling': { titel: 'Zo beoordelen we – Initiatieven – Communityomgeving – MijnInkomen', inhoud: InitiatievenBeoordeling },
-  '/community/initiatieven/indienen': { titel: 'Initiatief indienen – Initiatieven – Communityomgeving – MijnInkomen', inhoud: InitiatievenIndienen },
+  // Dezelfde naam als op niveau 1 en in de echte code: Initiatief melden
+  '/community/initiatieven/melden': { titel: 'Initiatief melden – Initiatieven – Communityomgeving – MijnInkomen', inhoud: InitiatievenMelden },
   '/community/account': { titel: 'Mijn gegevens – Account – Communityomgeving – MijnInkomen', inhoud: AccountGegevens },
   '/community/account/aanvragen': { titel: 'Wijziging aanvragen – Account – Communityomgeving – MijnInkomen', inhoud: AccountAanvragen },
   '/community/account/beveiliging': { titel: 'Inloggen en beveiliging – Account – Communityomgeving – MijnInkomen', inhoud: AccountBeveiliging },
@@ -82,6 +87,16 @@ const paginas: Record<string, Pagina> = {
 /** Zoek de pagina bij een adres. Projectpagina's hebben een adres met een "slug". */
 function zoekPagina(pad: string): Pagina {
   if (paginas[pad]) return paginas[pad];
+  // Niveau 2: de pagina van één gemeente en van één overleg (review 9 december)
+  const gemeente = pad.match(/^\/community\/steden\/gemeente\/([a-z0-9-]+)$/);
+  const g = gemeente ? gemeenteUitSlug(gemeente[1]) : undefined;
+  if (g) return { titel: `Gemeente ${g} – Stand van zaken steden – Communityomgeving – MijnInkomen`, inhoud: () => <GemeentePagina gemeente={g} /> };
+  const overleg = pad.match(/^\/community\/vergaderingen\/overleg\/([a-z-]+)\/(\d{4}-\d{2}-\d{2})$/);
+  const o = overleg ? overleggen.find((x) => x.id === overleg[1]) : undefined;
+  if (overleg && o) {
+    const m = { overleg: o, datum: overleg[2] };
+    return { titel: `${o.naam} – Vergaderondersteuning – Communityomgeving – MijnInkomen`, inhoud: () => <OverlegPagina m={m} /> };
+  }
   const project = pad.match(/^\/ontwikkelingen\/project\/([a-z0-9-]+)$/);
   if (project) {
     const slug = project[1];
