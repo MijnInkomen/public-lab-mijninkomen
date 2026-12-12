@@ -21,8 +21,11 @@ import { Link } from '../Link';
 import { OORDEEL_TEKST, type Initiatief, type InnovatieBacklog as Backlog } from './types';
 import './innovatie.css';
 
-// Statisch adres voor testing
-const ADRES = '/community/innovatie-backlog.json';
+// Adres van onze eigen backend (innovatie-api/src/server.ts). Die leest community/innovatie-backlog.json en stuurt het terug.
+const ADRES = '/api/innovatie';
+
+// Oud: het bestand rechtstreeks ophalen, zonder backend.
+// const ADRES = '/community/innovatie-backlog.json';
 
 // Dynamische adres connectie aan github API
 // const ADRES = "/api/roadmap/privaat/innovatie";
@@ -32,7 +35,7 @@ const ALLE = 'alle'; // De waarde van de keuzelijst die "niet filteren" betekent
 // De inhoud staat bewust niet in de build: alles in de build is openbaar. Nginx geeft dit bestand alleen na inloggen vrij.
 // Bestand haalt de backlog op achter de inlog
 const haalBacklogOp = async (): Promise<Backlog> => {
-  const antwoord = await fetch(ADRES); // Vraagt het bestand op bij de server.
+  const antwoord = await fetch(ADRES); // Roept de backend aan; die stuurt de backlog terug.
   if (!antwoord.ok) throw new Error('Niet ingelogd'); // Geen "ok" terug = je mag er niet bij, dus een fout.
   return antwoord.json(); // Zet de tekst van de server om in data waar React mee kan werken.
 };
