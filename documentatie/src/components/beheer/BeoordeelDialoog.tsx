@@ -27,6 +27,7 @@ interface Props {
 const FOUT_LEEG = 'Vul de reden van weigering in.';
 const MAX_LENGTE = 1000;
 
+// Titel, uitleg en knoptekst per actie, zodat één venster werkt voor accepteren én weigeren.
 const teksten = {
   toelaten: {
     titel: (naam: string) => `Weet je zeker dat je de aanvraag van ${naam} wilt accepteren?`,
@@ -52,6 +53,7 @@ export const BeoordeelDialoog = ({ naam, actie, bezig, redenFout, onBevestig, on
 
   useEffect(() => {
     const venster = dialoog.current;
+    // showModal() opent het venster als modal: de rest van de pagina is niet te bedienen en Esc sluit het.
     if (venster && !venster.open) venster.showModal();
     return () => venster?.close();
   }, []);
@@ -62,8 +64,10 @@ export const BeoordeelDialoog = ({ naam, actie, bezig, redenFout, onBevestig, on
 
   const bevestig = (gebeurtenis: FormEvent) => {
     gebeurtenis.preventDefault();
+    // Accepteren heeft geen reden nodig.
     if (actie === 'toelaten') return onBevestig();
 
+    // Weigeren: de reden is verplicht en maximaal 1000 tekens. Bij een fout gaat de focus naar het tekstveld.
     const schoon = reden.trim();
     const melding = !schoon ? FOUT_LEEG : schoon.length > MAX_LENGTE ? `Gebruik maximaal ${MAX_LENGTE} tekens.` : '';
     if (melding) {
@@ -82,6 +86,7 @@ export const BeoordeelDialoog = ({ naam, actie, bezig, redenFout, onBevestig, on
       aria-labelledby="beoordeel-titel"
       aria-describedby="beoordeel-uitleg"
       onCancel={(gebeurtenis) => {
+        // Esc (cancel-event): sluit het venster via onAnnuleer, behalve terwijl het verzoek nog bezig is.
         gebeurtenis.preventDefault();
         if (!bezig) onAnnuleer();
       }}

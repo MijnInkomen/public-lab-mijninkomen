@@ -11,6 +11,7 @@ export type Fouten = Partial<Record<'naam' | 'organisatie' | 'functie' | 'email'
 type Controle = { aanvraag: Aanvraag; fouten?: undefined } | { aanvraag?: undefined; fouten: Fouten };
 
 /** Functies waaruit een aanvrager kiest. Houd gelijk met de lijst in het formulier (documentatie/src/components/toegang/content.ts). */
+// De vaste lijst functies. De server accepteert alleen een functie uit deze lijst, ook als iemand het formulier omzeilt.
 export const FUNCTIES = [
   'Beleidsadviseur sociaal domein',
   'Klantmanager werk en inkomen',
@@ -20,8 +21,10 @@ export const FUNCTIES = [
 ];
 
 const MAX_LENGTE = 200;
+// Eenvoudige controle op een e-mailadres: tekst@tekst.tekst, zonder spaties.
 const E_MAILADRES = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Datum van vandaag in Nederlandse tijd, als JJJJ-MM-DD ('sv-SE' geeft precies dat formaat).
 const vandaagInNederland = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
 
 /** Een datumkiezer stuurt JJJJ-MM-DD. Geeft die terug als de datum echt bestaat. */
@@ -29,11 +32,13 @@ export const leesDatum = (tekst: string) => {
   const delen = tekst.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!delen) return undefined;
 
+  // Controleer of de datum echt bestaat: 2026-02-31 wordt in JavaScript 3 maart en klopt dan niet meer.
   const datum = new Date(`${tekst}T00:00:00Z`);
   const bestaat = !Number.isNaN(datum.getTime()) && datum.toISOString().slice(0, 10) === tekst;
   return bestaat ? tekst : undefined;
 };
 
+// Alles wat geen tekst is, wordt een lege tekst. Spaties aan begin en eind halen we weg.
 const leesTekst = (waarde: unknown) => (typeof waarde === 'string' ? waarde.trim() : '');
 
 const controleerTekst = (waarde: string, foutLeeg: string, foutLang: string) => {
@@ -53,12 +58,14 @@ const controleerEmail = (email: string) => {
 const controleerGesprek = (tekst: string, datum: string | undefined, vandaag: string) => {
   if (!tekst) return 'Kies wanneer je het kennismakingsgesprek had.';
   if (!datum) return 'Kies een geldige datum.';
+  // JJJJ-MM-DD-teksten kun je gewoon vergelijken: een latere datum is 'groter'.
   if (datum > vandaag) return 'De datum van het kennismakingsgesprek kan niet in de toekomst liggen.';
   return undefined;
 };
 
 /** Geeft de nette aanvraag terug, of per veld de foutmelding. */
 export const controleerAanvraag = (invoer: unknown, vandaag = vandaagInNederland()): Controle => {
+  // De invoer komt van buiten en kan van alles zijn; geen object = alle velden leeg, geen crash.
   const velden = (typeof invoer === 'object' && invoer !== null ? invoer : {}) as Record<string, unknown>;
   const naam = leesTekst(velden.naam);
   const organisatie = leesTekst(velden.organisatie);
@@ -67,6 +74,7 @@ export const controleerAanvraag = (invoer: unknown, vandaag = vandaagInNederland
   const gesprek = leesTekst(velden.gesprek);
   const gesprekDatum = leesDatum(gesprek);
 
+  // Controleer elk veld en houd alleen de velden met een fout over: { veld: melding }.
   const fouten = Object.fromEntries(
     Object.entries({
       naam: controleerTekst(naam, 'Vul je naam in.', 'Je naam is te lang.'),
@@ -95,6 +103,7 @@ export const controleerReden = (
   const velden = (typeof invoer === 'object' && invoer !== null ? invoer : {}) as Record<string, unknown>;
   const reden = leesTekst(velden.reden);
   if (!reden) return { fout: 'Vul de reden van weigering in.' };
+  // Maximaal 1000 tekens, zodat de weigeringsmail niet eindeloos lang kan worden.
   if (reden.length > MAX_LENGTE_REDEN) return { fout: `De reden mag maximaal ${MAX_LENGTE_REDEN} tekens zijn.` };
   return { reden };
 };
@@ -112,6 +121,7 @@ export const controleerWijziging = (invoer: unknown): { wijziging: Wijziging; fo
   const wijziging: Wijziging = {};
 
   if (velden.rol !== undefined) {
+    // Alleen 'lid' of 'beheerder' mag; 'hoofdbeheerder' kun je via de API nooit toekennen.
     const rol = ROLLEN.find((kandidaat) => kandidaat === velden.rol);
     if (!rol) return { fout: 'Kies de rol lid of beheerder.' };
     wijziging.rol = rol;
@@ -133,11 +143,13 @@ export const controleerAccountWijziging = (
   const velden = (typeof invoer === 'object' && invoer !== null ? invoer : {}) as Record<string, unknown>;
 
   if (velden.naam !== undefined) {
+    // Meerdere spaties achter elkaar worden één spatie.
     const naam = leesTekst(velden.naam).replace(/\s+/g, ' ');
     const fout = controleerTekst(naam, 'Vul je naam in.', 'Je naam is te lang.');
     return fout ? { fouten: { naam: fout } } : { wijziging: { naam } };
   }
   if (velden.email !== undefined) {
+    // E-mailadressen slaan we altijd in kleine letters op, zodat Sam@X.nl en sam@x.nl hetzelfde zijn.
     const email = leesTekst(velden.email).toLowerCase();
     const fout = controleerEmail(email);
     return fout ? { fouten: { email: fout } } : { wijziging: { email } };

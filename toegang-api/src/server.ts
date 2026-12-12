@@ -4,14 +4,17 @@ import type { Mail } from './mail.ts';
 import type { Opslag, Resultaat } from './opslag.ts';
 import { controleerAanvraag, controleerAccountWijziging, controleerReden, controleerWijziging, FUNCTIES } from './validatie.ts';
 
+// Een verzoek mag maximaal 16 kB zijn, zodat niemand de server kan overbelasten met grote berichten.
 const MAX_GROOTTE = 16 * 1024;
 const LIJST = '/api/beheer/aanvragen';
+// Reguliere expressie: haalt het id (een UUID) en de actie (toelaten of weigeren) uit het pad.
 const BEHANDELEN = /^\/api\/beheer\/aanvragen\/([0-9a-f-]{36})\/(toelaten|weigeren)$/;
 const LEDEN = '/api/beheer/leden';
 const LID = /^\/api\/beheer\/leden\/([0-9a-f-]{36})$/;
 const ACCOUNT = '/api/account';
 const KEYCLOAK_ID = /^[0-9a-f-]{36}$/;
 
+// Vertaalt een resultaat uit de database naar een HTTP-statuscode en een melding.
 const MELDINGEN: Record<Exclude<Resultaat, 'gelukt'>, [number, string]> = {
   'niet-gevonden': [404, 'Deze aanvraag bestaat niet'],
   'al-behandeld': [409, 'Deze aanvraag is al behandeld'],
@@ -26,6 +29,7 @@ const leesJson = async (verzoek: IncomingMessage): Promise<unknown> => {
   const delen: Buffer[] = [];
   let grootte = 0;
 
+  // Lees het verzoek in stukjes en stop zodra het te groot wordt.
   for await (const deel of verzoek) {
     grootte += deel.length;
     if (grootte > MAX_GROOTTE) throw new Error('Te groot');
@@ -53,16 +57,19 @@ export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail) => {
    * De rollen in de login kunnen tot een minuut oud zijn. Daarom vraagt de API de rollen
    * bij elk verzoek aan Keycloak: zo werkt een rolwijziging direct door.
    */
+  // Het e-mailadres komt van Nginx (na de login), de rollen komen live uit Keycloak.
   const heeftRol = async (verzoek: IncomingMessage, rol: string) => {
     const email = leesKop(verzoek, 'x-auth-email');
     return Boolean(email) && (await keycloak.haalRollenOp(email)).includes(rol);
   };
 
   const verwerkLeden = async (verzoek: IncomingMessage, antwoord: ServerResponse, pad: string) => {
+    // Alleen de hoofdbeheerder mag leden en rollen beheren; anders 403 Geen toegang.
     if (!(await heeftRol(verzoek, 'hoofdbeheerder'))) return stuurJson(antwoord, 403, { fout: 'Geen toegang' });
 
     if (pad === LEDEN && verzoek.method === 'GET') {
       const leden = await keycloak.haalLedenOp();
+      // Rollen komen uit Keycloak, het soort communitylid uit onze eigen database: die voegen we samen.
       const soorten = await opslag.haalSoortenOp(leden);
       // Oude aanvragen hebben soms een zelf getypte functie: die telt als nog niet gekozen.
       const soortVan = (id: string) => {
@@ -81,11 +88,13 @@ export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail) => {
     } catch {
       return stuurJson(antwoord, 400, { fout: 'Ongeldig verzoek' });
     }
+    // Controleer of de nieuwe rol of het nieuwe soort geldig is; zo niet, 422 met een melding.
     const { wijziging, fout } = controleerWijziging(invoer);
     if (!wijziging) return stuurJson(antwoord, 422, { fout });
 
     const lid = await keycloak.haalLidOp(id);
     if (!lid) return stuurJson(antwoord, 404, { fout: 'Dit lid bestaat niet' });
+    // Beveiliging: de rol van de hoofdbeheerder kan nooit veranderen (dus ook niet zichzelf degraderen).
     if (wijziging.rol && lid.rol === 'hoofdbeheerder') {
       return stuurJson(antwoord, 409, { fout: 'De rol van de hoofdbeheerder kan niet veranderen' });
     }
@@ -100,6 +109,7 @@ export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail) => {
     // Het Keycloak-id van de ingelogde gebruiker. Nginx zet het na de login-controle; het verandert nooit.
     const id = leesKop(verzoek, 'x-auth-user-id');
     if (!id) return stuurJson(antwoord, 401, { fout: 'Niet ingelogd' });
+    // Controleer dat het id echt een UUID is voordat we het in een Keycloak-URL gebruiken.
     if (!KEYCLOAK_ID.test(id)) return stuurJson(antwoord, 404, { fout: 'Dit account bestaat niet' });
 
     const account = await keycloak.haalAccountOp(id);
@@ -110,6 +120,7 @@ export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail) => {
       return stuurJson(antwoord, 200, {
         naam,
         email,
+        // Een oude, zelf getypte functie tonen we niet; dan staat er 'Nog niet bekend'.
         functie: functie && FUNCTIES.includes(functie) ? functie : null,
         organisatie,
         lidSinds,
@@ -128,17 +139,20 @@ export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail) => {
     } catch {
       return stuurJson(antwoord, 400, { fout: 'Ongeldig verzoek' });
     }
+    // Een lid wijzigt de naam of het e-mailadres; de server controleert de invoer opnieuw.
     const { wijziging, fouten } = controleerAccountWijziging(invoer);
     if (!wijziging) return stuurJson(antwoord, 422, { fouten });
 
     try {
       await keycloak.wijzigAccount(id, wijziging);
     } catch (fout) {
+      // Keycloak geeft 409 als het e-mailadres al bij een ander account hoort.
       if (fout instanceof EmailInGebruik) {
         return stuurJson(antwoord, 409, { fouten: { email: 'Dit e-mailadres hoort al bij een ander account.' } });
       }
       throw fout;
     }
+    // Nieuw e-mailadres: verhuis de koppeling met de aanvraag, zodat functie en gemeente zichtbaar blijven.
     if ('email' in wijziging && wijziging.email !== account.email) {
       await opslag.verhuisAanvraag(account.email, wijziging.email);
     }
@@ -158,6 +172,7 @@ export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail) => {
       return stuurJson(antwoord, 400, { fout: 'Ongeldig verzoek' });
     }
 
+    // Controleer alle velden van het formulier; bij fouten krijgt elk veld een eigen melding (422).
     const { aanvraag, fouten } = controleerAanvraag(invoer);
     if (fouten) return stuurJson(antwoord, 422, { fouten });
 
@@ -168,7 +183,9 @@ export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail) => {
   };
 
   const verwerkBeheer = async (verzoek: IncomingMessage, antwoord: ServerResponse, pad: string) => {
+    // Leden en rollen hebben een strengere controle (hoofdbeheerder), dus die gaan naar een eigen functie.
     if (pad === LEDEN || pad.startsWith(`${LEDEN}/`)) return verwerkLeden(verzoek, antwoord, pad);
+    // Alle andere beheerroutes zijn alleen voor de rol admin.
     if (!(await heeftRol(verzoek, 'admin'))) return stuurJson(antwoord, 403, { fout: 'Geen toegang' });
 
     if (pad === LIJST && verzoek.method === 'GET') {
@@ -179,6 +196,7 @@ export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail) => {
     if (!id || verzoek.method !== 'POST') return stuurJson(antwoord, 404, { fout: 'Niet gevonden' });
 
     let reden = '';
+    // Weigeren kan alleen met een reden; die komt in de weigeringsmail.
     if (actie === 'weigeren') {
       let invoer: unknown;
       try {
@@ -192,6 +210,8 @@ export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail) => {
     }
 
     try {
+      // Accepteren: maak het account in Keycloak. Weigeren: stuur de mail met de reden.
+      // Die actie draait binnen de databasetransactie (zie behandelAanvraag in opslag.ts).
       // Lukt het account of de e-mail niet, dan blijft de aanvraag in behandeling.
       const resultaat =
         actie === 'toelaten'
@@ -210,14 +230,17 @@ export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail) => {
   };
 
   return createServer(async (verzoek, antwoord) => {
+    // Haal alleen het pad uit de URL (zonder ?query) om te bepalen welke route het is.
     const pad = new URL(verzoek.url ?? '/', 'http://localhost').pathname;
 
     try {
+      // De router: stuur elk pad naar de juiste functie.
       if (pad === '/api/toegang-aanvragen') return await verwerkAanvraag(verzoek, antwoord);
       if (pad === ACCOUNT) return await verwerkAccount(verzoek, antwoord);
       if (pad.startsWith('/api/beheer/')) return await verwerkBeheer(verzoek, antwoord, pad);
       return stuurJson(antwoord, 404, { fout: 'Niet gevonden' });
     } catch (fout) {
+      // Elke onverwachte fout wordt een nette 500, zonder technische details naar buiten.
       return stuurFout(antwoord, fout);
     }
   });

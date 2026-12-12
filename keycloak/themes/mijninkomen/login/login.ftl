@@ -24,6 +24,7 @@
                         <div class="${properties.kcInputGroup!}" dir="ltr">
                             <input class="mi-invoer" id="password" name="password" type="password" autocomplete="current-password"
                                    <#if messagesPerField.existsError('username','password')>aria-invalid="true" aria-describedby="input-error"</#if> />
+                            <#-- Oogje: een klik toont het wachtwoord, nog een klik verbergt het. data-password-toggle koppelt de knop aan het script. -->
                             <button class="${properties.kcFormPasswordVisibilityButtonClass!}" type="button" aria-label="${msg('showPassword')}"
                                     aria-controls="password" data-password-toggle
                                     data-icon-show="${properties.kcFormPasswordVisibilityIconShow!}" data-icon-hide="${properties.kcFormPasswordVisibilityIconHide!}"
@@ -38,6 +39,8 @@
                     <input type="hidden" id="id-hidden-input" name="credentialId" <#if auth.selectedCredential?has_content>value="${auth.selectedCredential}"</#if>/>
                     <button class="mi-knop mi-knop--primair" name="login" id="kc-login" type="submit">${msg("doLogIn")} <span aria-hidden="true">→</span></button>
                 </form>
+                <#-- Uitleg vooraf over tweestapsverificatie. Het scherm voor de code zelf heeft geen eigen template:
+                     Keycloak gebruikt daarvoor zijn standaardscherm, met onze teksten en mijninkomen.css. -->
                 <p class="mi-klein">${msg("miTweestaps")}</p>
             </section>
 
@@ -51,6 +54,7 @@
                 <a class="mi-knop mi-knop--secundair" href="/toegang-aanvragen/">${msg("miToegangKnop")}</a>
             </aside>
         </div>
+        <#-- Standaardscript van Keycloak dat het wisselen tussen tonen en verbergen regelt. -->
         <script type="module" src="${url.resourcesPath}/js/passwordVisibility.js"></script>
     </#if>
 </@layout.registrationLayout>

@@ -52,6 +52,7 @@ const REALM = 'mijninkomen';
 const LID = 'communitylid';
 const ADMIN = 'admin';
 const HOOFDBEHEERDER = 'hoofdbeheerder';
+// Wat een nieuw lid bij de eerste keer moet doen: een wachtwoord kiezen en de code-app instellen.
 const ACTIES = ['UPDATE_PASSWORD', 'CONFIGURE_TOTP'];
 const LINK_GELDIG_SECONDEN = 7 * 24 * 60 * 60;
 const MAX_LEDEN = 1000;
@@ -73,15 +74,19 @@ const splitsNaam = (naam: string) => {
 const naamVan = ({ firstName, lastName, username }: Gebruiker) =>
   [firstName, lastName].filter(Boolean).join(' ') || username;
 
+// Zet de Keycloak-rollen om naar één rol op de site; de hoogste rol wint.
 const rolVan = (rollen: Set<string>): Rol =>
   rollen.has(HOOFDBEHEERDER) ? 'hoofdbeheerder' : rollen.has(ADMIN) ? 'beheerder' : 'lid';
 
+// Gooit een fout als Keycloak geen 2xx teruggeeft, met de stap erbij zodat je weet wat misging.
 const controleer = async (antwoord: Response, stap: string) => {
   if (!antwoord.ok) throw new Error(`Keycloak: ${stap} mislukt met status ${antwoord.status}`);
   return antwoord;
 };
 
 export const maakKeycloak = ({ url, clientSecret, siteUrl }: Instellingen): Keycloak => {
+  // De API logt zelf in bij Keycloak met een service-account (client_credentials).
+  // Het token dat terugkomt, geeft toegang tot de Admin API.
   const haalToken = async () => {
     const antwoord = await fetch(`${url}/realms/${REALM}/protocol/openid-connect/token`, {
       method: 'POST',
@@ -96,6 +101,7 @@ export const maakKeycloak = ({ url, clientSecret, siteUrl }: Instellingen): Keyc
     return token;
   };
 
+  // Geeft een fetch-functie terug die het token automatisch meestuurt naar de Admin API.
   const maakBeheer = async () => {
     const token = await haalToken();
     return (pad: string, init: RequestInit = {}) =>
@@ -111,10 +117,12 @@ export const maakKeycloak = ({ url, clientSecret, siteUrl }: Instellingen): Keyc
     (await (await controleer(await beheer(pad), stap)).json()) as T;
 
   const rollenVan = async (beheer: Beheer, id: string) => {
+    // 'composite' geeft ook rollen die via een andere rol meekomen.
     const rollen = await leesJson<{ name: string }[]>(beheer, `/users/${id}/role-mappings/realm/composite`, 'rollen ophalen');
     return new Set(rollen.map(({ name }) => name));
   };
 
+  // POST kent een rol toe, DELETE neemt hem af. Keycloak wil daarvoor de volledige rolgegevens.
   const wijzigRol = async (beheer: Beheer, id: string, rol: string, method: 'POST' | 'DELETE') => {
     const rolInfo = await leesJson<object>(beheer, `/roles/${rol}`, 'rol ophalen');
     await controleer(
@@ -127,6 +135,7 @@ export const maakKeycloak = ({ url, clientSecret, siteUrl }: Instellingen): Keyc
     maakCommunitylid: async ({ naam, email }) => {
       const beheer = await maakBeheer();
 
+      // Stap 1: maak het account aan, met de verplichte acties voor de eerste keer inloggen.
       const nieuw = await beheer('/users', {
         method: 'POST',
         body: JSON.stringify({
@@ -138,13 +147,16 @@ export const maakKeycloak = ({ url, clientSecret, siteUrl }: Instellingen): Keyc
           requiredActions: ACTIES,
         }),
       });
+      // 409 = dit e-mailadres heeft al een account.
       if (nieuw.status === 409) throw new AccountBestaatAl();
       await controleer(nieuw, 'account maken');
 
+      // Keycloak geeft het nieuwe id terug in de Location-header.
       const id = nieuw.headers.get('location')?.split('/').pop();
       if (!id) throw new Error('Keycloak: geen account-id ontvangen');
 
       try {
+        // Stap 2: geef het nieuwe account de rol communitylid.
         await wijzigRol(beheer, id, LID, 'POST');
 
         const terug = new URLSearchParams({
@@ -155,12 +167,14 @@ export const maakKeycloak = ({ url, clientSecret, siteUrl }: Instellingen): Keyc
         await controleer(
           await beheer(`/users/${id}/execute-actions-email?${terug}`, {
             method: 'PUT',
+            // Stap 3: Keycloak mailt een link om wachtwoord en code-app in te stellen (7 dagen geldig).
             body: JSON.stringify(ACTIES),
           }),
           'e-mail versturen',
         );
       } catch (fout) {
         // Zonder e-mail kan niemand het account gebruiken: ruim het op, zodat toelaten opnieuw kan.
+        // Ging stap 2 of 3 mis? Verwijder het account weer, zodat de beheerder het opnieuw kan proberen.
         await beheer(`/users/${id}`, { method: 'DELETE' });
         throw fout;
       }
@@ -168,6 +182,7 @@ export const maakKeycloak = ({ url, clientSecret, siteUrl }: Instellingen): Keyc
 
     haalLedenOp: async () => {
       const beheer = await maakBeheer();
+      // Haal de leden per rol tegelijk op (Promise.all) en voeg ze daarna samen per gebruiker.
       const [leden, admins, hoofdbeheerders] = await Promise.all(
         [LID, ADMIN, HOOFDBEHEERDER].map((rol) =>
           leesJson<Gebruiker[]>(beheer, `/roles/${rol}/users?first=0&max=${MAX_LEDEN}`, 'leden ophalen'),
@@ -210,15 +225,18 @@ export const maakKeycloak = ({ url, clientSecret, siteUrl }: Instellingen): Keyc
     zetRol: async (id, rol) => {
       const beheer = await maakBeheer();
       const rollen = await rollenVan(beheer, id);
+      // Extra beveiliging: ook hier kan de rol van de hoofdbeheerder nooit veranderen.
       if (rollen.has(HOOFDBEHEERDER)) throw new Error('Keycloak: de rol van de hoofdbeheerder kan niet veranderen');
 
       if (!rollen.has(LID)) await wijzigRol(beheer, id, LID, 'POST');
+      // Beheerder worden = rol admin erbij; lid worden = rol admin eraf.
       if (rol === 'beheerder' && !rollen.has(ADMIN)) await wijzigRol(beheer, id, ADMIN, 'POST');
       if (rol === 'lid' && rollen.has(ADMIN)) await wijzigRol(beheer, id, ADMIN, 'DELETE');
     },
 
     haalRollenOp: async (email) => {
       const beheer = await maakBeheer();
+      // Zoek de gebruiker op e-mailadres (exact) en vraag daarna zijn actuele rollen op.
       const params = new URLSearchParams({ email, exact: 'true', briefRepresentation: 'true' });
       const gevonden = await leesJson<Gebruiker[]>(beheer, `/users?${params}`, 'gebruiker zoeken');
       const gebruiker = gevonden.find((kandidaat) => kandidaat.email?.toLowerCase() === email.toLowerCase());
@@ -227,6 +245,7 @@ export const maakKeycloak = ({ url, clientSecret, siteUrl }: Instellingen): Keyc
 
     haalAccountOp: async (id) => {
       const beheer = await maakBeheer();
+      // Mijn gegevens: zoek op Keycloak-id, want dat verandert nooit (het e-mailadres wel).
       const antwoord = await beheer(`/users/${id}`);
       if (antwoord.status === 404) return undefined;
       const gebruiker = (await (await controleer(antwoord, 'account ophalen')).json()) as Gebruiker;
@@ -234,6 +253,7 @@ export const maakKeycloak = ({ url, clientSecret, siteUrl }: Instellingen): Keyc
         id: gebruiker.id,
         naam: naamVan(gebruiker),
         email: gebruiker.email ?? gebruiker.username,
+        // createdTimestamp is in milliseconden; we tonen alleen het jaar.
         lidSinds: gebruiker.createdTimestamp ? new Date(gebruiker.createdTimestamp).getFullYear() : null,
       };
     },
@@ -241,11 +261,13 @@ export const maakKeycloak = ({ url, clientSecret, siteUrl }: Instellingen): Keyc
     wijzigAccount: async (id, { naam, email }) => {
       const beheer = await maakBeheer();
       const [voornaam = '', ...rest] = (naam ?? '').split(/\s+/);
+      // Stuur alleen de velden mee die veranderen; de rest van het account blijft zoals het is.
       const velden = {
         ...(naam && { firstName: voornaam, lastName: rest.join(' ') }),
         ...(email && { email, emailVerified: true }),
       };
       const antwoord = await beheer(`/users/${id}`, { method: 'PUT', body: JSON.stringify(velden) });
+      // 409 = het nieuwe e-mailadres hoort al bij een ander account.
       if (antwoord.status === 409) throw new EmailInGebruik();
       await controleer(antwoord, 'account wijzigen');
     },

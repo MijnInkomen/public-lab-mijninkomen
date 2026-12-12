@@ -29,6 +29,7 @@ const ADRES = '/api/account';
 const STORING = 'Er ging iets mis. Probeer het later opnieuw.';
 const ONBEKEND = 'Nog niet bekend';
 
+// Teksten per wijzigbaar veld: label, type invoerveld, de melding na opslaan en een eventuele uitleg.
 const VELDEN: Record<
   Veld,
   { label: string; nieuwLabel: string; type: 'text' | 'email'; autoComplete: string; gelukt: string; uitleg?: string }
@@ -61,6 +62,7 @@ const WijzigFormulier = ({ veld, waarde, onOpgeslagen, onAnnuleer }: FormulierPr
   const id = `wijzig-${veld}`;
   const beschrijving = [uitleg && `${id}-uitleg`, fout && `${id}-fout`].filter(Boolean).join(' ') || undefined;
 
+  // Zodra het formulier opent, staat de cursor direct in het invoerveld.
   useEffect(() => invoer.current?.focus(), []);
 
   const slaOp = async (gebeurtenis: FormEvent) => {
@@ -71,10 +73,12 @@ const WijzigFormulier = ({ veld, waarde, onOpgeslagen, onAnnuleer }: FormulierPr
       const antwoord = await fetch(ADRES, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        // Stuurt alleen het veld dat je wijzigt: { naam: ... } of { email: ... }. Wie je bent, weet de server zelf.
         body: JSON.stringify({ [veld]: nieuw }),
       });
       if (antwoord.status === 401) return window.location.assign('/inloggen/');
       const inhoud = await antwoord.json();
+      // Gelukt: de API stuurt de nieuwe gegevens terug. Anders tonen we de foutmelding van de server bij het veld.
       if (antwoord.ok) return onOpgeslagen(inhoud as Gegevens);
       setFout(inhoud.fouten?.[veld] ?? STORING);
       invoer.current?.focus();
@@ -124,6 +128,7 @@ const Inhoud = () => {
   const knoppen = useRef<Partial<Record<Veld, HTMLButtonElement | null>>>({});
 
   useEffect(() => {
+    // Haal bij het openen van de pagina de eigen gegevens op; niet ingelogd = naar het inlogscherm.
     fetch(ADRES)
       .then(async (antwoord) => {
         if (antwoord.status === 401) return window.location.assign('/inloggen/');
@@ -134,11 +139,13 @@ const Inhoud = () => {
   }, []);
 
   // Na opslaan of annuleren staat de focus weer op de knop Wijzigen van dat veld.
+  // Na opslaan of annuleren gaat de focus terug naar de knop Wijzigen, zodat toetsenbordgebruikers niet kwijtraken waar ze waren.
   const sluit = (veld: Veld) => {
     setBewerkt(undefined);
     requestAnimationFrame(() => knoppen.current[veld]?.focus());
   };
 
+  // Functie, gemeente en lid sinds kun je niet zelf wijzigen; die tonen we alleen.
   const vasteGegevens: [string, string][] = gegevens
     ? [
         ['Functie', gegevens.functie ?? ONBEKEND],
@@ -166,6 +173,7 @@ const Inhoud = () => {
               <div key={veld} className="mijninkomen-gegevens__rij">
                 <dt className="mijninkomen-gegevens__label">{VELDEN[veld].label}</dt>
                 <dd className="mijninkomen-gegevens__waarde">
+                  {/* Is dit veld open? Toon dan het formulier, anders de waarde met de knop Wijzigen. */}
                   {bewerkt === veld ? (
                     <WijzigFormulier
                       veld={veld}
