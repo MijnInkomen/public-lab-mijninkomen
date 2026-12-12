@@ -14,6 +14,7 @@ services:
       - oauth2-proxy
       - toegang-api
       - roadmap-api
+      - innovatie-api
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.4
@@ -120,6 +121,14 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  # Backend van de innovatie-backlog: leest community/innovatie-backlog.json (alleen lezen).
+  innovatie-api:
+    build: ./innovatie-api
+    environment:
+      BACKLOG_BESTAND: /data/innovatie-backlog.json
+    volumes:
+      - ./community:/data:ro
 
   roadmap-api:
     build: ./roadmap-api
