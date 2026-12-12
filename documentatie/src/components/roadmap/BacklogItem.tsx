@@ -1,0 +1,51 @@
+import { PreHeading, Heading, UnorderedList, UnorderedListItem } from "@utrecht/component-library-react";
+import { Badge } from "@site/packages/mijninkomen/components/Badge";
+import type { epicType } from "./RoadmapBacklog";
+import { useRef, useState } from "react";
+
+export function BacklogItem({ epic }: {epic: epicType}) {
+  const [opened, setOpened] = useState(false);
+  const progessieClass = useRef(
+    `mijninkomen-backlog-item-progressie__${epic.progressie?.type ?? "NONE"}`
+  );
+
+  return (
+    <section key={epic.code} className={`mijninkomen-backlog-item mijninkomen-section ${progessieClass.current}`}>
+      <button onClick={() => setOpened(!opened)} className="mijninkomen-backlog-item__button">
+        <PreHeading>{epic.code}</PreHeading>
+        <Heading level={4}>{epic.title}</Heading>
+      </button>
+      <div className="mijninkomen-backlog-item__labels">
+        {epic.tertiaal.map((tertiaal) => (
+          <Badge soort="status" key={tertiaal}>{tertiaal}</Badge>
+        ))}
+        {epic.progressie && (
+          <Badge soort="status">{epic.progressie.beschrijving}</Badge>
+        )}
+      </div>
+      {opened && (
+        <>
+          {!epic.description ?
+            <p className="mijninkomen-backlog-item__description">
+              Deze epic moet nog geformuleerd worden door het team.
+            </p>
+            :
+            <>
+              <p className="mijninkomen-backlog-item__description">{epic.description}</p>
+              <section>
+                <Heading level={4} className="mijninkomen-backlog-features__title">Features:</Heading>
+                <ul className="">
+                  {epic.features.map((feature) => (
+                    <li key={feature.title}>
+                      {feature.title} {feature.isOpen && " ✅"}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </>
+          }
+        </>
+      )}
+    </section>
+  );
+}

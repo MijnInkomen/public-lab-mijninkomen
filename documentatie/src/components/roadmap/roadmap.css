@@ -8,3 +8,64 @@
 .mijninkomen-roadmap__features {
   margin-block-start: 2rem;
 }
+
+.mijninkomen-backlog__container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 40rem) {
+  .mijninkomen-backlog__container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mijninkomen-backlog__kolom {
+  min-width: 0;
+  padding: 0.5rem;
+  border-radius: 6px;
+  background-color: #f4f4f1;
+}
+
+.mijninkomen-backlog-item {
+  min-width: 0;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--basis-color-border-subtle);
+  border-left: 4px solid;
+  border-radius: 6px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mijninkomen-backlog-item-progressie__NONE {
+  border-left-color: var(--basis-color-border-default);
+}
+
+.mijninkomen-backlog-item-progressie__GOED {
+  border-left-color: var(--basis-color-border-goed);
+}
+
+.mijninkomen-backlog-item-progressie__RISICO {
+  border-left-color: var(--basis-color-border-risico);
+}
+
+.mijninkomen-backlog-item__button {
+  width: 100%;
+  text-align: start;
+  border: unset;
+  background-color: inherit;
+}
+
+.mijninkomen-backlog-item__labels {
+  display: flex;
+  column-gap: 0.5rem;
+}
+
+.mijninkomen-backlog-item__description, .mijninkomen-backlog-features__title {
+  margin: 0;
+}

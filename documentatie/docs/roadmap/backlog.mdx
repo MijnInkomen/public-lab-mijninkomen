@@ -1,17 +1,17 @@
 ---
-title: Roadmap
+title: Backlog
 hide_title: true
 hide_table_of_contents: true
-sidebar_label: Roadmap & backlog
-pagination_label: Roadmap & backlog
+sidebar_label: Backlog
+pagination_label: Backlog
 description: Aan welke epics wordt gewerkt en hoe de voortgang ervoor staat
-slug: /roadmap
+slug: /roadmap/backlog
 ---
 
 {/* <!-- @license CC0-1.0 --> */}
 
 import { RoadmapBacklog } from '@site/src/components/roadmap/RoadmapBacklog';
-import { RoadmapStatuslijst } from '@site/src/components/roadmap/RoadmapStatuslijst';
+import json from "@site/src/roadmap.json";
 import '@site/src/components/home/home.css';
 import '@site/src/components/roadmap/roadmap.css';
 
@@ -19,9 +19,8 @@ import '@site/src/components/roadmap/roadmap.css';
   <meta name="robots" content="noindex" />
 </head>
 
-# Roadmap
+# Backlog
 
-Bekijk aan welke epics momenteel wordt gewerkt en hoe de voortgang ervoor staat.
+Hier zie je alle epics die in Jira staan, en hoe ver ze zijn. Zo zie je waar nu aan gewerkt wordt en wat eraan komt. Klik op een epic voor meer informatie.
 
-<RoadmapStatuslijst />
-<RoadmapBacklog />
+<RoadmapBacklog backlog={json} />

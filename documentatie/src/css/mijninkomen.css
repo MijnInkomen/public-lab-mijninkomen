@@ -39,6 +39,10 @@
   --basis-color-accent-1-inverse-bg-default: #216b50;
   --basis-color-accent-1-inverse-bg-subtle: #0f3226;
   --basis-color-accent-1-inverse-bg-document: #123c2d;
+  --basis-color-border-subtle: #d9dcd7;
+  --basis-color-border-default: #8a948f;
+  --basis-color-border-goed: var(--basis-color-accent-1-inverse-bg-default);
+  --basis-color-border-risico: #7a5c0e;
   --basis-color-action-1-bg-document: var(--basis-color-accent-1-bg-document);
   --basis-color-action-2-color-document: var(--basis-color-accent-1-color-document);
   --basis-color-action-2-color-subtle: var(--basis-color-accent-1-color-subtle);
