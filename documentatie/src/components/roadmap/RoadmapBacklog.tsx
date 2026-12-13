@@ -2,6 +2,7 @@ import { Heading, Paragraph } from "@utrecht/component-library-react";
 import { useState, useCallback, useEffect } from "react";
 import { BacklogItem } from "./BacklogItem";
 import { BacklogFilters } from "./BacklogFilters";
+import { BacklogKolom } from "./BacklogKolom";
 
 type statusTypes = typeof STATUSSEN[number]["naam"];
 const STATUSSEN = [
@@ -10,16 +11,16 @@ const STATUSSEN = [
     uitleg: "Deze Epics zijn nog in overleg"
   },
   {
+    naam: "Refinement",
+    uitleg: "Aan deze Epics wordth nog het laatste werk gedaan om ze af te maken"
+  },
+  {
     naam: "PI Ready",
     uitleg: "Deze Epics zijn klaar voor de PI Planning"
   },
   {
     naam: "In Behandeling",
     uitleg: "Aan deze Epics wordt momenteel gewerkt"
-  },
-  {
-    naam: "Refinement",
-    uitleg: "Aan deze Epics wordth nog het laatste werk gedaan om ze af te maken"
   },
 ] as const;
 
@@ -148,17 +149,9 @@ export function RoadmapBacklog(input: input) {
       <BacklogFilters backlog={backlog} setFilter={updateFilter}/>
       <p className="mijninkomen-backlog-counter">{`${count} ${count == 1 ? "epic" : "epics"}`}</p>
       <section aria-labelledby='roadmap-epics' className="container mijninkomen-backlog__container">
-        {filtered && STATUSSEN.map((status) => {
-          return (
-            <section key={status.naam} className="mijninkomen-backlog__kolom">
-              <Heading level={3} id={status.naam}>{status.naam}</Heading>
-              <Paragraph>{status.uitleg}</Paragraph>
-              {filtered[status.naam].map((epic) => (
-                <BacklogItem key={epic.code} epic={epic} />
-              ))}
-            </section>
-          );
-        })}
+        {filtered && STATUSSEN.map((status) => (
+          <BacklogKolom title={status.naam} description={status.uitleg} epics={filtered[status.naam]} key={status.naam} />
+        ))}
       </section>
     </>
   );

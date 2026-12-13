@@ -90,10 +90,31 @@
   column-gap: 0.5rem;
 }
 
-.mijninkomen-backlog-item__description, .mijninkomen-backlog-features__title {
+.mijninkomen-backlog-item__description {
   margin: 0;
+  border-top: 1px solid var(--basis-color-accent-1-border-subtle);
 }
 
 .mijninkomen-backlog-feature__completed {
   color: var(--basis-color-text-goed);
+}
+
+.mijninkomen-backlog__kolom .mijninkomen-backlog__button {
+  margin-block-start: 1rem;
+  color: var(--basis-color-accent-1-color-default);
+  background-color: var(--basis-color-accent-1-bg-subtle);
+  border: unset;
+}
+
+.mijninkomen-backlog__kolom .mijninkomen-backlog__button[type = "button"]:hover,
+.mijninkomen-backlog__kolom .mijninkomen-backlog__button[type = "button"]:focus:hover {
+  cursor: pointer;
+  color: var(--basis-color-accent-1-color-hover);
+  background-color: var(--basis-color-accent-1-bg-hover);
+}
+
+.mijninkomen-backlog__kolom .mijninkomen-backlog__button[type = "button"]:focus {
+  color: var(--basis-color-accent-1-color-default);
+  background-color: var(--basis-color-accent-1-bg-subtle);
+  border: unset;
 }

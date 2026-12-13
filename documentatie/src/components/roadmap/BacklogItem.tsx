@@ -32,16 +32,24 @@ export function BacklogItem({ epic }: {epic: epicType}) {
             :
             <>
               <p className="mijninkomen-backlog-item__description">{epic.description}</p>
-              <section>
-                <Heading level={4} className="mijninkomen-backlog-features__title">Features:</Heading>
-                <ul className="">
-                  {epic.features.map((feature) => (
-                    <li key={feature.title} className={feature.isOpen ? "mijninkomen-backlog-feature__completed" : ""}>
-                      {feature.title} {feature.isOpen && " ✓"}
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              {epic.features.length !== 0 && (
+                <section>
+                  <Heading level={4}>Features:</Heading>
+                  <ul>
+                    {epic.features.map((feature) => (
+                      <li key={feature.title} className={feature.isOpen ? "mijninkomen-backlog-feature__completed" : ""}>
+                        {feature.title} {feature.isOpen && " ✓"}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {epic.onderdelen.length !== 0 && (
+                <section>
+                  <Heading level={4}>Onderdelen:</Heading>
+                  <p>{epic.onderdelen.join(", ")}</p>
+                </section>
+              )}
             </>
           }
         </>
