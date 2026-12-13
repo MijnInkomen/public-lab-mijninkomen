@@ -16,7 +16,7 @@ export function BacklogItem({ epic }: {epic: epicType}) {
         <Heading level={4}>{epic.title}</Heading>
       </button>
       <div className="mijninkomen-backlog-item__labels">
-        {epic.tertiaal.map((tertiaal) => (
+        {epic.tertialen.map((tertiaal) => (
           <Badge soort="status" key={tertiaal}>{tertiaal}</Badge>
         ))}
         {epic.progressie && (
@@ -36,8 +36,8 @@ export function BacklogItem({ epic }: {epic: epicType}) {
                 <Heading level={4} className="mijninkomen-backlog-features__title">Features:</Heading>
                 <ul className="">
                   {epic.features.map((feature) => (
-                    <li key={feature.title}>
-                      {feature.title} {feature.isOpen && " ✅"}
+                    <li key={feature.title} className={feature.isOpen ? "mijninkomen-backlog-feature__completed" : ""}>
+                      {feature.title} {feature.isOpen && " ✓"}
                     </li>
                   ))}
                 </ul>

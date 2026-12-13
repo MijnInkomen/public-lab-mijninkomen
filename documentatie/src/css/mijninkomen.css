@@ -43,6 +43,7 @@
   --basis-color-border-default: #8a948f;
   --basis-color-border-goed: var(--basis-color-accent-1-inverse-bg-default);
   --basis-color-border-risico: #7a5c0e;
+  --basis-color-text-goed: var(--basis-color-accent-1-inverse-bg-default);
   --basis-color-action-1-bg-document: var(--basis-color-accent-1-bg-document);
   --basis-color-action-2-color-document: var(--basis-color-accent-1-color-document);
   --basis-color-action-2-color-subtle: var(--basis-color-accent-1-color-subtle);

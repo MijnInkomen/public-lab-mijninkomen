@@ -9,6 +9,25 @@
   margin-block-start: 2rem;
 }
 
+.mijninkomen-backlog-filters {
+  display: flex;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+.mijninkomen-backlog-filter__container {
+  min-width: 0;
+  flex: 1 1;
+}
+
+.mijninkomen-backlog-filter__container .mijninkomen-backlog-filter__label {
+  color: var(--basis-heading-color);
+}
+
+.mijninkomen-backlog-filter__container .mijninkomen-backlog-filter {
+  border-radius: 8px;
+}
+
 .mijninkomen-backlog__container {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -61,6 +80,11 @@
   background-color: inherit;
 }
 
+.mijninkomen-backlog-item__button:hover {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
 .mijninkomen-backlog-item__labels {
   display: flex;
   column-gap: 0.5rem;
@@ -68,4 +92,8 @@
 
 .mijninkomen-backlog-item__description, .mijninkomen-backlog-features__title {
   margin: 0;
+}
+
+.mijninkomen-backlog-feature__completed {
+  color: var(--basis-color-text-goed);
 }

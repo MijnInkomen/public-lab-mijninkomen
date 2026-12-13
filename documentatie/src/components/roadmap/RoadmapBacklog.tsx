@@ -1,12 +1,32 @@
-import { Badge } from "@site/packages/mijninkomen/components/Badge";
-import { FormField, Heading, Paragraph, PreHeading, Table, TableBody, TableCaption, TableCell, TableContainer, TableHeader, TableHeaderCell, TableRow } from "@utrecht/component-library-react";
+import { Heading, Paragraph } from "@utrecht/component-library-react";
 import { useState, useCallback, useEffect } from "react";
-import { STATUSSEN, type statusTypes } from "./RoadmapStatuslijst";
 import { BacklogItem } from "./BacklogItem";
+import { BacklogFilters } from "./BacklogFilters";
+
+type statusTypes = typeof STATUSSEN[number]["naam"];
+const STATUSSEN = [
+  {
+    naam: "Trechter",
+    uitleg: "Deze Epics zijn nog in overleg"
+  },
+  {
+    naam: "PI Ready",
+    uitleg: "Deze Epics zijn klaar voor de PI Planning"
+  },
+  {
+    naam: "In Behandeling",
+    uitleg: "Aan deze Epics wordt momenteel gewerkt"
+  },
+  {
+    naam: "Refinement",
+    uitleg: "Aan deze Epics wordth nog het laatste werk gedaan om ze af te maken"
+  },
+] as const;
 
 export type epicType = {
   code: string,
-  tertiaal: string[],
+  tertialen: string[],
+  onderdelen: string[],
   progressie?: {
     type: "GOED" | "RISICO",
     beschrijving: string,
@@ -36,12 +56,6 @@ type filteredObj = {[key in statusTypes]: epicType[]} & {"changed": boolean};
 
 type filter = (epic: epicType) => boolean;
 
-function afrondingsPercentage(features: any) {
-  return `
-    ${features.filter((feature: any) => feature.voltooid).length}/${features.length}
-  `;
-}
-
 // Statisch adres voor testing
 const ADRES = "/community/roadmap.json";
 
@@ -52,7 +66,7 @@ type input = {backlog: {roadmap: null | epicType[]}}
 export function RoadmapBacklog(input: input) {
   const [backlog, setBacklog] = useState<null | false | epicType[]>(input.backlog.roadmap);
 
-  const [filters, setFilters] = useState<{[key: string]: filter}>({});
+  const [filter, setFilter] = useState<null | filter>(null);
   const [filtered, setFiltered] = useState<filteredObj>({
     "changed": false,
     "In Behandeling": [],
@@ -107,10 +121,12 @@ export function RoadmapBacklog(input: input) {
   if (!filtered.changed) {
     setFiltered((obj) => {
       STATUSSEN.forEach((status) => obj[status.naam].length = 0);
+      setCount(0);
       obj.changed = true;
   
       for (const epic of backlog) {
-        if (!Object.values(filters).every((filter) => filter(epic))) {
+
+        if (filter && !filter(epic)) {
           continue;
         }
     
@@ -122,8 +138,14 @@ export function RoadmapBacklog(input: input) {
     });
   }
 
+  function updateFilter(filter: filter) {
+    filtered.changed = false; 
+    setFilter(() => filter);
+  }
+
   return (
     <>
+      <BacklogFilters backlog={backlog} setFilter={updateFilter}/>
       <p className="mijninkomen-backlog-counter">{`${count} ${count == 1 ? "epic" : "epics"}`}</p>
       <section aria-labelledby='roadmap-epics' className="container mijninkomen-backlog__container">
         {filtered && STATUSSEN.map((status) => {
