@@ -7,6 +7,8 @@
  * Bij de echte bouw: een AI-assistent die alleen antwoordt op basis van de informatie in de
  * omgeving, met een link naar de bron (AI Act: gebruikers moeten weten dat het AI is).
  */
+import { vindBegrip } from '../../content/begrippen';
+import { hulpWoorden, paginaNaam } from '../../content/hulp';
 import {
   alleGemeenten,
   ingediend,
@@ -28,9 +30,12 @@ export type BijAntwoord = { tekst: string; punten?: string[]; links?: BijLink[] 
 
 /** Voorbeeldvragen onder het invoerveld */
 export const bijVoorbeelden = [
+  'Start de rondleiding',
+  'Ik snap de roadmap niet',
   'Welke deadlines heb ik deze week?',
   'Wat is er de afgelopen maand besloten?',
   'Wanneer is het volgende overleg?',
+  'Bereid mijn overleg voor',
   'Wie is de contactpersoon van Utrecht?',
 ];
 
@@ -46,6 +51,18 @@ const heeft = (vraag: string, ...woorden: string[]) => woorden.some((w) => vraag
 
 export function bijAntwoord(vraagRuw: string, g: Gebruiker, acties: Actie[], besluiten: Besluit[]): BijAntwoord {
   const vraag = vraagRuw.toLowerCase();
+
+  // "Ik snap de roadmap niet": Bij brengt je naar die pagina en legt hem uit (review 10 december)
+  if (heeft(vraag, 'snap', 'begrijp', 'uitleg over', 'hoe werkt')) {
+    const gevonden = hulpWoorden.find(([woord]) => vraag.includes(woord));
+    if (gevonden) {
+      const naam = paginaNaam(gevonden[1]);
+      return {
+        tekst: `Geen probleem! Ik breng je naar ${naam} en laat stap voor stap zien hoe het werkt.`,
+        links: [{ tekst: `Leg ${naam} uit`, href: `actie:uitleg:pagina:${gevonden[1]}` }],
+      };
+    }
+  }
   const vandaag = naarIso(new Date());
   const gemeente = alleGemeenten.find((x) => vraag.includes(x.toLowerCase().replace(/^'/, '')) || vraag.includes(x.toLowerCase()));
 
@@ -108,6 +125,16 @@ export function bijAntwoord(vraagRuw: string, g: Gebruiker, acties: Actie[], bes
     };
   }
 
+  // "Bereid mijn overleg voor": naar het volgende overleg, waar Bij alles op een rij zet
+  if (heeft(vraag, 'voorbereid', 'bereid')) {
+    const volgende = volgendeOverleggen(12).find((m) => g.overleggen.includes(m.overleg.id));
+    if (!volgende) return { tekst: 'Je hebt de komende tijd geen overleg.', links: [{ tekst: 'Naar de agenda', href: '/community/vergaderingen' }] };
+    return {
+      tekst: `Je volgende overleg is het ${volgende.overleg.naam} op ${datum(volgende.datum)}. Op de pagina van dat overleg klik je op "Bereid mijn overleg voor". Dan zie je wat er sinds de vorige keer is besloten, welke acties nog openstaan en welke agendapunten er zijn.`,
+      links: [{ tekst: 'Naar dit overleg', href: overlegLink(volgende.overleg.id, volgende.datum) }],
+    };
+  }
+
   // Overleggen
   if (heeft(vraag, 'overleg', 'vergader', 'meeting', 'agenda', 'wanneer')) {
     const volgende = volgendeOverleggen(12).filter((m) => g.overleggen.includes(m.overleg.id)).slice(0, 2);
@@ -136,12 +163,31 @@ export function bijAntwoord(vraagRuw: string, g: Gebruiker, acties: Actie[], bes
   }
 
   // Roadmap
+  // "Wat is een epic?": uitleg uit de woordenlijst
+  if (heeft(vraag, 'wat is een', 'wat is het', 'wat zijn', 'wat betekent', 'betekenis')) {
+    const b = vindBegrip(vraag);
+    if (b) {
+      return {
+        tekst: `${b.woord}: ${b.uitleg}`,
+        links: [{ tekst: 'Naar de woordenlijst', href: '/community/hulp#woordenlijst' }],
+      };
+    }
+  }
+
   if (heeft(vraag, 'roadmap', 'epic', 'planning', 'gebouwd', 'bouwen', 'thema')) {
     const nu = epics.filter((e) => e.tertiaal === tertiaalNu && e.status !== 'Niet doen');
     return {
       tekst: `Deze periode wordt er aan ${nu.length} epics gewerkt, verdeeld over vijf thema's:`,
       punten: themas.map((t) => t.thema),
       links: [{ tekst: 'Naar de Tijdlijn', href: '/community/roadmap' }],
+    };
+  }
+
+  // Rondleiding (review 10 december)
+  if (heeft(vraag, 'rondleiding', 'uitleg', 'hoe werkt', 'rondkijken', 'tour')) {
+    return {
+      tekst: 'Ik leid je graag rond! In een paar stappen laat ik zien wat je waar vindt in de samenwerkomgeving.',
+      links: [{ tekst: 'Start de rondleiding', href: 'actie:rondleiding' }],
     };
   }
 

@@ -99,6 +99,17 @@ Daarnaast een frissere uitstraling voor niveau 1 en 2 samen, zodat ze op elkaar 
 
 Bewust niet opgelost: de dubbele naam in het kruimelpad en het kleine kopje (een vaste opbouw voor schermlezers), en "Lees meer" naar een bijna lege projectpagina (de uitleg komt later van de opdrachtgever).
 
+## Fase 9 – Kaart van Nederland (eigen initiatief, december)
+
+Op de pagina **Hoe werken we samen?** staat nu een kaart van Nederland met de deelnemende gemeenten: Den Haag, Utrecht, Amsterdam, 's-Hertogenbosch, en Enschede en Lelystad die zich oriënteren. Zo zie je in één oogopslag waar MijnInkomen al wordt gebruikt. Dat maakt de samenwerking zichtbaar voor gemeenten van buiten, en het is de doelgroep van niveau 1.
+
+- **Dezelfde gegevens als niveau 2:** de rollen komen overeen met de communityomgeving (Meefinancierende stad, Stapt in, Communitylid, In aantocht).
+- **Tabel ernaast:** alle informatie van de kaart staat ook in een tabel, met per gemeente de rol en wat de gemeente doet. Voor een schermlezer is de tabel de echte bron; de kaart is een afbeelding met een korte beschrijving.
+- **Niet alleen kleur:** elke rol heeft een eigen kleur én vorm (rond, vierkant, ruit, open rondje), en een legenda in woorden (WCAG 1.4.1). De vormen hebben een donkere rand, zodat ze ook op lichtgroen goed te zien zijn (WCAG 1.4.11).
+- **Namen als tekst** op de kaart, en de kaart schaalt mee bij inzoomen (WCAG 1.4.10). Op een smaller scherm staat de tabel onder de kaart.
+- **Uitbreiden:** komt er een gemeente bij, dan voeg je in `content/gemeenten.ts` één regel toe; kaart en tabel passen zich aan.
+- Dit is eigen initiatief en nog niet getest met de opdrachtgever. Vindt hij het niets, dan haal ik het weg.
+
 ## Hoe ik werk
 
 Zodra de requirements zijn opgehaald, bedenk ik per pagina wat erin moet komen. Dat leg ik vast in een schets of document, en dan laat ik het bouwen met de eisen van NL Design System, de WCAG en development erbij. Daarna bekijk ik het zelf in de browser en beslis ik wat beter moet.

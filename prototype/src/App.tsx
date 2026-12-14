@@ -13,7 +13,7 @@ import { PageFooter } from './components/PageFooter/PageFooter';
 import { PageHeader } from './components/PageHeader/PageHeader';
 import { projecten } from './content/ontwikkelingen';
 import { useHuidigPad } from './navigatie';
-import { AccountAanvragen, AccountBeveiliging, AccountGegevens } from './pages/community/Account';
+import { AccountAanvragen, AccountBeveiliging, AccountGegevens, AccountInstellingen } from './pages/community/Account';
 import { CommunityHome } from './pages/community/CommunityHome';
 import {
   InitiatievenBeoordeling,
@@ -38,6 +38,7 @@ import { Privacy } from './pages/Privacy';
 import { ToegangAanvragen } from './pages/ToegangAanvragen';
 import { GemeentePagina } from './pages/community/Gemeente';
 import { OverlegPagina } from './pages/community/Overleg';
+import { HulpPagina } from './pages/community/Hulp';
 import { gemeenteUitSlug } from './pages/community/links';
 import { overleggen } from './content/community';
 
@@ -79,9 +80,11 @@ const paginas: Record<string, Pagina> = {
   '/community/initiatieven/beoordeling': { titel: 'Zo beoordelen we – Initiatieven – Communityomgeving – MijnInkomen', inhoud: InitiatievenBeoordeling },
   // Dezelfde naam als op niveau 1 en in de echte code: Initiatief melden
   '/community/initiatieven/melden': { titel: 'Initiatief melden – Initiatieven – Communityomgeving – MijnInkomen', inhoud: InitiatievenMelden },
+  '/community/hulp': { titel: 'Hulp – Communityomgeving – MijnInkomen', inhoud: HulpPagina },
   '/community/account': { titel: 'Mijn gegevens – Account – Communityomgeving – MijnInkomen', inhoud: AccountGegevens },
   '/community/account/aanvragen': { titel: 'Wijziging aanvragen – Account – Communityomgeving – MijnInkomen', inhoud: AccountAanvragen },
   '/community/account/beveiliging': { titel: 'Inloggen en beveiliging – Account – Communityomgeving – MijnInkomen', inhoud: AccountBeveiliging },
+  '/community/account/instellingen': { titel: 'Instellingen – Account – Communityomgeving – MijnInkomen', inhoud: AccountInstellingen },
 };
 
 /** Zoek de pagina bij een adres. Projectpagina's hebben een adres met een "slug". */

@@ -103,3 +103,40 @@ main:focus {
   flex-wrap: wrap;
   gap: var(--mijninkomen-space-m);
 }
+
+/* ══ Leesvoorkeuren uit Account › Instellingen (december) ══ */
+/* Tekstgrootte: alles wat in rem is, groeit of krimpt mee (WCAG 1.4.4) */
+html[data-tekst='kleiner'] { font-size: 87.5%; }
+html[data-tekst='groot'] { font-size: 112.5%; }
+html[data-tekst='groter'] { font-size: 125%; }
+html[data-tekst='grootst'] { font-size: 150%; }
+
+/* Meer contrast: grijze tekst en lichte randen worden donkerder (ruim boven WCAG AA) */
+html[data-contrast='hoog'] {
+  --mijninkomen-text-subtle-color: var(--mijninkomen-color-grijs-donker);
+  --mijninkomen-border-color: var(--mijninkomen-color-grijs);
+  --mijninkomen-color-grijs: var(--mijninkomen-color-grijs-donker);
+  --mijninkomen-color-grijs-lijn: #6b756f;
+}
+
+html[data-contrast='hoog'] a {
+  text-decoration-thickness: 2px;
+}
+
+/*
+ * Donkere weergave (voorbeeld in het prototype).
+ * Het hele scherm wordt omgekeerd: licht wordt donker, en de kleuren draaien terug naar hun eigen tint
+ * (groen blijft groen). Foto's, logo's en de bij draaien we nog een keer om, zodat ze er gewoon uitzien.
+ * Contrast blijft daardoor ongeveer gelijk. Bij de echte bouw maak je hiervoor beter aparte donkere tokens.
+ */
+html[data-thema='donker'] {
+  background-color: #fff;
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html[data-thema='donker'] img,
+html[data-thema='donker'] video,
+html[data-thema='donker'] picture,
+html[data-thema='donker'] .mijninkomen-foto {
+  filter: invert(1) hue-rotate(180deg);
+}

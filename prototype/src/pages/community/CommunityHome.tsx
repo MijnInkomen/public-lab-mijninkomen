@@ -23,10 +23,10 @@ import { Link } from '@nl-design-system-candidate/link-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 import type { ReactNode } from 'react';
 import { Badge } from '../../components/Badge/Badge';
-import { highlights, home, ingediend, isMijnActie, volgendeOverleggen } from '../../content/community';
+import { alleGemeenten, highlights, home, ingediend, isMijnActie, volgendeOverleggen } from '../../content/community';
 import { useState } from 'react';
 import { dertigDagenTerug, vorigBezoek } from './laatsteBezoek';
-import { overlegLink } from './links';
+import { gemeenteLink, overlegLink } from './links';
 import { useBesluiten } from './besluiten';
 import { dagenTot as dagenTotActie, useActies } from './acties';
 import { useAgendapunten } from './agendapunten';
@@ -116,6 +116,12 @@ export function CommunityHome() {
         <Heading level={1}>
           {home.welkom}, {gebruiker.voornaam}
         </Heading>
+        {/* Mijn gemeente: met één klik naar alles van je eigen gemeente */}
+        {alleGemeenten.includes(gebruiker.gemeente as never) && (
+          <a className="mijninkomen-held__gemeente" href={gemeenteLink(gebruiker.gemeente)}>
+            Alles over jouw gemeente: {gebruiker.gemeente} <span aria-hidden="true">→</span>
+          </a>
+        )}
       </div>
       {/* Twee blokjes: kopje, antwoord en een link naar de pagina waar het over gaat */}
       <ul className="mijninkomen-held__cijfers">

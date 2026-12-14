@@ -70,8 +70,12 @@ export const communityMenu = {
         { label: 'Mijn gegevens', href: '/community/account' },
         { label: 'Wijziging aanvragen', href: '/community/account/aanvragen' },
         { label: 'Inloggen en beveiliging', href: '/community/account/beveiliging' },
+        // Instellingen: tekstgrootte, contrast, licht/donker en meldingen (december)
+        { label: 'Instellingen', href: '/community/account/instellingen' },
       ],
     },
+    // Hulp: de handleiding per onderdeel, onderaan bij Account (review 10 december)
+    { label: 'Hulp', href: '/community/hulp' },
   ],
 };
 
@@ -215,8 +219,34 @@ export const account = {
   aanvragenBevestiging:
     'Je aanvraag is verstuurd naar beheer. Je krijgt een e-mail als beheer je aanvraag heeft bekeken. Dit is een prototype: er is niets echt verstuurd.',
   beveiligingTitel: 'Inloggen en beveiliging',
-  beveiligingTekst: 'Hier zie je hoe je inlogt: met je e-mailadres, je wachtwoord en een code uit een app op je telefoon (tweestapsverificatie). Zo blijft de communityomgeving veilig.',
-  beveiligingTelefoon: 'Heb je een nieuwe telefoon? Vraag dan een wijziging aan bij beheer.',
+  beveiligingTekst: 'Zo log je in, en zo blijft de samenwerkomgeving veilig.',
+  // Review 10 december (vraag Isabella: waar is dit goed voor?): uitleggen waarom, en wat je doet als er iets verandert
+  beveiligingStappenTitel: 'Zo log je in',
+  beveiligingStappen: [
+    'Je e-mailadres van je werk.',
+    'Je wachtwoord.',
+    'Een code van 6 cijfers uit een app op je telefoon, bijvoorbeeld Microsoft Authenticator. De code verandert elke 30 seconden.',
+  ],
+  beveiligingWaaromTitel: 'Waarom ook een code van je telefoon?',
+  beveiligingWaarom:
+    'In de samenwerkomgeving staan gegevens die niet openbaar zijn, zoals besluiten en contactgegevens. Lekt je wachtwoord uit, dan kan iemand anders daar niet zomaar bij: hij heeft ook jouw telefoon nodig. Dit heet tweestapsverificatie.',
+  beveiligingWatAlsTitel: 'Wat als …',
+  beveiligingWatAls: [
+    {
+      titel: 'Je een nieuwe telefoon hebt',
+      tekst: 'De codes komen uit de app op je oude telefoon. Zet de app over naar je nieuwe telefoon voordat je de oude weggeeft. Lukt dat niet? Vraag beheer om het opnieuw in te stellen.',
+    },
+    {
+      titel: 'Je telefoon kwijt is',
+      tekst: 'Vraag beheer zo snel mogelijk om je telefoon los te koppelen. Dan kan niemand anders ermee inloggen.',
+    },
+    {
+      titel: 'Je je wachtwoord vergeten bent',
+      tekst: 'Vraag beheer om een nieuw wachtwoord. Je krijgt dan een mail om het zelf in te stellen.',
+    },
+  ],
+  beveiligingAanvragen: 'Beheer vragen',
+  beveiligingPrototype: 'Prototype: hier hoef je niet echt in te loggen.',
 };
 
 export type Gemeente = 'Den Haag' | 'Utrecht' | 'Amsterdam' | "'s-Hertogenbosch" | 'Enschede' | 'Lelystad';
@@ -383,6 +413,8 @@ export type BesluitStatus = 'Besloten' | 'In uitvoering' | 'Uitgevoerd' | 'Uitge
 export const besluitStatussen: BesluitStatus[] = ['Besloten', 'In uitvoering', 'Uitgevoerd', 'Uitgesteld'];
 
 export const besluiten: { datum: string; besluit: string; overleg: Overleg; gemeenten: Gemeente[] | 'Alle'; status: BesluitStatus }[] = [
+  // Voorbeeld voor "Bereid mijn overleg voor" (PO-overleg van 1 december)
+  { datum: '2026-12-01', besluit: 'Elke gemeente test de nieuwe statuspagina voor inwoners vóór 15 januari.', overleg: 'Product Owner-overleg', gemeenten: 'Alle', status: 'In uitvoering' },
   // Uit het voorbeeldverslag van 12 november (zie pages/community/verslagen.ts)
   { datum: '2026-11-12', besluit: 'De jaarplanning voor 2027 wordt in januari vastgesteld.', overleg: 'Stuurgroepoverleg', gemeenten: 'Alle', status: 'Besloten' },
   { datum: '2026-11-12', besluit: 'Nieuwe initiatieven worden voortaan elk kwartaal beoordeeld.', overleg: 'Stuurgroepoverleg', gemeenten: 'Alle', status: 'In uitvoering' },
@@ -411,6 +443,8 @@ export const acties: {
   streefdatum: string;
   status: ActieStatus;
 }[] = [
+  // Voorbeeld voor "Bereid mijn overleg voor": een actie van Sanne uit het PO-overleg van 1 december
+  { actie: 'Testscenario’s voor de statuspagina delen met team analyse', eigenaar: 'Sanne de Vries', eigenaarId: 'po', overleg: 'Product Owner-overleg', gemeente: 'Utrecht', soort: 'Lokaal', streefdatum: '2026-12-14', status: 'In behandeling' },
   // Uit het voorbeeldverslag van 12 november (zie pages/community/verslagen.ts)
   { actie: 'Concept-jaarplanning 2027 delen met de stuurgroep', eigenaar: 'Programmateam', overleg: 'Stuurgroepoverleg', gemeente: 'Alle', soort: 'Landelijk', streefdatum: '2026-12-18', status: 'In behandeling' },
   { actie: 'Initiatieven van het afgelopen kwartaal klaarzetten voor beoordeling', eigenaar: 'Programmateam', overleg: 'Stuurgroepoverleg', gemeente: 'Alle', soort: 'Landelijk', streefdatum: '2027-01-08', status: 'Open' },

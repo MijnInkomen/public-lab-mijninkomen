@@ -8,6 +8,10 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/paginas.css';
 import { App } from './App';
+import { pasVoorkeurenToe } from './voorkeuren';
+
+// Leesvoorkeuren (grotere tekst, meer contrast) uit Account meteen toepassen
+pasVoorkeurenToe();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

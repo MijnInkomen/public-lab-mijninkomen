@@ -56,9 +56,15 @@ export function Inloggen() {
                 </label>
                 <input id="inlog-wachtwoord" name="wachtwoord" type="password" autoComplete="current-password" className="mijninkomen-formulier__invoer" />
               </div>
-              <Button type="submit" purpose="primary" iconEnd={<span aria-hidden="true">→</span>}>
-                {inlogFormulier.knop}
-              </Button>
+              <div className="mijninkomen-button-group">
+                <Button type="submit" purpose="primary" iconEnd={<span aria-hidden="true">→</span>}>
+                  {inlogFormulier.knop}
+                </Button>
+                {/* Voor het eerst? Dan krijg je op Home de vraag of je een rondleiding wilt (review 10 december) */}
+                <Button type="button" purpose="secondary" onClick={() => navigeer('/community?eerste=ja')}>
+                  {inlogFormulier.eersteKeer}
+                </Button>
+              </div>
             </form>
             {/* Tweestapsverificatie: werkt nog niet in het prototype */}
             <p className="mijninkomen-kaart__extra mijninkomen-inloggen__tweestaps">

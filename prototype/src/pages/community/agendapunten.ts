@@ -4,6 +4,7 @@
  * In het prototype wordt niets opgeslagen: na verversen is de lijst weer leeg.
  */
 import { useSyncExternalStore } from 'react';
+import { volgendeOverleggen } from '../../content/community';
 
 export type Doel = 'Informeren' | 'Meedenken' | 'Besluiten';
 export type Agendapunt = {
@@ -17,8 +18,23 @@ export type Agendapunt = {
   door: string;
 };
 
-let lijst: Agendapunt[] = [];
-let volgendId = 1;
+// Eén voorbeeldpunt voor het eerstvolgende PO-overleg, zodat "Bereid mijn overleg voor" iets laat zien
+const volgendePo = volgendeOverleggen(12).find((m) => m.overleg.id === 'po-overleg');
+let lijst: Agendapunt[] = volgendePo
+  ? [
+      {
+        id: 1,
+        overlegId: 'po-overleg',
+        datum: volgendePo.datum,
+        onderwerp: 'Planning van de eerste release in 2027',
+        toelichting: 'Welke epics gaan mee in de eerste release, en wat schuift door?',
+        doel: 'Meedenken',
+        minuten: 15,
+        door: 'Mark Visser',
+      },
+    ]
+  : [];
+let volgendId = 2;
 const luisteraars = new Set<() => void>();
 
 export function voegAgendapuntToe(punt: Omit<Agendapunt, 'id'>) {

@@ -16,6 +16,7 @@ import { Formulier, type Veld } from '../../components/Formulier/Formulier';
 import { account } from '../../content/community';
 import { CommunityPagina } from './CommunityPagina';
 import { useGebruiker, wijzigGebruiker } from './gebruiker';
+import { tekstgroottes, useVoorkeuren, wijzigVoorkeur } from '../../voorkeuren';
 
 /** Klein potlood-icoon (alleen versiering, de knop heeft zelf tekst) */
 const Potlood = () => (
@@ -206,6 +207,89 @@ export function AccountGegevens() {
   );
 }
 
+/**
+ * Account › Instellingen (december, eigen initiatief Isabella)
+ * Alle persoonlijke instellingen op één plek:
+ * - Tekstgrootte in 5 maten, met een voorbeeld; meer contrast; licht, donker of zoals op je computer.
+ * - Samenvatting per e-mail: elke week, elke maand of nooit, met een voorbeeld van de mail.
+ * Alles geldt meteen voor de hele website (zie voorkeuren.ts) en wordt onthouden op deze computer.
+ *
+ * Toegankelijk: elke groep is een fieldset met een legend (de vraag), met gewone keuzerondjes en
+ * vinkjes met een label. Een schermlezer leest "Tekstgrootte, groep, Normaal, keuzerondje, 2 van 5".
+ */
+export function AccountInstellingen() {
+  const v = useVoorkeuren();
+  const gebruiker = useGebruiker();
+  const keuze = <T extends string>(naam: string, waarde: T, label: string, huidig: T, zet: (w: T) => void, extra?: string) => (
+    <div className="mijninkomen-instelling__keuze" key={waarde}>
+      <input id={`${naam}-${waarde}`} type="radio" name={naam} checked={huidig === waarde} onChange={() => zet(waarde)} />
+      <label htmlFor={`${naam}-${waarde}`}>
+        {label}
+        {extra && <span className="mijninkomen-instelling__extra"> {extra}</span>}
+      </label>
+    </div>
+  );
+  return (
+    <CommunityPagina onderdeel={account.titel} titel="Instellingen" tekst="Maak de website zoals jij hem prettig vindt. Je keuzes gelden meteen en worden onthouden op deze computer.">
+      <div className="mijninkomen-instellingen">
+        <fieldset className="mijninkomen-home__vak">
+          <legend>Tekstgrootte</legend>
+          <div className="mijninkomen-instelling__maten">
+            {tekstgroottes.map((t) => (
+              <div className="mijninkomen-instelling__maat" key={t.waarde}>
+                <input id={`tg-${t.waarde}`} type="radio" name="tekstgrootte" checked={v.tekstgrootte === t.waarde} onChange={() => wijzigVoorkeur({ tekstgrootte: t.waarde })} />
+                <label htmlFor={`tg-${t.waarde}`}>
+                  <span aria-hidden="true" style={{ fontSize: `${t.procent / 100}rem` }}>
+                    Aa
+                  </span>
+                  {t.label}
+                </label>
+              </div>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="mijninkomen-home__vak">
+          <legend>Weergave</legend>
+          {keuze('thema', 'licht', 'Licht', v.thema, (w) => wijzigVoorkeur({ thema: w }))}
+          {keuze('thema', 'donker', 'Donker', v.thema, (w) => wijzigVoorkeur({ thema: w }), '(voorbeeld)')}
+          {keuze('thema', 'systeem', 'Zoals op mijn computer', v.thema, (w) => wijzigVoorkeur({ thema: w }))}
+          <div className="mijninkomen-filters__vinkje mijninkomen-instelling__los">
+            <input id="vk-contrast" type="checkbox" checked={v.hoogContrast} onChange={(e) => wijzigVoorkeur({ hoogContrast: e.target.checked })} />
+            <label htmlFor="vk-contrast">Meer contrast (donkerdere tekst en randen)</label>
+          </div>
+        </fieldset>
+
+        <fieldset className="mijninkomen-home__vak">
+          <legend>Samenvatting per e-mail</legend>
+          <p className="mijninkomen-voorkeuren__uitleg">Een korte mail met je open acties, je volgende overleg en wat er nieuw is.</p>
+          {keuze('mail', 'week', 'Elke week', v.samenvatting, (w) => wijzigVoorkeur({ samenvatting: w }), '(op maandag)')}
+          {keuze('mail', 'maand', 'Elke maand', v.samenvatting, (w) => wijzigVoorkeur({ samenvatting: w }), '(de eerste maandag)')}
+          {keuze('mail', 'nooit', 'Nooit', v.samenvatting, (w) => wijzigVoorkeur({ samenvatting: w }))}
+          <details className="mijninkomen-voorkeuren__mail">
+            <summary>Bekijk een voorbeeld van de mail</summary>
+            <div className="mijninkomen-mailvoorbeeld">
+              <p className="mijninkomen-mailvoorbeeld__kop">
+                <strong>Onderwerp:</strong> {v.samenvatting === 'maand' ? 'Jouw maand' : 'Jouw week'} in MijnInkomen
+              </p>
+              <p>Hoi {gebruiker.voornaam},</p>
+              <p>Dit speelt er {v.samenvatting === 'maand' ? 'deze maand' : 'deze week'} voor jou:</p>
+              <ul>
+                <li>Je hebt 3 open acties, waarvan 1 binnenkort klaar moet zijn.</li>
+                <li>Je volgende overleg: het Product Owner-overleg.</li>
+                <li>Er is 1 nieuw besluit genomen, en er is 1 nieuw initiatief gemeld.</li>
+              </ul>
+              <p>Bekijk alles in de samenwerkomgeving.</p>
+              <p className="mijninkomen-mailvoorbeeld__voet">Je krijgt deze mail omdat je hem hebt aangezet bij Instellingen. Uitzetten kan daar ook.</p>
+            </div>
+          </details>
+          <p className="mijninkomen-voorkeuren__uitleg">Prototype: er wordt nog geen echte mail verstuurd.</p>
+        </fieldset>
+      </div>
+    </CommunityPagina>
+  );
+}
+
 /** Wijziging aanvragen bij beheer */
 export function AccountAanvragen() {
   const gebruiker = useGebruiker();
@@ -246,9 +330,36 @@ export function AccountAanvragen() {
 export function AccountBeveiliging() {
   return (
     <CommunityPagina onderdeel={account.titel} titel={account.beveiligingTitel} tekst={account.beveiligingTekst}>
-      <Paragraph>
-        {account.beveiligingTelefoon} <Link href="/community/account/aanvragen">Wijziging aanvragen</Link>
-      </Paragraph>
+      <div className="mijninkomen-beveiliging">
+        <section className="mijninkomen-home__vak" aria-labelledby="bv-stappen">
+          <h2 id="bv-stappen">{account.beveiligingStappenTitel}</h2>
+          <ol>
+            {account.beveiligingStappen.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+        </section>
+        <section className="mijninkomen-home__vak" aria-labelledby="bv-waarom">
+          <h2 id="bv-waarom">{account.beveiligingWaaromTitel}</h2>
+          <p>{account.beveiligingWaarom}</p>
+        </section>
+      </div>
+
+      <section className="mijninkomen-beveiliging__watals" aria-labelledby="bv-watals">
+        <h2 id="bv-watals">{account.beveiligingWatAlsTitel}</h2>
+        <ul>
+          {account.beveiligingWatAls.map((w) => (
+            <li key={w.titel} className="mijninkomen-home__vak">
+              <h3>… {w.titel.charAt(0).toLowerCase() + w.titel.slice(1)}</h3>
+              <p>{w.tekst}</p>
+            </li>
+          ))}
+        </ul>
+        <Link href="/community/account/aanvragen">
+          {account.beveiligingAanvragen} <span aria-hidden="true">→</span>
+        </Link>
+        <p className="mijninkomen-voorkeuren__uitleg">{account.beveiligingPrototype}</p>
+      </section>
     </CommunityPagina>
   );
 }

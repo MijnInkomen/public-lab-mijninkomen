@@ -11,3 +11,12 @@ export const gemeenteLink = (g: string) => `/community/steden/gemeente/${gemeent
 export const gemeenteUitSlug = (slug: string): Gemeente | undefined => alleGemeenten.find((g) => gemeenteSlug(g) === slug);
 
 export const overlegLink = (overlegId: string, datum: string) => `/community/vergaderingen/overleg/${overlegId}/${datum}`;
+
+/**
+ * Mijn gemeente eerst (december, eigen initiatief): lijsten met gemeenten tonen de gemeente van de
+ * ingelogde gebruiker bovenaan. Wie landelijk werkt (bijvoorbeeld het programmateam), ziet de gewone volgorde.
+ */
+export function eigenEerst<T>(lijst: T[], gemeenteVan: (x: T) => string, mijnGemeente: string): T[] {
+  return [...lijst].sort((a, b) => Number(gemeenteVan(b) === mijnGemeente) - Number(gemeenteVan(a) === mijnGemeente));
+}
+

@@ -13,6 +13,8 @@ import { communityMenu } from '../../content/community';
 import { useHuidigPad } from '../../navigatie';
 import { onthoudBezoek } from './laatstBekeken';
 import { Bij } from './Bij';
+import { Rondleiding } from './Rondleiding';
+import { metBegrippen } from '../../components/Begrip/Begrip';
 
 /** Iconen voor het zijmenu (keuze Isabella). Alleen versiering: de naam staat altijd in de link. */
 const lijn = (inhoud: ReactNode) => (
@@ -20,7 +22,7 @@ const lijn = (inhoud: ReactNode) => (
     {inhoud}
   </svg>
 );
-const menuIconen: Record<string, ReactNode> = {
+export const menuIconen: Record<string, ReactNode> = {
   // Home: een huisje
   '/community': lijn(<><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></>),
   // Vergaderondersteuning: twee tekstwolkjes (overleg)
@@ -33,6 +35,8 @@ const menuIconen: Record<string, ReactNode> = {
   '/community/initiatieven': lijn(<><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" /></>),
   // Account: een poppetje
   '/community/account': lijn(<><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></>),
+  // Hulp: een vraagteken in een rondje
+  '/community/hulp': lijn(<><circle cx="12" cy="12" r="10" /><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01" /></>),
 };
 const menuItems = communityMenu.items.map((item) => ({ ...item, icoon: menuIconen[item.href] }));
 import './community.css';
@@ -70,12 +74,15 @@ export function CommunityPagina({ titel, tekst, onderdeel = communityMenu.titel,
               </>
             )}
           </Heading>
-          <Paragraph purpose="lead">{tekst}</Paragraph>
+          {/* Moeilijke woorden in de tekst krijgen een uitleg in gewone taal (woordenlijst) */}
+          <Paragraph purpose="lead">{metBegrippen(tekst)}</Paragraph>
         </>
       )}
       {children}
       {/* Bij, de assistent: rechtsonder op elke pagina van niveau 2 (review 10 december) */}
       <Bij />
+      {/* Rondleiding voor wie voor het eerst inlogt (review 10 december) */}
+      <Rondleiding />
     </ZijmenuPagina>
   );
 }

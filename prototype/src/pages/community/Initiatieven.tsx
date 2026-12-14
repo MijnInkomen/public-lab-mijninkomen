@@ -185,7 +185,7 @@ export function InitiatievenOverzicht() {
                           purpose="subtle"
                           iconStart={<Bericht />}
                           aria-expanded={isOpen}
-                          aria-controls={paneelId}
+                          aria-controls={isOpen ? paneelId : undefined}
                           onClick={() => wissel(i.naam, 'afwijzing')}
                         >
                           {initiatieven.afwijzingKnop}
@@ -200,7 +200,7 @@ export function InitiatievenOverzicht() {
                           purpose="subtle"
                           iconStart={<Potlood />}
                           aria-expanded={isOpen}
-                          aria-controls={paneelId}
+                          aria-controls={isOpen ? paneelId : undefined}
                           onClick={() => wissel(i.naam, 'bijwerken')}
                         >
                           {initiatieven.bijwerkenKnopKort}

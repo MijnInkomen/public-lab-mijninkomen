@@ -8,6 +8,7 @@ import { Heading } from '@nl-design-system-candidate/heading-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 import { Badge } from '../../components/Badge/Badge';
 import { Icon } from '../../components/Icon/Icon';
+import { KaartNederland } from '../../components/KaartNederland/KaartNederland';
 import { gemeenten } from '../../content/gemeenten';
 import { samenwerken } from '../../content/meer-weten';
 import { MeerWetenPagina } from './MeerWetenPagina';
@@ -40,6 +41,10 @@ export function Samenwerken() {
           ))}
         </dl>
         <Paragraph>{samenwerken.inAantocht}</Paragraph>
+
+        {/* Kaart van Nederland met dezelfde gegevens in een tabel ernaast (december, eigen initiatief) */}
+        <Heading level={3}>{samenwerken.kaartTitel}</Heading>
+        <KaartNederland titel={samenwerken.kaartTitel} />
       </section>
 
       <section className="mijninkomen-blok-ruimte" aria-labelledby="sw-organisatie">

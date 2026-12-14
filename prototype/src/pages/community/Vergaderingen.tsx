@@ -336,6 +336,7 @@ function Toevoegen({ knop, aantal, formulier }: { knop: string; aantal: ReactNod
 }
 
 function BesluitenLogboek() {
+  const mijn = useGebruiker().gemeente;
   const besluiten = useBesluiten();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [zoek, setZoek] = useState('');
@@ -446,7 +447,11 @@ function BesluitenLogboek() {
                 <td><Datum iso={b.datum} /></td>
                 <td>{b.besluit}</td>
                 <td className="mijninkomen-tabel__klein">{b.overleg}</td>
-                <td>{b.gemeenten === 'Alle' ? 'Alle gemeenten' : b.gemeenten.join(', ')}</td>
+                <td>
+                  {b.gemeenten === 'Alle' ? 'Alle gemeenten' : b.gemeenten.join(', ')}
+                  {/* Gaat het besluit over jouw gemeente? Dan staat dat erbij (Mijn gemeente) */}
+                  {b.gemeenten !== 'Alle' && b.gemeenten.includes(mijn as never) && <> <span className="mijninkomen-eigen">jouw gemeente</span></>}
+                </td>
                 <td><Badge soort="status">{b.status}</Badge></td>
               </tr>
             ))}
@@ -548,12 +553,14 @@ function Actielijst() {
   const acties = useActies();
   const [status, setStatus] = useState('');
   const [alleenMijn, setAlleenMijn] = useState(false);
+  const [zoek, setZoek] = useState('');
   const [open, setOpen] = useState<string | null>(null);
   const [melding, setMelding] = useState('');
   const knoppen = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const resultaat = acties.filter(
     (a) =>
+      (!zoek || `${a.actie} ${a.eigenaar}`.toLowerCase().includes(zoek.toLowerCase())) &&
       (!status || a.status === status) &&
       (!alleenMijn || isMijnActie(gebruiker, a)),
   );
@@ -568,8 +575,13 @@ function Actielijst() {
 
   return (
     <>
+      {/* Werkbalk zoals bij het Besluitenlogboek: zoeken, status en "alleen mijn acties" op één lijn */}
       <div className="mijninkomen-werkbalk">
       <div className="mijninkomen-werkbalk__boven">
+        <div className="mijninkomen-formulier__veld mijninkomen-werkbalk__zoek">
+          <label htmlFor="a-zoek" className="mijninkomen-formulier__label">Zoeken</label>
+          <input id="a-zoek" type="search" className="mijninkomen-formulier__invoer" value={zoek} onChange={(e) => setZoek(e.target.value)} />
+        </div>
         <div className="mijninkomen-formulier__veld">
           <label htmlFor="a-status" className="mijninkomen-formulier__label">Status</label>
           <select id="a-status" className="mijninkomen-formulier__invoer" value={status} onChange={(e) => setStatus(e.target.value)}>
@@ -663,7 +675,8 @@ function Actielijst() {
                           purpose="subtle"
                           iconStart={<Potlood />}
                           aria-expanded={open === a.actie}
-                          aria-controls={paneelId}
+                          // aria-controls alleen als het paneel er is (anders wijst het naar niets)
+                          aria-controls={open === a.actie ? paneelId : undefined}
                           onClick={() => {
                             setMelding('');
                             setOpen(open === a.actie ? null : a.actie);

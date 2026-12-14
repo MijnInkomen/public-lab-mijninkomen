@@ -33,7 +33,8 @@ import {
 } from '../../content/community';
 import { bron, categorieen, oplevertVraagt, toetreding, uitgangspunten, vormen } from '../../content/voorwaarden';
 import { CommunityPagina, Datum, TabelVak } from './CommunityPagina';
-import { gemeenteLink } from './links';
+import { useGebruiker } from './gebruiker';
+import { eigenEerst, gemeenteLink } from './links';
 
 /** Label voor iets wat in het brondocument nog niet zeker is */
 const TeBevestigen = () => <span className="mijninkomen-te-bevestigen">Nog te bevestigen</span>;
@@ -42,6 +43,7 @@ const klasse = (s: string) => `mijninkomen-regeling mijninkomen-regeling--${s.to
 
 /** Rollen en contactpersonen: gemeenten, wie is wie, leveranciers */
 export function StedenRollen() {
+  const mijn = useGebruiker().gemeente;
   return (
     <CommunityPagina onderdeel={steden.titel} titel={steden.rollenTitel} tekst={steden.rollenTekst}>
       {/* Deelnemende gemeenten met hun rol */}
@@ -61,11 +63,15 @@ export function StedenRollen() {
               </tr>
             </thead>
             <tbody>
-              {deelnemers.map((d) => {
+              {eigenEerst(deelnemers, (d) => d.gemeente, mijn).map((d) => {
                 const mensen = stakeholders.filter((p) => p.gemeente === d.gemeente);
+                const eigen = d.gemeente === mijn;
                 return (
-                  <tr key={d.gemeente}>
-                    <th scope="row"><a href={gemeenteLink(d.gemeente)}>{d.gemeente}</a></th>
+                  <tr key={d.gemeente} className={eigen ? 'mijninkomen-tabel__rij--eigen' : undefined}>
+                    <th scope="row">
+                      <a href={gemeenteLink(d.gemeente)}>{d.gemeente}</a>
+                      {eigen && <> <span className="mijninkomen-eigen">jouw gemeente</span></>}
+                    </th>
                     <td>
                       <Badge soort="status">{d.rol}</Badge>
                       {d.teBevestigen && (
@@ -259,6 +265,7 @@ export function StedenVoorwaarden() {
  * zodat je het overzicht in één oogopslag ziet. De status staat er ook altijd als tekst.
  */
 export function StedenRegelingen() {
+  const mijn = useGebruiker().gemeente;
   return (
     <CommunityPagina onderdeel={steden.titel} titel={steden.regelingenTitel} tekst={steden.regelingenTekst}>
       <dl className="mijninkomen-c-fasen mijninkomen-c-fasen--regelingen">
@@ -284,9 +291,12 @@ export function StedenRegelingen() {
             </tr>
           </thead>
           <tbody>
-            {alleGemeenten.map((g) => (
-              <tr key={g}>
-                <th scope="row"><a href={gemeenteLink(g)}>{g}</a></th>
+            {eigenEerst(alleGemeenten, (g) => g, mijn).map((g) => (
+              <tr key={g} className={g === mijn ? 'mijninkomen-tabel__rij--eigen' : undefined}>
+                <th scope="row">
+                  <a href={gemeenteLink(g)}>{g}</a>
+                  {g === mijn && <> <span className="mijninkomen-eigen">jouw gemeente</span></>}
+                </th>
                 {regelingenPerGemeente[g].map((s, i) => (
                   <td key={regelingen[i]}>
                     <span className={klasse(s)}>{s}</span>

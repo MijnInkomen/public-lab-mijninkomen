@@ -9,6 +9,7 @@ Het is bedoeld als voorbeeld voor de echte bouw: de structuur, componenten en hu
 - **Fasering (hoe het prototype stap voor stap is ontstaan)**: zie `fasering.md` (niveau 1) en `fasering-niveau-2.md` (niveau 2)
 - **Sitemap** (welke pagina's er zijn en waarom): zie `sitemap.md`
 - **Werking per onderdeel** (doel, bron van de informatie, gedrag): zie `componenten.md`
+- **Toegankelijkheid** (hoe het werkt met toetsenbord en schermlezer, wat getest is, checklist voor de bouw): zie `toegankelijkheid.md`
 
 Op dit moment staat **niveau 1** (informatief) erin, **versie 2.1**: Home, Ontwikkelingen, Meer weten, Initiatief melden en Contact, plus Inloggen en Toegang aanvragen.
 Versie 2 volgt het document "Paginastructuur website MijnInkomen – niveau 1" van Isabella; versie 2.1 verwerkt de feedback van de opdrachtgever.

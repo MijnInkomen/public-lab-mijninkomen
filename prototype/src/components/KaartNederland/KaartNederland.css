@@ -1,0 +1,122 @@
+/* Kaart van Nederland met de tabel ernaast */
+.mi-kaart {
+  display: grid;
+  grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
+  gap: var(--mijninkomen-space-xl);
+  align-items: start;
+  margin: var(--mijninkomen-space-l) 0;
+}
+
+.mi-kaart__figuur {
+  margin: 0;
+}
+
+.mi-kaart__figuur > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mi-kaart__land {
+  fill: var(--mijninkomen-color-groen-licht);
+  stroke: var(--mijninkomen-color-groen);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.mi-kaart__naam {
+  fill: var(--mijninkomen-color-grijs-donker);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+}
+
+/* Kleuren per rol; elke vorm heeft ook een donkere rand (WCAG 1.4.11) */
+.mi-kaart--groen {
+  fill: var(--mijninkomen-color-groen);
+  stroke: var(--mijninkomen-color-groen-donker);
+  stroke-width: 1.5;
+}
+
+.mi-kaart--blauw {
+  fill: var(--mijninkomen-color-blauw);
+  stroke: var(--mijninkomen-color-blauw);
+  stroke-width: 1.5;
+}
+
+.mi-kaart--geel {
+  fill: var(--mijninkomen-color-geel);
+  stroke: var(--mijninkomen-color-geel-donker);
+  stroke-width: 1.5;
+}
+
+.mi-kaart--grijs {
+  fill: #fff;
+  stroke: var(--mijninkomen-color-grijs);
+  stroke-width: 2.5;
+}
+
+.mi-kaart__legenda {
+  display: grid;
+  gap: var(--mijninkomen-space-xs);
+  margin: var(--mijninkomen-space-m) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+}
+
+.mi-kaart__legenda li,
+.mi-kaart__rol {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.mi-kaart__tabel {
+  overflow-x: auto;
+  border: 1px solid var(--mijninkomen-color-grijs-lijn);
+  border-radius: 12px;
+}
+
+.mi-kaart__tabel:focus-visible {
+  outline: 3px solid var(--mijninkomen-focus-outline-color);
+  outline-offset: 2px;
+}
+
+.mi-kaart__tabel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.mi-kaart__tabel caption {
+  padding: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  color: var(--mijninkomen-color-grijs);
+  text-align: left;
+}
+
+.mi-kaart__tabel th,
+.mi-kaart__tabel td {
+  padding: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  border-top: 1px solid var(--mijninkomen-color-grijs-lijn);
+  text-align: left;
+  vertical-align: top;
+}
+
+.mi-kaart__tabel thead th {
+  background-color: var(--mijninkomen-color-groen-zeer-licht);
+  color: var(--mijninkomen-color-groen-donker);
+}
+
+@media (max-width: 75rem) {
+  .mi-kaart {
+    grid-template-columns: 1fr;
+  }
+
+  .mi-kaart__figuur {
+    max-width: 22rem;
+  }
+}

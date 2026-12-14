@@ -1,0 +1,54 @@
+/* Begrip: een woord met een stippellijn en een uitlegvakje eronder */
+.mijninkomen-begrip {
+  position: relative;
+  display: inline;
+}
+
+.mijninkomen-begrip__woord {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px dotted var(--mijninkomen-color-groen);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: help;
+}
+
+.mijninkomen-begrip__woord:hover,
+.mijninkomen-begrip__woord[aria-expanded='true'] {
+  background-color: var(--mijninkomen-color-groen-zeer-licht);
+}
+
+.mijninkomen-begrip__woord:focus-visible {
+  outline: 3px solid var(--mijninkomen-focus-outline-color);
+  outline-offset: 2px;
+}
+
+.mijninkomen-begrip__uitleg {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 30;
+  display: block;
+  width: max-content;
+  max-width: min(22rem, 80vw);
+  padding: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  border: 1px solid var(--mijninkomen-border-color);
+  border-left: 4px solid var(--mijninkomen-color-groen);
+  border-radius: var(--mijninkomen-border-radius);
+  background-color: var(--mijninkomen-color-wit);
+  box-shadow: 0 6px 18px rgb(23 76 57 / 12%);
+  color: var(--mijninkomen-text-color, inherit);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.mijninkomen-begrip__uitleg[hidden] {
+  display: none;
+}
+
+.mijninkomen-begrip__uitleg a {
+  color: var(--mijninkomen-link-color);
+}

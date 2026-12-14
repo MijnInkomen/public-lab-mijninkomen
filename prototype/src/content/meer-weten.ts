@@ -33,6 +33,7 @@ export const samenwerken = {
     { rol: 'Communitylid', uitleg: 'Gebruikt MijnInkomen of bereidt de aansluiting voor, en denkt mee in de community.' },
   ],
   inAantocht: 'Ook Enschede en Lelystad oriënteren zich op deelname.',
+  kaartTitel: 'Waar doen gemeenten mee?',
   organisatieTitel: 'Zo is het georganiseerd',
   organisatie: [
     { naam: 'Stuurgroep', icoon: 'tandwiel', tekst: 'Neemt de besluiten. Hierin zitten mensen van de deelnemende gemeenten.' },
