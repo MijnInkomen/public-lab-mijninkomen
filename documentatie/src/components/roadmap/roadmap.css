@@ -118,3 +118,46 @@
   background-color: var(--basis-color-accent-1-bg-subtle);
   border: unset;
 }
+
+.mijninkomen-koppeling-tabel {
+  border-radius: 0.5rem;
+}
+
+.mijninkomen-koppeling-tabel .utrecht-table__header {
+  background-color: var(--basis-color-accent-1-bg-document);
+}
+
+.utrecht-table__header .utrecht-table__header-cell {
+  color: var(--basis-heading-color);
+}
+
+.utrecht-table__body .utrecht-table__row {
+  background-color: white;
+}
+
+.utrecht-table__row td:first-child {
+  color: var(--basis-heading-color);
+  font-weight: 600;
+}
+
+.utrecht-table__row :is(td, th):not(:last-child) {
+  border-inline-end: unset;
+}
+
+.utrecht-table__row :is(td, th):not(:first-child) {
+  border-inline-start: unset;
+}
+
+.mijninkomen-koppeling-tabel-status__GELUKT {
+  color: var(--basis-color-text-goed);
+  font-weight: bold;
+}
+
+.mijninkomen-koppeling-tabel-status__WAARSCHUWING {
+  font-weight: bold;
+}
+
+.mijninkomen-koppeling-tabel-status__MISLUKT {
+  color: var(--basis-color-text-fout);
+  font-weight: bold;
+}

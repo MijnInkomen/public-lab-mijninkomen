@@ -10,10 +10,17 @@ slug: /roadmap/koppeling
 
 {/* <!-- @license CC0-1.0 --> */}
 
+import { KoppelingTabel } from "@site/src/components/roadmap/KoppelingenTabel";
+import json from "@site/src/koppelingen.json";
+import '@site/src/components/home/home.css';
+import '@site/src/components/roadmap/roadmap.css';
+
 <head>
   <meta name="robots" content="noindex" />
 </head>
 
 # Koppeling met Jira en GitHub
 
-Hier zie je wanneer de roadmap voor het laatst is bijgewerkt vanuit Jira (Den Haag) en GitHub. Zo weet je of je naar de nieuwste planning kijkt.
+Hier zie je wanneer de roadmap voor het laatst is bijgewerkt vanuit Jira en GitHub. Zo weet je of je naar de nieuwste planning kijkt.
+
+<KoppelingTabel input={json} />
