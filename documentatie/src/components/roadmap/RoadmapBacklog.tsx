@@ -4,8 +4,8 @@ import { BacklogItem } from "./BacklogItem";
 import { BacklogFilters } from "./BacklogFilters";
 import { BacklogKolom } from "./BacklogKolom";
 
-type statusTypes = typeof STATUSSEN[number]["naam"];
-const STATUSSEN = [
+export type statusTypes = typeof STATUSSEN[number]["naam"];
+export const STATUSSEN = [
   {
     naam: "Trechter",
     uitleg: "Deze Epics zijn nog in overleg"

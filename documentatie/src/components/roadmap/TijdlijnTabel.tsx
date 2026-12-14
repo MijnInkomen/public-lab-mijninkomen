@@ -1,0 +1,169 @@
+import { useState, useCallback, useEffect, useMemo, useRef } from "react";
+
+import { type statusTypes } from "./RoadmapBacklog";
+
+export type epicType = {
+  code: string,
+  tertialen: string[],
+  onderdelen: string[],
+  progressie?: {
+    type: "GOED" | "RISICO",
+    beschrijving: string,
+  },
+  title: string,
+  status: statusTypes,
+  features: featureType[],
+} & ({
+  description: string,
+  gebruikers: string[],
+} | {
+  description: null,
+  gebruikers: null,
+});
+
+type featureType = {
+  title: string,
+  description: string,
+  isOpen: boolean
+};
+
+type APIresponseType = {
+  roadmap: epicType[],
+};
+
+function insertEpicsIntoTable(epics: epicType[], filter: filter | null, currYear: number) {
+  const filtered: filteredObj = new Map();
+  let epicCount = 0;
+
+  for (const epic of epics) {
+    if (filter && !filter(epic)) {
+      continue;
+    }
+    
+    let isInserted = false;
+    function insertEpicIntoIdx(idx: number) {
+      if (!isInserted) {
+        isInserted = true;
+        epicCount += 1;
+      }
+      for (const onderdeel of epic.onderdelen) {
+        filtered.getOrInsert(onderdeel, [[], [], [], []])[idx].push(epic);
+      }
+    }
+    
+    for (const tertiaal of epic.tertialen) {
+      const [periode, year] = tertiaal.split(" ");
+      if (!(periode && year && !isNaN(parseInt(year)))) {
+        continue;
+      }
+
+      switch (currYear - parseInt(year)) {
+        case 1: {
+          insertEpicIntoIdx(3);
+          break;
+        }
+
+        case 0: {
+          const idx = parseInt(periode.at(-1) || "0") - 1;
+          if (idx >= 0 && idx <= 3) {
+            insertEpicIntoIdx(idx);
+          }
+          break;
+        }
+      }
+    };
+  }
+
+  return {obj: filtered, count: epicCount};
+}
+
+type filteredObj = Map<string, [epicType[], epicType[], epicType[], epicType[]]>;
+
+type filter = (epic: epicType) => boolean;
+
+// Statisch adres voor testing
+const ADRES = "/community/roadmap.json";
+
+// Dynamische adres connectie aan github API
+// const ADRES = "/api/roadmap/privaat/roadmap";
+
+type input = {roadmap: null | epicType[]};
+export function TijdlijnTabel({ input } : { input: input }) {
+  const currYear = useRef(Temporal.Now.plainDateISO().year);
+
+  const [backlog, setBacklog] = useState<null | false | epicType[]>(input.roadmap);
+  const [filter, setFilter] = useState<null | filter>(null);
+
+  const [filtered, setFiltered] = useState<filteredObj>(new Map());
+  const hasFiltered = useRef(false);
+
+  const [count, setCount] = useState(0);
+
+  const haalOp = useCallback(async () => {
+      try {
+          const response = await fetch(ADRES);
+          if (response.status === 401) {
+            window.location.assign("/inloggen/");
+            return;
+          }
+
+          if (response.status === 403) {
+            window.location.assign("/geen-toegang/");
+            return;
+          }
+
+          if (!response.ok) {
+              throw new Error(`Status ${response.status}`);
+          }
+
+          setBacklog((await response.json())["roadmap"]);
+      } catch(e) {
+          console.error(e);
+          setBacklog(false);
+      }
+  }, []);
+
+  if (!backlog) {
+    useEffect(() => {
+        haalOp();
+    }, [haalOp]);
+  }
+
+  if (backlog === null) {
+    return <>De roadmap is aan het laden...</>;
+  }
+  
+  if (backlog === false) {
+    return <>Er ging iets mis met het laden, probeer later opnieuw</>;
+  }
+  
+  if (backlog.length === 0) {
+    return <>De roadmap is momenteel leeg, kijk later opnieuw voor nieuwe items</>;
+  }
+  
+  if (!hasFiltered.current) {
+    setFiltered(() => {
+      hasFiltered.current = true;
+      const {obj, count} = insertEpicsIntoTable(backlog, filter, currYear.current);
+      setCount(count);
+      return obj;
+    });
+  }
+
+  function updateFilter(filter: filter) {
+    hasFiltered.current = false;
+    setFilter(() => filter);
+  }
+
+  return (
+    <>
+      {/* <BacklogFilters backlog={backlog} setFilter={updateFilter}/> */}
+      <p className="mijninkomen-backlog-counter">{`${count} ${count == 1 ? "epic" : "epics"}`}</p>
+      <section aria-labelledby='roadmap-epics' className="container mijninkomen-backlog__container">
+        {filtered && [...filtered.entries()].map(([name, items]) => (
+          <p key={name}>{name}</p>
+        ))}
+      </section>
+    </>
+  );
+}
