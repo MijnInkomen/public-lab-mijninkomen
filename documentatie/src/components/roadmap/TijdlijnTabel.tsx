@@ -162,44 +162,46 @@ export function TijdlijnTabel({ input } : { input: input }) {
   return (
     <>
       <p className="mijninkomen-backlog-counter">{`${count} ${count == 1 ? "epic" : "epics"}`}</p>
-      <Table className="mijninkomen-tijdlijn-tabel">
-        <TableHeader className="mijninkomen-tijdlijn-tabel__header">
-          <TableRow>
-            <TableHeaderCell>
-              <Heading level={5}>Ontwikkelijn</Heading>
-            </TableHeaderCell>
-            {[1, 2, 3].map((tertiaal) => {
-              const isCurrTertiaal = tertiaal === Math.ceil(currMonth / 4);
-              const start = new Temporal.PlainDate(2026, 1 + 4 * (tertiaal - 1), 1).toLocaleString("nl", {month: "long"});
-              const end = new Temporal.PlainDate(2026, 4 * tertiaal, 1).toLocaleString("nl", {month: "long"});
-              return (
-                <TableHeaderCell>
-                  <Heading level={5}>T{tertiaal} {currYear}</Heading>
-                  <p>{start} - {end} {currYear}</p>
-                </TableHeaderCell>
-              );
-            })}
-            <TableHeaderCell>
-              <Heading level={5}>{currYear + 1}</Heading>
-              <p>heel {currYear + 1}</p>
-            </TableHeaderCell>
-            <TableHeaderCell>
-              <Heading level={5}>Nog niet gepland</Heading>
-              <p>nog geen tertiaal gekozen</p>
-            </TableHeaderCell>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {[...filtered.entries()].map(([name, groups]) => (
-            <TijdlijnTabelRij name={name} epics={groups} currentTertiaalIdx={0} />
+      <div className="mijninkomen-tijdlijn-tabel__container">
+        <div className="mijninkomen-tijdlijn-tabel">
+          <div className="mijninkomen-tijdlijn-tabel__header">
+            <div className="mijninkomen-tijdlijn-tabel__row">
+              <div>
+                <Heading level={5}>Ontwikkelijn</Heading>
+              </div>
+              {[1, 2, 3].map((tertiaal) => {
+                const isCurrTertiaal = tertiaal === Math.ceil(currMonth / 4);
+                const start = new Temporal.PlainDate(2026, 1 + 4 * (tertiaal - 1), 1).toLocaleString("nl", {month: "long"});
+                const end = new Temporal.PlainDate(2026, 4 * tertiaal, 1).toLocaleString("nl", {month: "long"});
+                return (
+                  <div>
+                    <Heading level={5}>T{tertiaal} {currYear}</Heading>
+                    <p>{start} - {end} {currYear}</p>
+                  </div>
+                );
+              })}
+              <div>
+                <Heading level={5}>{currYear + 1}</Heading>
+                <p>heel {currYear + 1}</p>
+              </div>
+              <div>
+                <Heading level={5}>Nog niet gepland</Heading>
+                <p>nog geen tertiaal gekozen</p>
+              </div>
+            </div>
+          </div>
+          <div className="mijninkomen-tijdlijn-tabel__body">
+            {[...filtered.entries()].map(([name, groups], idx) => (
+              <TijdlijnTabelRij name={name} epics={groups} currentTertiaalIdx={0} idx={idx} />
+            ))}
+          </div>
+        </div>
+        <section aria-labelledby='roadmap-epics' className="container mijninkomen-backlog__container">
+          {filtered && [...filtered.entries()].map(([name, items]) => (
+            <p key={name}>{name}</p>
           ))}
-        </TableBody>
-      </Table>
-      <section aria-labelledby='roadmap-epics' className="container mijninkomen-backlog__container">
-        {filtered && [...filtered.entries()].map(([name, items]) => (
-          <p key={name}>{name}</p>
-        ))}
-      </section>
+        </section>
+      </div>
     </>
   );
 }
