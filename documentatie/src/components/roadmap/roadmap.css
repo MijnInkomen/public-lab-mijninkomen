@@ -193,6 +193,14 @@
   cursor: pointer;
 }
 
+.mijninkomen-tijdlijn-tabel__row-title:hover {
+  background-color: var(--basis-color-accent-1-bg-hover);
+}
+
+.mijninkomen-tijdlijn-tabel__row-title p {
+  font-size: 0.9rem;
+}
+
 .mijninkomen-tijdlijn-tabel__row div:first-child {
   position: sticky;
   left: 0;
@@ -203,12 +211,27 @@
   padding: 0.5rem 0.5rem;
 }
 
-.mijninkomen-tijdlijn-tabel__header .mijninkomen-tijdlijn-tabel__row div:not(:last-child) {
-  border-right: 1px solid #fff;
+.mijninkomen-tijdlijn-tabel__cell-current {
+  background-color: var(--basis-color-accent-1-bg-subtle);
 }
 
-.mijninkomen-tijdlijn-tabel__body .mijninkomen-tijdlijn-tabel__row div:not(:last-child) {
+.mijninkomen-tijdlijn-tabel__header-current .mijninkomen-badge {
+  padding: 0;
+  font-weight: bold;
+  margin-left: 0.5rem;
+  text-align: center;
+}
+
+.mijninkomen-tijdlijn-tabel__header div.mijninkomen-tijdlijn-tabel__header-current {
+  background-color: var(--basis-color-accent-1-color-default);
+}
+
+:is(.mijninkomen-tijdlijn-tabel__body, .mijninkomen-tijdlijn-tabel__header) .mijninkomen-tijdlijn-tabel__row div:not(:last-child) {
   border-right: 1px solid var(--basis-color-border-subtle);
+}
+
+.mijninkomen-tijdlijn-tabel__body .mijninkomen-tijdlijn-tabel__row:nth-child(even) {
+  background-color: var(--basis-color-accent-1-table-row);
 }
 
 .mijninkomen-tijdlijn-tabel__row:not(:first-child) {
@@ -220,10 +243,20 @@
 }
 
 .mijninkomen-tijdlijn-epic__button {
-  --utrecht-button-padding-block-start: 0;
-  --utrecht-button-padding-block-end: 0;
-  --utrecht-button-padding-inline-start: 0;
-  --utrecht-button-padding-inline-end: 0;
-  padding: 0;
+  display: block;
   width: 100%;
+  padding: 0.3rem 0.2rem;
+  margin-block: 0.1rem;
+  border: solid var(--basis-color-accent-1-border-default) 2px;
+  border-radius: 0.5rem;
+  background-color: #fff;
+  color: var(--basis-color-accent-1-color-default);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+.mijninkomen-tijdlijn-epic__button:hover {
+  text-decoration: underline;
 }

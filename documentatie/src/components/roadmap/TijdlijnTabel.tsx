@@ -3,6 +3,7 @@ import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { type statusTypes } from "./RoadmapBacklog";
 import { Table, TableHeader, TableHeaderCell, TableRow, Heading, TableBody } from "@utrecht/component-library-react";
 import { TijdlijnTabelRij } from "./TijdlijnTabelRij";
+import { Badge } from "../home/Badge";
 
 export type epicType = {
   code: string,
@@ -38,6 +39,7 @@ function insertEpicsIntoTable(epics: epicType[], filter: filter | null, currYear
   let epicCount = 0;
 
   for (const epic of epics) {
+    console.log(epic.tertialen);
     if (filter && !filter(epic)) {
       continue;
     }
@@ -52,7 +54,12 @@ function insertEpicsIntoTable(epics: epicType[], filter: filter | null, currYear
         filtered.getOrInsert(onderdeel, [[], [], [], [], []])[idx].push(epic);
       }
     }
-    
+
+    if (epic.tertialen.length === 0) {
+      insertEpicIntoIdx(4);
+      continue;
+    }
+
     for (const tertiaal of epic.tertialen) {
       const [periode, year] = tertiaal.split(" ");
       if (!(periode && year && !isNaN(parseInt(year)))) {
@@ -75,8 +82,9 @@ function insertEpicsIntoTable(epics: epicType[], filter: filter | null, currYear
         }
       }
     };
-  }
 
+  }
+  
   return {obj: filtered, count: epicCount};
 }
 
@@ -159,6 +167,7 @@ export function TijdlijnTabel({ input } : { input: input }) {
   }
 
   const currMonth = Temporal.Now.plainDateISO().month;
+  const currTertiaalIdx = Math.ceil(currMonth / 4) - 1;
   return (
     <>
       <p className="mijninkomen-backlog-counter">{`${count} ${count == 1 ? "epic" : "epics"}`}</p>
@@ -170,12 +179,14 @@ export function TijdlijnTabel({ input } : { input: input }) {
                 <Heading level={5}>Ontwikkelijn</Heading>
               </div>
               {[1, 2, 3].map((tertiaal) => {
-                const isCurrTertiaal = tertiaal === Math.ceil(currMonth / 4);
+                const isCurrTertiaal = tertiaal === currTertiaalIdx + 1;
                 const start = new Temporal.PlainDate(2026, 1 + 4 * (tertiaal - 1), 1).toLocaleString("nl", {month: "long"});
                 const end = new Temporal.PlainDate(2026, 4 * tertiaal, 1).toLocaleString("nl", {month: "long"});
                 return (
-                  <div>
-                    <Heading level={5}>T{tertiaal} {currYear}</Heading>
+                  <div key={tertiaal} className={isCurrTertiaal ? "mijninkomen-tijdlijn-tabel__header-current" : ""}>
+                    <Heading level={5}>T{tertiaal} {currYear}
+                      { isCurrTertiaal ? <Badge soort="status">NU</Badge> : ""}
+                    </Heading>
                     <p>{start} - {end} {currYear}</p>
                   </div>
                 );
@@ -192,15 +203,10 @@ export function TijdlijnTabel({ input } : { input: input }) {
           </div>
           <div className="mijninkomen-tijdlijn-tabel__body">
             {[...filtered.entries()].map(([name, groups], idx) => (
-              <TijdlijnTabelRij name={name} epics={groups} currentTertiaalIdx={0} idx={idx} />
+              <TijdlijnTabelRij name={name} epics={groups} currentTertiaalIdx={currTertiaalIdx} idx={idx} key={idx} />
             ))}
           </div>
         </div>
-        <section aria-labelledby='roadmap-epics' className="container mijninkomen-backlog__container">
-          {filtered && [...filtered.entries()].map(([name, items]) => (
-            <p key={name}>{name}</p>
-          ))}
-        </section>
       </div>
     </>
   );

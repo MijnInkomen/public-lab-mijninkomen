@@ -32,10 +32,21 @@ export function TijdlijnTabelRij({ name, currentTertiaalIdx, epics, idx }: props
       {!opened && (
         epics.map((epicGroup, idx) => {
           if (epicGroup.length === 0) {
-            return <div className="mijninkomen-tijdlijn-tabel__cell" key={idx}></div>;
+            return (
+            <div
+              className={`
+                ${idx === currentTertiaalIdx ? "mijninkomen-tijdlijn-tabel__cell-current" : ""}
+                `} 
+              key={idx}>
+            </div>
+          );
           }
           return (
-            <div className="mijninkomen-tijdlijn-tabel__cell" key={idx}>
+            <div
+              className={`
+                ${idx === currentTertiaalIdx ? "mijninkomen-tijdlijn-tabel__cell-current" : ""}
+                `} 
+              key={idx}>
               <Badge soort="status">{epicGroup.length}</Badge>
             </div>
           );
@@ -43,9 +54,13 @@ export function TijdlijnTabelRij({ name, currentTertiaalIdx, epics, idx }: props
       )}
       {opened && (
         epics.map((epicGroup, idx) => (
-          <div className="mijninkomen-tijdlijn-tabel__cell" key={idx}>
+          <div
+            className={`
+              ${idx === currentTertiaalIdx ? "mijninkomen-tijdlijn-tabel__cell-current" : ""}
+              `} 
+            key={idx}>
             {epicGroup.map((epic) => (
-              <Button key={epic.code} className="mijninkomen-tijdlijn-epic__button">{epic.title}</Button>
+              <button key={epic.code} className="mijninkomen-tijdlijn-epic__button">{epic.title}</button>
             ))}
           </div>
         ))
