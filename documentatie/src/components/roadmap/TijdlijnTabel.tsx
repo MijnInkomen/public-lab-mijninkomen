@@ -1,9 +1,10 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 
 import { type statusTypes } from "./RoadmapBacklog";
-import { Table, TableHeader, TableHeaderCell, TableRow, Heading, TableBody } from "@utrecht/component-library-react";
+import { Table, TableHeader, TableHeaderCell, TableRow, Heading, TableBody, PreHeading } from "@utrecht/component-library-react";
 import { TijdlijnTabelRij } from "./TijdlijnTabelRij";
 import { Badge } from "../home/Badge";
+import { TijdlijnEpicCard } from "./TijdlijnEpicCard";
 
 export type epicType = {
   code: string,
@@ -110,6 +111,8 @@ export function TijdlijnTabel({ input } : { input: input }) {
 
   const [count, setCount] = useState(0);
 
+  const [selectedEpic, setSelectedEpic] = useState<epicType | null>(null);
+
   const haalOp = useCallback(async () => {
       try {
           const response = await fetch(ADRES);
@@ -166,12 +169,20 @@ export function TijdlijnTabel({ input } : { input: input }) {
     setFilter(() => filter);
   }
 
+  const epicWidget = useRef<HTMLElement | null>(null);
+  function handleClick(epic: epicType) {
+    setSelectedEpic(epic);
+    if (epicWidget.current) {
+      epicWidget.current.scrollIntoView(true);
+    }
+  }
+
   const currMonth = Temporal.Now.plainDateISO().month;
   const currTertiaalIdx = Math.ceil(currMonth / 4) - 1;
   return (
     <>
       <p className="mijninkomen-backlog-counter">{`${count} ${count == 1 ? "epic" : "epics"}`}</p>
-      <div className="mijninkomen-tijdlijn-tabel__container">
+      <section className="mijninkomen-tijdlijn-tabel__container">
         <div className="mijninkomen-tijdlijn-tabel">
           <div className="mijninkomen-tijdlijn-tabel__header">
             <div className="mijninkomen-tijdlijn-tabel__row">
@@ -203,11 +214,17 @@ export function TijdlijnTabel({ input } : { input: input }) {
           </div>
           <div className="mijninkomen-tijdlijn-tabel__body">
             {[...filtered.entries()].map(([name, groups], idx) => (
-              <TijdlijnTabelRij name={name} epics={groups} currentTertiaalIdx={currTertiaalIdx} idx={idx} key={idx} />
+              <TijdlijnTabelRij 
+                name={name} epics={groups} currentTertiaalIdx={currTertiaalIdx} idx={idx} key={idx}
+                epicSelector={handleClick}
+              />
             ))}
           </div>
         </div>
-      </div>
+      </section>
+      {selectedEpic && (
+        <TijdlijnEpicCard epic={selectedEpic} innerRef={epicWidget} closer={() => setSelectedEpic(null)} />
+      )}
     </>
   );
 }

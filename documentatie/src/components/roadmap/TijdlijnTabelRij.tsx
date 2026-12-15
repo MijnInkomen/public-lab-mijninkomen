@@ -2,14 +2,16 @@ import { useState } from "react";
 import type { filteredObj } from "./TijdlijnTabel";
 import { Badge } from "../home/Badge";
 import { Button, Heading, TableCell, TableHeaderCell, TableRow } from "@utrecht/component-library-react";
+import type { epicType } from "./RoadmapBacklog";
 
 type props = {
   name: string,
   currentTertiaalIdx: number,
   epics: filteredObj extends Map<any, infer I> ? I : never,
   idx: number,
+  epicSelector: (epic: epicType) => void,
 };
-export function TijdlijnTabelRij({ name, currentTertiaalIdx, epics, idx }: props) {
+export function TijdlijnTabelRij({ name, currentTertiaalIdx, epics, idx, epicSelector, }: props) {
   const [opened, setOpened] = useState(false);
   const [count, setCount] = useState(0);
 
@@ -60,7 +62,10 @@ export function TijdlijnTabelRij({ name, currentTertiaalIdx, epics, idx }: props
               `} 
             key={idx}>
             {epicGroup.map((epic) => (
-              <button key={epic.code} className="mijninkomen-tijdlijn-epic__button">{epic.title}</button>
+              <button
+              key={epic.code} className="mijninkomen-tijdlijn-epic__button"
+              onClick={(e) => epicSelector(epic)}
+              >{epic.title}</button>
             ))}
           </div>
         ))
