@@ -1,6 +1,8 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 
 import { type statusTypes } from "./RoadmapBacklog";
+import { Table, TableHeader, TableHeaderCell, TableRow, Heading, TableBody } from "@utrecht/component-library-react";
+import { TijdlijnTabelRij } from "./TijdlijnTabelRij";
 
 export type epicType = {
   code: string,
@@ -47,13 +49,14 @@ function insertEpicsIntoTable(epics: epicType[], filter: filter | null, currYear
         epicCount += 1;
       }
       for (const onderdeel of epic.onderdelen) {
-        filtered.getOrInsert(onderdeel, [[], [], [], []])[idx].push(epic);
+        filtered.getOrInsert(onderdeel, [[], [], [], [], []])[idx].push(epic);
       }
     }
     
     for (const tertiaal of epic.tertialen) {
       const [periode, year] = tertiaal.split(" ");
       if (!(periode && year && !isNaN(parseInt(year)))) {
+        insertEpicIntoIdx(4);
         continue;
       }
 
@@ -77,7 +80,7 @@ function insertEpicsIntoTable(epics: epicType[], filter: filter | null, currYear
   return {obj: filtered, count: epicCount};
 }
 
-type filteredObj = Map<string, [epicType[], epicType[], epicType[], epicType[]]>;
+export type filteredObj = Map<string, [epicType[], epicType[], epicType[], epicType[], epicType[]]>;
 
 type filter = (epic: epicType) => boolean;
 
@@ -89,7 +92,7 @@ const ADRES = "/community/roadmap.json";
 
 type input = {roadmap: null | epicType[]};
 export function TijdlijnTabel({ input } : { input: input }) {
-  const currYear = useRef(Temporal.Now.plainDateISO().year);
+  const currYear = Temporal.Now.plainDateISO().year;
 
   const [backlog, setBacklog] = useState<null | false | epicType[]>(input.roadmap);
   const [filter, setFilter] = useState<null | filter>(null);
@@ -144,7 +147,7 @@ export function TijdlijnTabel({ input } : { input: input }) {
   if (!hasFiltered.current) {
     setFiltered(() => {
       hasFiltered.current = true;
-      const {obj, count} = insertEpicsIntoTable(backlog, filter, currYear.current);
+      const {obj, count} = insertEpicsIntoTable(backlog, filter, currYear);
       setCount(count);
       return obj;
     });
@@ -155,10 +158,43 @@ export function TijdlijnTabel({ input } : { input: input }) {
     setFilter(() => filter);
   }
 
+  const currMonth = Temporal.Now.plainDateISO().month;
   return (
     <>
-      {/* <BacklogFilters backlog={backlog} setFilter={updateFilter}/> */}
       <p className="mijninkomen-backlog-counter">{`${count} ${count == 1 ? "epic" : "epics"}`}</p>
+      <Table className="mijninkomen-tijdlijn-tabel">
+        <TableHeader className="mijninkomen-tijdlijn-tabel__header">
+          <TableRow>
+            <TableHeaderCell>
+              <Heading level={5}>Ontwikkelijn</Heading>
+            </TableHeaderCell>
+            {[1, 2, 3].map((tertiaal) => {
+              const isCurrTertiaal = tertiaal === Math.ceil(currMonth / 4);
+              const start = new Temporal.PlainDate(2026, 1 + 4 * (tertiaal - 1), 1).toLocaleString("nl", {month: "long"});
+              const end = new Temporal.PlainDate(2026, 4 * tertiaal, 1).toLocaleString("nl", {month: "long"});
+              return (
+                <TableHeaderCell>
+                  <Heading level={5}>T{tertiaal} {currYear}</Heading>
+                  <p>{start} - {end} {currYear}</p>
+                </TableHeaderCell>
+              );
+            })}
+            <TableHeaderCell>
+              <Heading level={5}>{currYear + 1}</Heading>
+              <p>heel {currYear + 1}</p>
+            </TableHeaderCell>
+            <TableHeaderCell>
+              <Heading level={5}>Nog niet gepland</Heading>
+              <p>nog geen tertiaal gekozen</p>
+            </TableHeaderCell>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {[...filtered.entries()].map(([name, groups]) => (
+            <TijdlijnTabelRij name={name} epics={groups} currentTertiaalIdx={0} />
+          ))}
+        </TableBody>
+      </Table>
       <section aria-labelledby='roadmap-epics' className="container mijninkomen-backlog__container">
         {filtered && [...filtered.entries()].map(([name, items]) => (
           <p key={name}>{name}</p>
