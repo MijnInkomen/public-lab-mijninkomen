@@ -1,0 +1,82 @@
+/* Kaart in de banner van de homepage */
+.mi-heldkaart {
+  margin: 0;
+  max-inline-size: 24rem;
+  inline-size: 100%;
+  justify-self: center;
+}
+
+.mi-heldkaart > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.mi-heldkaart__provincie {
+  fill: #fff;
+  stroke: var(--mijninkomen-color-groen);
+  stroke-opacity: 0.3;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+/* De verbindingen: doorgetrokken voor wie al samenbouwt, gestippeld voor wie zich oriënteert */
+.mi-heldkaart__lijn {
+  stroke: var(--mijninkomen-color-groen);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mi-heldkaart-teken 1.2s ease-out 0.2s forwards;
+}
+
+.mi-heldkaart__lijn--los {
+  stroke: var(--mijninkomen-color-grijs);
+  stroke-dasharray: 0.04 0.04;
+  stroke-dashoffset: 0;
+  animation: none;
+}
+
+@keyframes mi-heldkaart-teken {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mi-heldkaart__lijn {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.mi-heldkaart__naam {
+  fill: var(--mijninkomen-color-grijs-donker);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+}
+
+/* Wie doet mee, in woorden */
+.mi-heldkaart__legenda {
+  display: grid;
+  gap: var(--mijninkomen-space-xs);
+  margin: var(--mijninkomen-space-s) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.mi-heldkaart__legenda li {
+  display: flex;
+  gap: var(--mijninkomen-space-xs);
+  align-items: baseline;
+}
+
+.mi-heldkaart__legenda svg {
+  flex: none;
+  transform: translateY(2px);
+}

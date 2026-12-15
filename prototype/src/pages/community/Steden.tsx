@@ -16,6 +16,7 @@
  * De tabellen hebben echte koppen (th met scope), zodat schermlezers bij elke
  * cel voorlezen bij welke gemeente en regeling hij hoort.
  */
+import { emailVan } from '../../content/contactgegevens';
 import { Heading } from '@nl-design-system-candidate/heading-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 import { Badge } from '../../components/Badge/Badge';
@@ -32,6 +33,8 @@ import {
   steden,
 } from '../../content/community';
 import { bron, categorieen, oplevertVraagt, toetreding, uitgangspunten, vormen } from '../../content/voorwaarden';
+import { OrganisatieSchema } from '../../components/OrganisatieSchema/OrganisatieSchema';
+import { RegelingLabel } from '../../components/RegelingLabel/RegelingLabel';
 import { CommunityPagina, Datum, TabelVak } from './CommunityPagina';
 import { useGebruiker } from './gebruiker';
 import { eigenEerst, gemeenteLink } from './links';
@@ -39,7 +42,7 @@ import { eigenEerst, gemeenteLink } from './links';
 /** Label voor iets wat in het brondocument nog niet zeker is */
 const TeBevestigen = () => <span className="mijninkomen-te-bevestigen">Nog te bevestigen</span>;
 
-const klasse = (s: string) => `mijninkomen-regeling mijninkomen-regeling--${s.toLowerCase().replace(/ /g, '-')}`;
+// Survey december (Vincent, must have): dezelfde labels als bij de tijdlijn, zie components/RegelingLabel
 
 /** Rollen en contactpersonen: gemeenten, wie is wie, leveranciers */
 export function StedenRollen() {
@@ -58,7 +61,7 @@ export function StedenRollen() {
               <tr>
                 <th scope="col">Gemeente</th>
                 <th scope="col">Rol</th>
-                <th scope="col">Wat doet de gemeente</th>
+                <th scope="col">Regelingen</th>
                 <th scope="col">Contactpersonen</th>
               </tr>
             </thead>
@@ -83,7 +86,23 @@ export function StedenRollen() {
                       <br />
                       <span className="mijninkomen-tabel__klein">{deelnameUitleg[d.rol]}</span>
                     </td>
-                    <td>{d.wat}</td>
+                    {/* Survey december: de regelingen als gekleurde labels in plaats van tekst.
+                        De status staat er in woorden bij, de kleur is extra (WCAG 1.4.1). */}
+                    <td>
+                      <ul className="mijninkomen-regelingen-labels" aria-label={`Regelingen in ${d.gemeente}`}>
+                        {regelingen.map((r, i) => {
+                          const st = regelingenPerGemeente[d.gemeente][i];
+                          return st === 'Niet in gebruik' ? null : (
+                            <li key={r}>
+                              <RegelingLabel status={st} voor={r} />
+                            </li>
+                          );
+                        })}
+                      </ul>
+                      {regelingenPerGemeente[d.gemeente].every((st) => st === 'Niet in gebruik') && (
+                        <span className="mijninkomen-tabel__klein">Nog geen regelingen</span>
+                      )}
+                    </td>
                     {/* Elke contactpersoon een eigen vakje (keuze Isabella) */}
                     <td>
                       {mensen.length === 0 && <span className="mijninkomen-tabel__klein">Nog niet bekend</span>}
@@ -91,6 +110,8 @@ export function StedenRollen() {
                         <span key={m.naam} className="mijninkomen-tabel__persoon">
                           <strong>{m.naam}</strong>
                           <span className="mijninkomen-tabel__klein">{m.rol}</span>
+                          {/* Survey december (P8): e-mailadres, met toestemming */}
+                          {emailVan[m.naam] && <a className="mijninkomen-tabel__klein" href={`mailto:${emailVan[m.naam]}`}>{emailVan[m.naam]}</a>}
                         </span>
                       ))}
                     </td>
@@ -100,7 +121,28 @@ export function StedenRollen() {
             </tbody>
           </table>
         </TabelVak>
+        {/* Mensen die niet bij één gemeente horen (programma en experts) */}
+        <Heading level={3} appearance="level-4">{steden.ookBetrokken}</Heading>
+        <ul className="mijninkomen-gemeente__mensen">
+          {stakeholders
+            .filter((m) => m.groep !== 'gemeente')
+            .map((m) => (
+              <li key={m.naam}>
+                <strong>{m.naam}</strong>
+                <span className="mijninkomen-tabel__klein">
+                  {m.rol}, {m.organisatie}
+                </span>
+                {emailVan[m.naam] && <a className="mijninkomen-tabel__klein" href={`mailto:${emailVan[m.naam]}`}>{emailVan[m.naam]}</a>}
+              </li>
+            ))}
+        </ul>
         <p className="mijninkomen-tabel__klein">{steden.privacy}</p>
+      </section>
+
+      {/* Survey december (José): de governance als plaatje */}
+      <section className="mijninkomen-c-sectie" aria-labelledby="s-organisatie">
+        <Heading level={2} id="s-organisatie" appearance="level-3">{steden.organisatieTitel}</Heading>
+        <OrganisatieSchema />
       </section>
 
       {/* Leveranciers */}
@@ -132,6 +174,25 @@ export function StedenVoorwaarden() {
         </span>
       </p>
 
+      <section className="mijninkomen-c-sectie" aria-labelledby="v-toetreding">
+        <Heading level={2} id="v-toetreding" appearance="level-3">Zo stap je in</Heading>
+        <Paragraph>
+          Voorlopig zet een gemeente deze zeven stappen om mee te doen.
+        </Paragraph>
+        <ol className="mijninkomen-stappen mijninkomen-stappen--lijst">
+          {toetreding.map((t) => (
+            <li key={t.titel} className="mijninkomen-stappen__stap">
+              <Heading level={3} appearance="level-5">{t.titel}</Heading>
+              <Paragraph>{t.tekst}</Paragraph>
+            </li>
+          ))}
+        </ol>
+      </section>
+      {/* Survey december (José en Selmar): nog niet uitgekristalliseerd en soms te dwingend.
+          Daarom staan de zeven stappen bovenaan, en de rest als eerste opzet achter een uitklapper. */}
+      <details className="mijninkomen-uitklap mijninkomen-c-sectie">
+        <summary>Eerste opzet: uitgangspunten, rollen en voorwaarden</summary>
+        <p className="mijninkomen-home__sub">Dit is een eerste opzet om het gesprek te starten. José en Selmar werken het nog uit.</p>
       <section className="mijninkomen-c-sectie" aria-labelledby="v-uitgangspunten">
         <Heading level={2} id="v-uitgangspunten" appearance="level-3">Uitgangspunten</Heading>
         <ol className="mijninkomen-uitgangspunten">
@@ -170,7 +231,7 @@ export function StedenVoorwaarden() {
       </section>
 
       <section className="mijninkomen-c-sectie" aria-labelledby="v-voorwaarden">
-        <Heading level={2} id="v-voorwaarden" appearance="level-3">De voorwaarden</Heading>
+        <Heading level={2} id="v-voorwaarden" appearance="level-3">Mogelijke voorwaarden</Heading>
         <Paragraph>De voorwaarden zijn verdeeld over zes onderwerpen. Open een onderwerp om de voorwaarden te zien.</Paragraph>
         <div className="mijninkomen-uitklap-lijst">
           {categorieen.map((c) => (
@@ -241,20 +302,7 @@ export function StedenVoorwaarden() {
         </TabelVak>
       </section>
 
-      <section className="mijninkomen-c-sectie" aria-labelledby="v-toetreding">
-        <Heading level={2} id="v-toetreding" appearance="level-3">Zo stap je in</Heading>
-        <Paragraph>
-          Deze zeven stappen zet een gemeente om mee te doen. <TeBevestigen />
-        </Paragraph>
-        <ol className="mijninkomen-stappen mijninkomen-stappen--lijst">
-          {toetreding.map((t) => (
-            <li key={t.titel} className="mijninkomen-stappen__stap">
-              <Heading level={3} appearance="level-5">{t.titel}</Heading>
-              <Paragraph>{t.tekst}</Paragraph>
-            </li>
-          ))}
-        </ol>
-      </section>
+      </details>
     </CommunityPagina>
   );
 }
@@ -271,7 +319,7 @@ export function StedenRegelingen() {
       <dl className="mijninkomen-c-fasen mijninkomen-c-fasen--regelingen">
         {regelingStatussen.map((r) => (
           <div key={r.status}>
-            <dt><span className={klasse(r.status)}>{r.status}</span></dt>
+            <dt><RegelingLabel status={r.status} /></dt>
             <dd>{r.uitleg}</dd>
           </div>
         ))}
@@ -299,7 +347,7 @@ export function StedenRegelingen() {
                 </th>
                 {regelingenPerGemeente[g].map((s, i) => (
                   <td key={regelingen[i]}>
-                    <span className={klasse(s)}>{s}</span>
+                    <RegelingLabel status={s} />
                   </td>
                 ))}
               </tr>

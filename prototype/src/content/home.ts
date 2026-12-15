@@ -11,9 +11,23 @@ import { gemeenten } from './gemeenten';
 export const wat = {
   bovenkop: 'Gemeenten werken samen',
   titel: 'Wat is MijnInkomen?',
-  tekst: [
-    'MijnInkomen is één digitale oplossing die gemeenten samen maken. Inwoners met een laag inkomen vragen er hulp mee aan, zoals bijstand of bijzondere bijstand.',
-    'Inwoners volgen in MijnInkomen de status van hun aanvraag. Medewerkers van de gemeente handelen de aanvraag af.',
+  // Survey december: begin met wat het oplevert voor de inwoner en de consulent, daarna pas dat gemeenten samenwerken
+  // December (Isabella): in de hero alleen de kern, in één zin. De rest staat in het blok "Nu en straks" eronder.
+  tekst: 'Met MijnInkomen vragen inwoners met een laag inkomen online hulp aan, zoals bijstand. Consulenten handelen de aanvraag snel af. Gemeenten maken en verbeteren het samen.',
+  // Survey december (Selmar, Hans, Gert, Carl): waar MijnInkomen op bouwt
+  bouwtOp: 'MijnInkomen bouwt op de afspraken van GBI en werkt volgens Common Ground en open source.',
+  bouwtOpLink: 'Lees waar MijnInkomen op bouwt',
+};
+
+// Onder de hero: wat MijnInkomen nu doet, wat er straks bij komt, en het doel
+// (survey december: Selmar en Paul; Jaarplan 2027)
+export const nuStraks = {
+  bovenkop: 'Waar werken we naartoe?',
+  titel: 'Nu en straks',
+  punten: [
+    { titel: 'Nu', tekst: 'Inwoners vragen hulp aan en zien hoe het met hun aanvraag gaat.' },
+    { titel: 'Straks', tekst: 'Ook wijzigingen doorgeven, je lopende regelingen zien en meldingen krijgen, bijvoorbeeld over terugbetalen.' },
+    { titel: 'Het doel', tekst: 'De bestaanszekerheid van inwoners verbeteren.' },
   ],
 };
 
@@ -21,9 +35,10 @@ export const waarom = {
   bovenkop: 'Waarom samen?',
   titel: 'Eén oplossing voor meerdere gemeenten',
   punten: [
-    { icoon: 'mensen', titel: 'Eén oplossing', tekst: 'Gemeenten gebruiken samen één oplossing, in plaats van ieder zijn eigen software.' },
-    { icoon: 'euro', titel: 'Lagere kosten', tekst: 'Samen betalen en samen beheren kost minder dan alles zelf doen.' },
-    { icoon: 'ster', titel: 'Dezelfde goede ervaring', tekst: 'Inwoners krijgen in elke deelnemende gemeente dezelfde goede ervaring.' },
+    // Survey december (Vincent): unique selling points uit het Jaarplan MijnInkomen 2027
+    { icoon: 'mensen', titel: 'Eén oplossing', tekst: 'Gemeenten gebruiken samen één oplossing, in plaats van ieder zijn eigen software. Met het kernsysteem van de gemeente erbij is dat de hele digitale oplossing voor inkomen.' },
+    { icoon: 'euro', titel: 'Minder werk voor consulenten', tekst: 'Consulenten hoeven aanvragen niet meer over te typen. Het doel voor 2027: 90% minder administratief werk bij bijstand (ALO).' },
+    { icoon: 'ster', titel: 'Duidelijkheid voor inwoners', tekst: 'Inwoners zien waar hun aanvraag is en houden zelf de regie, in elke deelnemende gemeente op dezelfde manier.' },
   ] satisfies { icoon: IconNaam; titel: string; tekst: string }[],
 };
 

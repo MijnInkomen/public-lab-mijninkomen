@@ -23,7 +23,9 @@ import { Link } from '@nl-design-system-candidate/link-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 import type { ReactNode } from 'react';
 import { Badge } from '../../components/Badge/Badge';
-import { alleGemeenten, highlights, home, ingediend, isMijnActie, volgendeOverleggen } from '../../content/community';
+import { KnopLink } from '../../components/KnopLink/KnopLink';
+import { alleGemeenten, highlights, home, homeAlKan, homeMeedoen, ingediend, isMijnActie, roadmapWijzigingen, volgendeOverleggen } from '../../content/community';
+import { projecten } from '../../content/ontwikkelingen';
 import { useState } from 'react';
 import { dertigDagenTerug, vorigBezoek } from './laatsteBezoek';
 import { gemeenteLink, overlegLink } from './links';
@@ -268,6 +270,33 @@ export function CommunityHome() {
         </div>
 
         <div className="mijninkomen-home__zij">
+          {/* WAT MIJNINKOMEN AL KAN (survey december, José: de opgeleverde functies) */}
+          <section className="mijninkomen-home__vak" aria-labelledby="c-alkan">
+            <Heading level={2} appearance="level-3" id="c-alkan">{homeAlKan.titel}</Heading>
+            <ul className="mijninkomen-home__alkan">
+              {projecten
+                .filter((p) => p.soort === 'beschikbaar')
+                .map((p) => (
+                  <li key={p.slug}>
+                    <strong>{p.naam}</strong>
+                    <span className="mijninkomen-c-lijst__meta">{p.gemeenten}</span>
+                  </li>
+                ))}
+            </ul>
+            <Link href="/ontwikkelingen">
+              {homeAlKan.link} <span aria-hidden="true">→</span>
+            </Link>
+          </section>
+
+          {/* MEEDOEN: een knop naar de voorwaarden (survey december, must have) */}
+          <section className="mijninkomen-home__vak" aria-labelledby="c-meedoen">
+            <Heading level={2} appearance="level-3" id="c-meedoen">{homeMeedoen.titel}</Heading>
+            <p className="mijninkomen-home__sub">{homeMeedoen.tekst}</p>
+            <KnopLink href="/community/steden/voorwaarden" purpose="secondary">
+              {homeMeedoen.knop}
+            </KnopLink>
+          </section>
+
           {/* NIEUWS: compact, het nieuwste bovenaan met het label Nieuw */}
           <section className="mijninkomen-home__vak" aria-labelledby="c-highlights">
             <Heading level={2} appearance="level-3" id="c-highlights">{home.highlightsTitel}</Heading>
@@ -300,6 +329,25 @@ export function CommunityHome() {
             </ol>
             <Link href="/community/vergaderingen/besluitenlogboek">
               {home.besluitenLink} <span aria-hidden="true">→</span>
+            </Link>
+          </section>
+
+          {/* VERANDERD IN DE ROADMAP (survey december) */}
+          <section className="mijninkomen-home__vak" aria-labelledby="c-roadmap">
+            <Heading level={2} appearance="level-3" id="c-roadmap">{home.roadmapTitel}</Heading>
+            <ol className="mijninkomen-besluit-tijdlijn">
+              {roadmapWijzigingen.map((w) => (
+                <li key={w.epic}>
+                  <span className="mijninkomen-c-lijst__meta">
+                    <Datum iso={w.datum} /> · {w.wat}
+                  </span>
+                  <strong>{w.epic}</strong>
+                </li>
+              ))}
+            </ol>
+            <p className="mijninkomen-home__sub">{home.roadmapVoorbeeld}</p>
+            <Link href="/community/roadmap">
+              {home.roadmapLink} <span aria-hidden="true">→</span>
             </Link>
           </section>
         </div>

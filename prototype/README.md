@@ -10,6 +10,8 @@ Het is bedoeld als voorbeeld voor de echte bouw: de structuur, componenten en hu
 - **Sitemap** (welke pagina's er zijn en waarom): zie `sitemap.md`
 - **Werking per onderdeel** (doel, bron van de informatie, gedrag): zie `componenten.md`
 - **Toegankelijkheid** (hoe het werkt met toetsenbord en schermlezer, wat getest is, checklist voor de bouw): zie `toegankelijkheid.md`
+- **Waarom het ontwerp zo is** (de belangrijkste ontwerpkeuzes, met de onderbouwing uit Nielsen, WCAG en NLDS): zie `onderzoek/design-decisions.md`
+- **Controle op toegankelijkheid en NL Design System** (alle pagina's, december 2026): zie `onderzoek/wcag-nlds-evaluatie.md`
 
 Op dit moment staat **niveau 1** (informatief) erin, **versie 2.1**: Home, Ontwikkelingen, Meer weten, Initiatief melden en Contact, plus Inloggen en Toegang aanvragen.
 Versie 2 volgt het document "Paginastructuur website MijnInkomen – niveau 1" van Isabella; versie 2.1 verwerkt de feedback van de opdrachtgever.

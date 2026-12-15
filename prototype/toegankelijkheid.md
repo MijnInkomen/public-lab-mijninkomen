@@ -47,9 +47,19 @@ Daarom moet elke pagina een goede **volgorde**, duidelijke **koppen**, en **name
 | **Rondleiding en uitleg per pagina** | Een kaartje dat de pagina niet blokkeert. Bij elke stap gaat de focus naar de titel, zodat de uitleg wordt voorgelezen. "Stap 2 van 4" staat er in tekst. Stoppen met het kruisje ("Rondleiding stoppen") of Esc, met de vraag "Weet je het zeker?". |
 | **Agenda** | Bladeren, Dag/Week/Maand en elk overleg zijn knoppen met tekst. De maand staat als kop tussen de pijltjes en wordt voorgelezen als hij verandert. |
 | **Roadmap** | De tijdlijn heeft per ontwikkellijn een kop, en per periode een lijst met epics met een eigen naam (bijvoorbeeld "Inwoner centraal, T3 2026"). Zo leest een schermlezer hem als koppen en lijsten in plaats van als een tekening. De fase staat in woorden, niet alleen als icoon. |
-| **Kaart van Nederland** (niveau 1) | De kaart is een afbeelding met een korte beschrijving. Alle gegevens staan óók in de tabel ernaast: dat is de echte bron voor een schermlezer. Elke rol heeft een eigen kleur én vorm. |
+| **Kaart van Nederland** (niveau 1) | De kaart is een afbeelding met een korte beschrijving. Alle gegevens staan óók in de tabel ernaast: dat is de echte bron voor een schermlezer. Elke rol heeft een eigen kleur én vorm. De twaalf provincies zijn alleen achtergrond; de beschrijving noemt ze. De legenda toont alleen de rollen die op de kaart staan. |
+| **Organisatieschema** (niveau 1 en 2) | Gewone HTML met koppen en lijsten, geen plaatje. Een schermlezer leest het van boven naar beneden, in dezelfde volgorde als je het ziet. De lijntjes ertussen zijn versiering (`aria-hidden`). Inzoomen en grotere tekst werken gewoon. |
+| **Nu en straks** (homepage) | Een genummerde lijst (`ol`), dus een schermlezer hoort "1 van 3". De iconen en de stippellijn zijn versiering. Op een smal scherm staan de stappen onder elkaar. |
+| **Initiatief melden** (niveau 1) | Het plaatje en de iconen zijn versiering. "Zo gaat het verder" is een genummerde lijst en staat vóór het formulier, zodat je eerst weet wat er gebeurt. |
+| **Vragen en ideeën** (niveau 2) | Het formulier heeft labels, een * bij verplichte velden en een foutmelding bij het veld. Bij "Beantwoorden" is een antwoord verplicht, behalve bij "In behandeling". De status staat altijd in woorden. Na opslaan wordt een melding voorgelezen (`role="status"`). De knop "Beantwoorden" zegt voor een schermlezer ook over welke vraag het gaat. |
 | **"Bereid mijn overleg voor"** | Na klikken gaat de focus naar de kop "Je voorbereiding"; elk deel heeft een eigen kop en lijst. |
 | **Instellingen** (Account) | Tekstgrootte in 5 maten (87,5% tot 150%), meer contrast (donkerdere tekst en randen), en licht, donker of zoals op je computer. Geldt voor de hele site. Gewone keuzerondjes en vinkjes met een label, per groep een fieldset met een vraag. De donkere weergave is een voorbeeld; bij de echte bouw horen aparte donkere kleuren die je opnieuw op contrast controleert. |
+| Statuslabel van een regeling (december) | Kleur, icoon én woord, net als op de tijdlijn, dus nooit alleen kleur (WCAG 1.4.1). Het icoon is versiering (aria-hidden). |
+| Kiezen wat je ziet bij "Waar we nu aan werken" | Gewone keuzerondjes in een fieldset met een legend, dus met Tab en de pijltjes te bedienen. Hoeveel onderwerpen er staan, wordt voorgelezen (aria-live). |
+| Uitklapbare uitleg (Initiatieven, Besluitenlogboek) | Een gewoon `details`/`summary`-element: werkt met Enter en spatie, en de schermlezer zegt of hij open of dicht is. |
+| E-mailadressen bij contactpersonen | Een gewone `mailto`-link met het adres als tekst, dus een schermlezer leest het adres voor. Lange adressen breken af en lopen niet buiten de tabel. |
+| Tekening in de banner van de homepage | Versiering, dus een lege alt: een schermlezer slaat hem over. Er staat geen tekst in de tekening. Op een smal scherm staat hij onder de tekst. |
+| Overleg toevoegen | Velden met een zichtbaar label, verplichte velden met een * en `aria-required`. Een fout staat boven het veld en de focus gaat naar het eerste foute veld. Na opslaan gaat de focus terug naar de knop en wordt de melding voorgelezen. |
 
 ## Wat er is getest
 
@@ -58,6 +68,7 @@ Daarom moet elke pagina een goede **volgorde**, duidelijke **koppen**, en **name
 | Automatische controle van alle 31 pagina's | Een eigen controle in de browser op: afbeeldingen zonder alt, knoppen en links zonder naam, velden zonder label, dubbele id's, koppen die overslaan, het aantal H1's, tabindex groter dan 0, focusbare elementen in verborgen delen, en `aria-controls` dat nergens naar wijst | Eén soort fout gevonden en opgelost: knoppen wezen met `aria-controls` naar een paneel dat nog dicht was. Daarna: geen problemen |
 | Heuristische evaluatie (Nielsen) met WCAG-toets | Zie `onderzoek/heuristische-evaluatie.md` | 32 problemen, 30 opgelost, 2 bewust niet |
 | Contrast | Kleuren uit de huisstijl nagerekend | Alle tekst minstens 4,5 : 1 |
+| Controle van alle pagina's (15 december) | Koppen, alt-teksten, labels, namen, links, id's, contrast (2.885 stukjes tekst), klikvlakken en 400% zoom, op 35 pagina's plus de pagina's per project, gemeente en overleg. Zie `onderzoek/wcag-nlds-evaluatie.md` | 3 problemen gevonden en opgelost |
 | Toetsenbord en focus | Bij het bouwen van de rondleiding, Bij, Hulp, de woordenlijst en de voorbereiding gecontroleerd in de browser: waar de focus naartoe gaat, wat een schermlezer hoort (namen en `aria-expanded`), en of Esc sluit | Werkt zoals bedoeld. Een volledige test met een echte schermlezer is nog niet gedaan (zie hieronder) |
 
 ### Nog te doen (aanrader voor de bouw)

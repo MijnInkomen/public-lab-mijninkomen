@@ -5,6 +5,8 @@
  * Je komt hier via de naam van een gemeente (Rollen en contactpersonen, Status per regeling, Actielijst).
  * Adres: /community/steden/gemeente/<naam> (zie links.ts).
  */
+import { emailVan } from '../../content/contactgegevens';
+import { RegelingLabel } from '../../components/RegelingLabel/RegelingLabel';
 import { Heading } from '@nl-design-system-candidate/heading-react/css';
 import { Link } from '@nl-design-system-candidate/link-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
@@ -47,7 +49,7 @@ export function GemeentePagina({ gemeente }: { gemeente: Gemeente }) {
                     <strong>{r}</strong>
                     <span className="mijninkomen-tabel__klein">{regelingUitleg[r]}</span>
                   </span>
-                  <Badge soort="status">{statussen[i]}</Badge>
+                  <RegelingLabel status={statussen[i]} />
                 </li>
               ))}
             </ul>
@@ -117,6 +119,7 @@ export function GemeentePagina({ gemeente }: { gemeente: Gemeente }) {
                   <li key={m.naam}>
                     <strong>{m.naam}</strong>
                     <span className="mijninkomen-tabel__klein">{m.rol}</span>
+                    {emailVan[m.naam] && <a className="mijninkomen-tabel__klein" href={`mailto:${emailVan[m.naam]}`}>{emailVan[m.naam]}</a>}
                   </li>
                 ))}
               </ul>

@@ -21,6 +21,22 @@ export const communityMenu = {
   items: [
     { label: 'Home', href: '/community' },
     {
+      // Survey december (José): de roadmap staat bovenaan, daarna pas de vergaderondersteuning.
+      // Zoals in het document. De backlog staat er op het niveau van epics en features;
+      // de user stories blijven in Jira en GitHub (feedback Vincent).
+      label: 'Roadmap & backlog',
+      href: '/community/roadmap',
+      sub: [
+        { label: 'Tijdlijn', href: '/community/roadmap' },
+        { label: 'Backlog', href: '/community/roadmap/backlog' },
+        // Survey december (Selmar): vragen en ideeën bij de roadmap, met een vaste statusflow
+        { label: 'Vragen en ideeën', href: '/community/roadmap/vragen' },
+        // Feedback Hans Eggels (december): waar GBI aan werkt, en waar je dat volgt
+        { label: 'GBI-standaarden', href: '/community/roadmap/gbi' },
+        { label: 'Koppeling met Jira en GitHub', href: '/community/roadmap/koppeling' },
+      ],
+    },
+    {
       label: 'Vergaderondersteuning',
       href: '/community/vergaderingen',
       sub: [
@@ -36,17 +52,6 @@ export const communityMenu = {
         { label: 'Rollen en contactpersonen', href: '/community/steden' },
         { label: 'Status per regeling', href: '/community/steden/regelingen' },
         { label: 'Voorwaarden voor deelname', href: '/community/steden/voorwaarden' },
-      ],
-    },
-    {
-      // Zoals in het document. De backlog staat er op het niveau van epics en features;
-      // de user stories blijven in Jira en GitHub (feedback Vincent).
-      label: 'Roadmap & backlog',
-      href: '/community/roadmap',
-      sub: [
-        { label: 'Tijdlijn', href: '/community/roadmap' },
-        { label: 'Backlog', href: '/community/roadmap/backlog' },
-        { label: 'Koppeling met Jira en GitHub', href: '/community/roadmap/koppeling' },
       ],
     },
     {
@@ -273,12 +278,17 @@ export const home = {
   actiesLink: 'Alle acties',
   besluitenTitel: 'Laatste besluiten',
   besluitenLink: 'Naar het besluitenlogboek',
+  // Survey december: 4 van de 7 willen op Home zien wat er verandert in de roadmap
+  roadmapTitel: 'Veranderd in de roadmap',
+  roadmapLink: 'Naar de Tijdlijn',
+  roadmapVoorbeeld: 'Voorbeeld: straks komt dit uit Jira en GitHub.',
 };
 
 export const highlights = [
   { datum: '2026-10-30', titel: 'Sprint 3 opgeleverd', tekst: 'De nieuwe statuspagina voor inwoners staat klaar om te testen.' },
-  { datum: '2026-10-15', titel: 'Enschede en Lelystad treden toe', tekst: 'De stuurgroep heeft besloten dat beide gemeenten mogen toetreden.' },
-  { datum: '2026-10-01', titel: 'ALO live in Utrecht', tekst: 'Inwoners van Utrecht vragen algemene bijstand nu aan via MijnInkomen.' },
+  // Check december: gelijkgetrokken met het Jaarplan 2027 (Amsterdam in de stuurgroep sinds augustus, Utrecht live sinds juni)
+  { datum: '2026-08-28', titel: 'Amsterdam in de stuurgroep', tekst: 'Amsterdam financiert mee en zit nu in de stuurgroep. Het doel is medio 2027 live met ALO.' },
+  { datum: '2026-06-01', titel: 'ALO live in Utrecht', tekst: 'Inwoners van Utrecht vragen algemene bijstand nu aan via MijnInkomen.' },
 ];
 
 // ── 2. VERGADERINGEN ──
@@ -289,7 +299,9 @@ export const vergaderingen = {
   titel: 'Vergaderondersteuning',
   tekst: 'De vaste overleggen met hun agenda, alle besluiten en de openstaande acties op één plek.',
   agendaTitel: "Agenda's",
-  agendaTekst: 'De vaste overleggen en wat er op de agenda staat. Klik op een overleg voor meer informatie.',
+  // Survey december (José): hier alleen de activiteiten van de community
+  agendaTekst: 'De overleggen van de MijnInkomen-community en wat er op de agenda staat. Klik op een overleg voor meer informatie.',
+  agendaGebruikers: 'Werk je met MijnInkomen in je gemeente? Releasenotes, uitleg en hulp bij het invoeren staan op een aparte website voor gebruikers. De link volgt.',
   besluitenTitel: 'Besluitenlogboek',
   // Feedback 25 november: je kunt hier ook zelf een besluit toevoegen
   besluitenTekst: 'Alle besluiten uit de overleggen op één plek. Zo hoef je niet te zoeken in losse notulen.',
@@ -373,11 +385,33 @@ export type OverlegMoment = { datum: string; overleg: (typeof overleggen)[number
 const naarIso = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
+// ── Losse overleggen (survey december, Vincent: "Kan ik ook een overleg toevoegen, bijvoorbeeld een refinement?") ──
+// Alleen in het prototype: een eenmalig overleg dat iemand zelf in de agenda zet. Na verversen is het weg.
+export const losseOverleggen: OverlegMoment[] = [];
+let losVolgnummer = 1;
+export function voegOverlegToe(o: { naam: string; datum: string; tijd: string; waar: string; wie: string; waarover: string }) {
+  losseOverleggen.push({
+    datum: o.datum,
+    overleg: {
+      id: `los-${losVolgnummer++}`,
+      naam: o.naam as Overleg,
+      kort: o.naam,
+      wie: o.wie,
+      hoeVaak: 'Eenmalig',
+      tijd: o.tijd,
+      waar: o.waar,
+      herhaling: { soort: 'nde-weekdag', n: 1, weekdag: 1, maanden: [] },
+      agenda: o.waarover ? [o.waarover] : ['De agenda volgt'],
+    },
+  });
+}
+export const isLosOverleg = (id: string) => id.startsWith('los-');
+
 /** Alle overlegmomenten van datum `van` tot en met `tot` (beide 'JJJJ-MM-DD'), op datum gesorteerd */
 export function overlegMomenten(van: string, tot: string): OverlegMoment[] {
   const begin = new Date(`${van}T12:00:00`);
   const eind = new Date(`${tot}T12:00:00`);
-  const momenten: OverlegMoment[] = [];
+  const momenten: OverlegMoment[] = losseOverleggen.filter((m) => m.datum >= van && m.datum <= tot);
   for (const overleg of overleggen) {
     const h = overleg.herhaling;
     if (h.soort === 'om-de-twee-weken') {
@@ -418,12 +452,12 @@ export const besluiten: { datum: string; besluit: string; overleg: Overleg; geme
   // Uit het voorbeeldverslag van 12 november (zie pages/community/verslagen.ts)
   { datum: '2026-11-12', besluit: 'De jaarplanning voor 2027 wordt in januari vastgesteld.', overleg: 'Stuurgroepoverleg', gemeenten: 'Alle', status: 'Besloten' },
   { datum: '2026-11-12', besluit: 'Nieuwe initiatieven worden voortaan elk kwartaal beoordeeld.', overleg: 'Stuurgroepoverleg', gemeenten: 'Alle', status: 'In uitvoering' },
-  { datum: '2026-10-15', besluit: 'Enschede en Lelystad mogen toetreden tot MijnInkomen.', overleg: 'Stuurgroepoverleg', gemeenten: ['Enschede', 'Lelystad'], status: 'Besloten' },
+  { datum: '2026-10-15', besluit: 'Enschede en Lelystad krijgen een kennismakingsgesprek over deelname.', overleg: 'Stuurgroepoverleg', gemeenten: ['Enschede', 'Lelystad'], status: 'In uitvoering' },
   { datum: '2026-10-15', besluit: 'Het basisproces bijzondere bijstand wordt de standaard voor alle gemeenten.', overleg: 'Stuurgroepoverleg', gemeenten: 'Alle', status: 'In uitvoering' },
-  { datum: '2026-10-08', besluit: 'Epics en user stories worden voortaan bijgehouden in GitHub, niet meer in Jira.', overleg: 'Product Owner-overleg', gemeenten: 'Alle', status: 'In uitvoering' },
+  { datum: '2026-10-08', besluit: 'Epics en features houden we bij in Jira; de code en de wijzigingen staan in GitHub.', overleg: 'Product Owner-overleg', gemeenten: 'Alle', status: 'In uitvoering' },
   { datum: '2026-09-24', besluit: 'De bijdrage per gemeente voor 2027 is vastgesteld.', overleg: 'Stuurgroepoverleg', gemeenten: 'Alle', status: 'Besloten' },
-  { datum: '2026-09-17', besluit: 'ALO gaat op 1 oktober live in Utrecht.', overleg: 'Product Owner-overleg', gemeenten: ['Utrecht'], status: 'Uitgevoerd' },
   { datum: '2026-09-03', besluit: 'De proef met één aanvraagformulier voor meerdere regelingen schuift op naar 2027.', overleg: 'Community-sessie', gemeenten: ['Den Haag', 'Utrecht'], status: 'Uitgesteld' },
+  { datum: '2026-05-14', besluit: 'ALO gaat op 1 juni live in Utrecht.', overleg: 'Product Owner-overleg', gemeenten: ['Utrecht'], status: 'Uitgevoerd' },
 ];
 
 export type ActieStatus = 'Open' | 'In behandeling' | 'Afgerond';
@@ -438,6 +472,8 @@ export const acties: {
   opmerking?: string;
   /** Uit welk overleg de actie komt (feedback 25 november: acties horen bij het verslag) */
   overleg?: Overleg;
+  /** Bij welk besluit de actie hoort (survey december: "actie bijzetten, ook bij besluiten") */
+  besluit?: string;
   gemeente: Gemeente | 'Alle';
   soort: 'Landelijk' | 'Lokaal';
   streefdatum: string;
@@ -446,7 +482,7 @@ export const acties: {
   // Voorbeeld voor "Bereid mijn overleg voor": een actie van Sanne uit het PO-overleg van 1 december
   { actie: 'Testscenario’s voor de statuspagina delen met team analyse', eigenaar: 'Sanne de Vries', eigenaarId: 'po', overleg: 'Product Owner-overleg', gemeente: 'Utrecht', soort: 'Lokaal', streefdatum: '2026-12-14', status: 'In behandeling' },
   // Uit het voorbeeldverslag van 12 november (zie pages/community/verslagen.ts)
-  { actie: 'Concept-jaarplanning 2027 delen met de stuurgroep', eigenaar: 'Programmateam', overleg: 'Stuurgroepoverleg', gemeente: 'Alle', soort: 'Landelijk', streefdatum: '2026-12-18', status: 'In behandeling' },
+  { actie: 'Concept-jaarplanning 2027 delen met de stuurgroep', eigenaar: 'Programmateam', overleg: 'Stuurgroepoverleg', besluit: 'De jaarplanning voor 2027 wordt in januari vastgesteld.', gemeente: 'Alle', soort: 'Landelijk', streefdatum: '2026-12-18', status: 'In behandeling' },
   { actie: 'Initiatieven van het afgelopen kwartaal klaarzetten voor beoordeling', eigenaar: 'Programmateam', overleg: 'Stuurgroepoverleg', gemeente: 'Alle', soort: 'Landelijk', streefdatum: '2027-01-08', status: 'Open' },
   { actie: 'Feedback geven op het basisproces bijzondere bijstand', eigenaar: 'Sanne de Vries', eigenaarId: 'po', gemeente: 'Utrecht', soort: 'Lokaal', streefdatum: '2026-11-10', status: 'Open' },
   { actie: 'Export van de Jira-epics omzetten naar CSV voor GitHub', eigenaar: 'Programmateam', gemeente: 'Alle', soort: 'Landelijk', streefdatum: '2026-11-14', status: 'In behandeling' },
@@ -466,16 +502,20 @@ export const steden = {
   rollenTitel: 'Rollen en contactpersonen',
   rollenTekst: 'Welke gemeenten meedoen, in welke rol, en bij wie je terechtkunt.',
   gemeentenTitel: 'Deelnemende gemeenten',
+  // Survey december (José): de governance als plaatje
+  organisatieTitel: 'Zo is de samenwerking georganiseerd',
   mensenTitel: 'Wie is wie',
   mensenTekst: 'De mensen die meedoen of meedenken in de samenwerking, per gemeente en daarbuiten.',
   leveranciersTitel: 'Leveranciers',
   leveranciersTekst: 'Deze bedrijven leveren de software waar MijnInkomen op draait. Je ziet ze ook terug in de roadmap.',
   // Feedback 25 november: hoe werk je dit overzicht bij?
   bijwerkenTekst: 'Je eigen gegevens wijzig je zelf bij Account. De rol van een gemeente verandert alleen na een besluit van de stuurgroep.',
-  privacy: 'In het prototype staan geen e-mailadressen of telefoonnummers. In de echte omgeving zie je hier hoe je iemand bereikt.',
+  privacy: 'De e-mailadressen staan er met toestemming van de mensen zelf (survey december) en van de opdrachtgever.',
+  ookBetrokken: 'Ook betrokken',
   // Document Fares Kamel (Public Lab): Aanvaardvoorwaarden deelname MijnInkomen (concept)
   voorwaardenTitel: 'Voorwaarden voor deelname',
-  voorwaardenTekst: 'Hier zie je wat deelname aan MijnInkomen vraagt en oplevert, en welke stappen een gemeente zet om mee te doen. Zo weet je vooraf waar je aan begint.',
+  // Survey december (José en Selmar): minder dwingend, en voorlopig houden op de zeven stappen
+  voorwaardenTekst: 'Meedoen is maatwerk. Voorlopig werken we met zeven stappen. De rest is een eerste opzet: we willen ook flexibel blijven.',
   // Feedback Vincent: de status van elke regeling per gemeente
   regelingenTitel: 'Status per regeling',
   regelingenTekst: 'Hier zie je per gemeente hoe ver elke regeling is. Zo zie je welke gemeente al ervaring heeft, en aan wie je iets kunt vragen.',
@@ -486,20 +526,21 @@ export const steden = {
 // Rollen van gemeenten volgen het document "Aanvaardvoorwaarden deelname MijnInkomen"
 // (Fares Kamel) en de Governance MijnInkomen (Selmar van Egmond).
 // Privacy: in het prototype staan geen e-mailadressen of telefoonnummers van echte mensen.
-export type Deelname = 'Meefinancierende stad' | 'Stapt in' | 'Communitylid' | 'In aantocht';
+// Survey december (Selmar en José): stuurgroep = de G3 plus één vertegenwoordiger van de kleinere gemeenten
+export type Deelname = 'Meefinancierende stad' | 'Gebruikende gemeente' | 'Kandidaat-lid' | 'In aantocht';
 
 export const deelnameUitleg: Record<Deelname, string> = {
-  'Meefinancierende stad': 'Financiert de ontwikkeling mee en zit in de stuurgroep. Beslist over roadmap, budget en planning.',
-  'Stapt in': 'Gaat meefinancieren en schuift aan in de stuurgroep, het programmateam en de teams.',
-  Communitylid: 'Gebruikt MijnInkomen of bereidt aansluiting voor, en denkt mee via de community.',
+  'Meefinancierende stad': 'Financiert de ontwikkeling mee en zit in de stuurgroep (Den Haag, Utrecht en Amsterdam). Beslist over roadmap, budget en planning.',
+  'Gebruikende gemeente': 'Gebruikt MijnInkomen en betaalt mee, maar zit niet zelf in de stuurgroep.',
+  'Kandidaat-lid': 'Wil MijnInkomen gaan gebruiken en draagt er al aan bij, bijvoorbeeld met een pilot.',
   'In aantocht': 'Oriënteert zich op deelname. Nog geen afspraken.',
 };
 
 export const deelnemers: { gemeente: Gemeente; rol: Deelname; wat: string; teBevestigen?: boolean }[] = [
-  { gemeente: 'Den Haag', rol: 'Meefinancierende stad', wat: 'Gebruikt MijnInkomen voor ALO, Bbz, bijzondere bijstand en de Stadspas.' },
-  { gemeente: 'Utrecht', rol: 'Meefinancierende stad', wat: 'Gebruikt MijnInkomen voor ALO. Bijzondere bijstand, Bbz en de U-pas worden onderzocht.' },
-  { gemeente: 'Amsterdam', rol: 'Stapt in', wat: 'Stapt in op het huidige ontwikkelteam. Onderzoekt samen met de anderen bijzondere bijstand (BB Pro).' },
-  { gemeente: "'s-Hertogenbosch", rol: 'Communitylid', wat: 'Doet een pilot met MijnInkomen voor ALO.' },
+  { gemeente: 'Den Haag', rol: 'Meefinancierende stad', wat: 'Gebruikt MijnInkomen voor ALO, Bbz en de Stadspas. Bijzondere bijstand wordt gebouwd.' },
+  { gemeente: 'Utrecht', rol: 'Meefinancierende stad', wat: 'Live met ALO sinds juni 2026. Bijzondere bijstand, Bbz en de U-pas worden onderzocht.' },
+  { gemeente: 'Amsterdam', rol: 'Meefinancierende stad', wat: 'Financiert mee en zit sinds augustus 2026 in de stuurgroep. Wil medio 2027 live met ALO.' },
+  { gemeente: "'s-Hertogenbosch", rol: 'Kandidaat-lid', wat: 'Doet een GBI-pilot voor ALO met een koppeling op CiVision, ook voor andere kleinere gemeenten.' },
   { gemeente: 'Enschede', rol: 'In aantocht', wat: 'Oriënteert zich, samen met Dimpact (PodiumD).', teBevestigen: true },
   { gemeente: 'Lelystad', rol: 'In aantocht', wat: 'Oriënteert zich op deelname.', teBevestigen: true },
 ];
@@ -509,7 +550,7 @@ export type Stakeholder = { naam: string; rol: string; organisatie: string; geme
 export const stakeholders: Stakeholder[] = [
   { naam: 'Selmar van Egmond', rol: 'Product owner en programmamanager landelijke samenwerking MijnInkomen', organisatie: 'Gemeente Den Haag', gemeente: 'Den Haag', groep: 'gemeente' },
   { naam: 'José Korwa', rol: 'Product owner MijnInkomen', organisatie: 'Gemeente Utrecht', gemeente: 'Utrecht', groep: 'gemeente' },
-  { naam: 'Hans Eggels', rol: 'Adviseur inkomen', organisatie: 'Gemeente Amsterdam', gemeente: 'Amsterdam', groep: 'gemeente' },
+  { naam: 'Hans Eggels', rol: 'Informatiearchitect', organisatie: 'Gemeente Amsterdam', gemeente: 'Amsterdam', groep: 'gemeente' },
   { naam: 'Carl van der Pol', rol: 'Projectmanager pilot MijnInkomen (ALO)', organisatie: "Gemeente 's-Hertogenbosch", gemeente: "'s-Hertogenbosch", groep: 'gemeente' },
   { naam: 'Denise Fresen-van den Brink', rol: 'Programmamanager dienstverlening (PodiumD)', organisatie: 'Gemeente Enschede', gemeente: 'Enschede', groep: 'gemeente' },
   { naam: 'Gert van Norel', rol: 'Adviseur inkomen', organisatie: 'Gemeente Enschede', gemeente: 'Enschede', groep: 'gemeente' },
@@ -549,9 +590,9 @@ export const regelingUitleg: Record<(typeof regelingen)[number], string> = {
 
 /** Per gemeente de status van elke regeling (in dezelfde volgorde als `regelingen`) */
 export const regelingenPerGemeente: Record<Gemeente, RegelingStatus[]> = {
-  'Den Haag': ['In gebruik', 'In gebruik', 'In gebruik', 'In gebruik'],
+  'Den Haag': ['In gebruik', 'In gebruik', 'In gebruik', 'In ontwikkeling'],
   Utrecht: ['In gebruik', 'In onderzoek', 'In onderzoek', 'In onderzoek'],
-  Amsterdam: ['Niet in gebruik', 'Niet in gebruik', 'Niet in gebruik', 'In onderzoek'],
+  Amsterdam: ['In ontwikkeling', 'Niet in gebruik', 'Niet in gebruik', 'In onderzoek'],
   "'s-Hertogenbosch": ['In ontwikkeling', 'Niet in gebruik', 'Niet in gebruik', 'Niet in gebruik'],
   Enschede: ['Niet in gebruik', 'Niet in gebruik', 'Niet in gebruik', 'Niet in gebruik'],
   Lelystad: ['Niet in gebruik', 'Niet in gebruik', 'Niet in gebruik', 'Niet in gebruik'],
@@ -588,14 +629,15 @@ export const roadmapHoofdlijnen = {
   doelenTekst: 'Dit willen we als MijnInkomen in 2027 bereiken. Elk thema hieronder draagt bij aan deze doelen.',
   themasTitel: "Thema's",
   themasTekst: 'De ontwikkellijnen uit de roadmap, samengevat in vijf thema\'s. Onder de thema\'s zie je alle epics per ontwikkellijn.',
-  voorstel: 'Voorstel: nog te bevestigen met de jaarplanning',
+  bron: "De doelen komen uit het Jaarplan MijnInkomen 2027 (versie 1.0, 10 december 2026). De indeling in thema's is een voorstel.",
 };
 
+// Bron: Jaarplan MijnInkomen 2027 (versie 1.0, 10 december 2026). Survey december (José): de tijdlijn koppelen aan de jaardoelen.
 export const jaardoelen: { doel: string; uitleg: string; icoon: string }[] = [
-  { doel: 'MijnInkomen 1.0 is klaar', icoon: 'vlag', uitleg: 'Alle deelnemende gemeenten werken met dezelfde basisversie.' },
-  { doel: 'Meer regelingen via MijnInkomen', icoon: 'stapel', uitleg: 'Inwoners vragen meer regelingen aan op één plek, zoals bijzondere bijstand en Bbz.' },
-  { doel: 'Nieuwe gemeenten sluiten aan', icoon: 'mensen', uitleg: 'Gemeenten die zich oriënteren, kunnen makkelijk instappen.' },
-  { doel: 'Inwoners houden overzicht', icoon: 'oog', uitleg: 'Inwoners zien wat ze hebben aangevraagd en wat de stand van zaken is.' },
+  { doel: 'ALO: 90% minder administratief werk', icoon: 'vlag', uitleg: "De consulent hoeft een aanvraag niet meer over te typen in Socrates. ALO wordt ook geschikt voor kleinere gemeenten, met een pilot in 's-Hertogenbosch." },
+  { doel: 'Bijzondere bijstand: 70% minder administratief werk', icoon: 'stapel', uitleg: 'Bijzondere bijstand aanvragen via MijnInkomen gaat live, en sluit aan op Socrates.' },
+  { doel: 'Wijzigingen doorgeven in MijnInkomen', icoon: 'pijl', uitleg: 'Een eerste stap: wijzigingen voor bijzondere bijstand afhandelen in MijnInkomen.' },
+  { doel: 'Vijf generieke doelen', icoon: 'blokken', uitleg: 'Een pilot met AI voor bewijsstukken, wettelijke wijzigingen, een losse regelservice, Stadspas en Bbz in de bouwblokken, en herbruikbare formulieren.' },
 ];
 
 export const themas: { thema: string; uitleg: string; icoon: string; lijnen: string[] }[] = [
@@ -657,11 +699,12 @@ export type Beoordeling = 'Ingediend' | 'In beoordeling' | 'Naar de roadmap' | '
 // fase: hoe ver een initiatief op de roadmap is (review 9 december: 'van idee tot inwoner').
 // Alleen bij status "Naar de roadmap": "In ontwikkeling" of "Live" (bij inwoners in gebruik).
 export type IdeeFase = 'In ontwikkeling' | 'Live';
-export const ingediend: { naam: string; door: string; indiener: string; datum: string; bijgewerkt: string; status: Beoordeling; fase?: IdeeFase; toelichting?: string; afwijzing?: { van: string; datum: string; tekst: string[] } }[] = [
-  { naam: 'Herinnering als een aanvraag bijna verloopt', door: 'Gemeente Utrecht', indiener: 'Sanne de Vries', datum: '2026-11-02', bijgewerkt: '2026-11-16', status: 'In beoordeling' },
-  { naam: 'Chatbot voor vragen over bijzondere bijstand', door: 'Gemeente Enschede', indiener: 'Lotte Meijer', datum: '2026-10-20', bijgewerkt: '2026-11-03', status: 'In beoordeling' },
+// Survey december: laten zien wie een initiatief oppakt (opgepaktDoor), en één voorbeeld helemaal uitgewerkt (voorbeeld)
+export const ingediend: { naam: string; door: string; indiener: string; datum: string; bijgewerkt: string; status: Beoordeling; fase?: IdeeFase; toelichting?: string; opgepaktDoor?: string; voorbeeld?: boolean; afwijzing?: { van: string; datum: string; tekst: string[] } }[] = [
+  { naam: 'Herinnering als een aanvraag bijna verloopt', door: 'Gemeente Utrecht', indiener: 'Sanne de Vries', datum: '2026-11-02', bijgewerkt: '2026-11-16', status: 'In beoordeling', opgepaktDoor: 'Mark Visser (programmateam)', voorbeeld: true },
+  { naam: 'Chatbot voor vragen over bijzondere bijstand', door: 'Gemeente Enschede', indiener: 'Lotte Meijer', datum: '2026-10-20', bijgewerkt: '2026-11-03', status: 'In beoordeling', opgepaktDoor: 'Mark Visser (programmateam)' },
   { naam: 'Koppeling met schuldhulpverlening', door: 'Stichting Schuldhulp (voorbeeld)', indiener: 'Stichting Schuldhulp', datum: '2026-10-05', bijgewerkt: '2026-10-05', status: 'Ingediend' },
-  { naam: 'Inkomen automatisch ophalen bij een aanvraag', door: 'Gemeente Utrecht', indiener: 'Sanne de Vries', datum: '2026-09-12', bijgewerkt: '2026-10-28', status: 'Naar de roadmap', fase: 'In ontwikkeling' },
+  { naam: 'Inkomen automatisch ophalen bij een aanvraag', door: 'Gemeente Utrecht', indiener: 'Sanne de Vries', datum: '2026-09-12', bijgewerkt: '2026-10-28', status: 'Naar de roadmap', fase: 'In ontwikkeling', opgepaktDoor: 'Ontwikkelteam MijnInkomen' },
   { naam: 'Status van je aanvraag zien in MijnInkomen', door: 'Gemeente Den Haag', indiener: 'Programmateam', datum: '2026-03-10', bijgewerkt: '2026-10-30', status: 'Naar de roadmap', fase: 'Live' },
   { naam: 'Eigen app voor de Stadspas', door: 'Leverancier (voorbeeld)', indiener: 'Leverancier', datum: '2026-08-30', bijgewerkt: '2026-09-24', status: 'Afgewezen',
     toelichting: 'Kan al met de bestaande Stadspas in MijnInkomen.',
@@ -692,3 +735,110 @@ export const criteria = [
   'Het is haalbaar in tijd en geld.',
   'Het is veilig en gaat goed om met privacy.',
 ];
+
+/** Recente wijzigingen in de roadmap, voor Home (voorbeeld; bij de echte bouw uit Jira en GitHub) */
+export const roadmapWijzigingen: { datum: string; epic: string; wat: string }[] = [
+  { datum: '2026-12-08', epic: 'Scanstraat aansluiten op GZAC', wat: 'Van Ontwerp naar Realisatie' },
+  { datum: '2026-12-03', epic: 'Printstraat geschikt maken voor SZW', wat: 'Verschoven naar 2027' },
+  { datum: '2026-11-28', epic: 'Geharmoniseerd aanvraagformulier bijzondere bijstand', wat: 'Nieuw op de roadmap' },
+];
+
+/**
+ * Eén initiatief helemaal uitgewerkt, als voorbeeld (survey december: "werk er één fictief uit en maak het
+ * klikbaar, met een banner dat het voorbeelddata is"). Dezelfde vragen als in het formulier Initiatief melden.
+ */
+export const initiatiefVoorbeeld = {
+  slug: 'herinnering-aanvraag',
+  naam: 'Herinnering als een aanvraag bijna verloopt',
+  banner: 'Voorbeelddata: dit initiatief is verzonnen om te laten zien hoe het werkt.',
+  gegevens: [
+    { vraag: 'Wat voor initiatief is het?', antwoord: 'Een nieuwe functie in MijnInkomen' },
+    { vraag: 'Wat is het initiatief?', antwoord: 'Inwoners krijgen een bericht als hun aanvraag bijna verloopt, bijvoorbeeld omdat er nog een bewijsstuk ontbreekt. Zo hoeven ze niet opnieuw te beginnen, en hoeven consulenten minder na te bellen.' },
+    { vraag: 'Voor wie is het?', antwoord: 'Inwoners die een aanvraag doen, en consulenten die aanvragen afhandelen' },
+    { vraag: 'Hoe ver is het initiatief nu?', antwoord: 'Het is nog een idee' },
+    { vraag: 'Ingediend door', antwoord: 'Sanne de Vries, Gemeente Utrecht' },
+    { vraag: 'Opgepakt door', antwoord: 'Mark Visser (programmateam)' },
+    { vraag: 'Hoort bij', antwoord: 'Ontwikkellijn "Inwoner centraal": de status van je aanvraag zien' },
+  ],
+  geschiedenis: [
+    { datum: '2026-11-02', wat: 'Ingediend door Sanne de Vries' },
+    { datum: '2026-11-05', wat: 'Opgepakt door Mark Visser van het programmateam' },
+    { datum: '2026-11-12', wat: 'Besproken in het stuurgroepoverleg: past bij de ontwikkellijn Inwoner centraal' },
+    { datum: '2026-11-16', wat: 'In beoordeling: de product owners kijken hoeveel werk het is' },
+  ],
+  volgende: 'Het initiatief komt op de agenda van het PO-overleg. Daarna hoort Sanne of het op de roadmap komt.',
+};
+
+
+// ── Roadmap & backlog › Vragen en ideeën (survey december, Selmar) ──
+export const vragenPagina = {
+  titel: 'Vragen en ideeën',
+  tekst: 'Stel een vraag of draag een idee aan bij de roadmap. Het programmateam beantwoordt elke vraag, zodat je altijd weet wat ermee gebeurt.',
+  stroom: ['Je stuurt een vraag of idee in', 'Het programmateam bekijkt het', 'Je krijgt een antwoord: beantwoord, afgewezen of opgenomen in de roadmap'],
+  agendapunt: 'Nieuwe vragen en ideeën zijn een vast agendapunt in de community-vergadering.',
+  formulierTitel: 'Vraag of idee insturen',
+  versturen: 'Insturen',
+  wieAntwoordt: 'Alleen het programmateam beantwoordt vragen en zet de status. In het prototype kun je het zelf uitproberen.',
+  epicLink: 'Vraag of idee bij deze epic',
+};
+
+// ── Home › Wat MijnInkomen al kan (survey december, José) ──
+export const homeAlKan = {
+  titel: 'Wat MijnInkomen al kan',
+  link: 'Alles wat MijnInkomen al kan',
+};
+
+// ── Home › Meedoen (survey december, Gert; must have volgens Vincent, 15 december) ──
+export const homeMeedoen = {
+  titel: 'Meedoen met MijnInkomen',
+  tekst: 'Wat vraagt meedoen van een gemeente, en wat levert het op?',
+  knop: 'Voorwaarden voor deelname',
+};
+
+// ── Roadmap & backlog › GBI-standaarden (feedback Hans Eggels, 15 december) ──
+// Waar GBI aan werkt en waar je het kunt volgen. De GitHub-links van Hans nog invullen bij `href`.
+export const gbiPagina = {
+  titel: 'GBI-standaarden',
+  tekst: 'MijnInkomen bouwt op de ontwerpen van GBI. Hier zie je waar GBI aan werkt, en waar je het kunt volgen.',
+  ontologieTitel: 'De ontologie van Inkomen',
+  ontologieTekst: 'De ontologie legt vast welke woorden en gegevens gemeenten gebruiken rond inkomen. Zo bedoelt iedereen hetzelfde, en kunnen systemen met elkaar praten.',
+  ontologie: [
+    { label: 'De ontologie van Inkomen (officiële versie)', href: 'https://vng-realisatie.github.io/Ontologie-Inkomen/' },
+    { label: 'De werkversie, beter doorzoekbaar', href: 'https://vngr-gbi.gitlab.io/ontologie-inkomen-werkversie/' },
+  ],
+  volgenTitel: 'Wijzigingen volgen',
+  volgenTekst: 'Over aanpassingen wordt gepraat op GitHub. Daar kun je meelezen en meepraten.',
+  volgen: [
+    { titel: 'De ontologie', uitleg: 'Algemene wijzigingen in de woorden en gegevens.', href: 'https://github.com/vng-gbi/gbi-ontologie/issues' },
+    { titel: 'Koppelvlak Aanvragen', uitleg: 'Hoe een aanvraag van de inwoner binnenkomt.', href: 'https://github.com/vng-gbi/Levensonderhoud-aanvraag/issues' },
+    { titel: 'Koppelvlak Behandelen', uitleg: 'Hoe de consulent de aanvraag beoordeelt.', href: 'https://github.com/vng-gbi/Levensonderhoud-behandelen/issues' },
+    { titel: 'Koppelvlak Beslissen', uitleg: 'Hoe het besluit en de beschikking tot stand komen.', href: 'https://github.com/vng-gbi/Levensonderhoud-beslissen/issues' },
+  ],
+  linkVolgt: 'Link volgt',
+  mijnInkomenTitel: 'Wat betekent dit voor MijnInkomen?',
+  mijnInkomenTekst: "Een jaardoel voor 2027 is ALO geschikt maken voor kleinere gemeenten, met een aansluiting op het koppelvlak Beslissen. Dat gebeurt in de GBI-pilot met 's-Hertogenbosch.",
+  bron: 'Bron: Hans Eggels, informatiearchitect Inkomen / GBI (december 2026), en het Jaarplan MijnInkomen 2027.',
+};
+
+// ── Initiatieven › waarom los van de backlog? (survey december, Paul; should have, voorbeeldtekst) ──
+export const initiatievenBacklog = {
+  vraag: 'Waarom staan initiatieven niet in de backlog?',
+  tekst: [
+    'Een initiatief is een idee dat nog wordt bekeken. Het programmateam beoordeelt het, samen met de community.',
+    'Zegt de stuurgroep ja, dan wordt het een epic op de roadmap. Pas dan komt het in de backlog in Jira, waar het team het bouwt.',
+    'Zo blijft de backlog alleen voor werk waarover al is besloten, en zie je hier alles wat nog in beoordeling is.',
+  ],
+};
+
+// ── Besluitenlogboek › afspraken (survey december, Hans en Paul; voorbeeldtekst) ──
+// MijnInkomen maakt de echte afspraken. Het handboek legt uit waar je deze tekst aanpast.
+export const besluitenAfspraken = {
+  vraag: 'Afspraken over dit logboek',
+  items: [
+    'Wat komt erin: besluiten uit de stuurgroep, het PO-overleg en de community-vergadering.',
+    'Wat niet: werkafspraken binnen één team, en besluiten die alleen voor één gemeente gelden.',
+    'Wie houdt het bij: de notulist van het overleg zet het besluit erin, binnen een week na het overleg.',
+    'Wie mag het wijzigen: alleen het programmateam.',
+  ],
+  noot: 'Dit zijn voorbeeldafspraken. MijnInkomen maakt de echte afspraken; in het handboek staat hoe je ze hier aanpast.',
+};

@@ -7,6 +7,7 @@
 import { Heading } from '@nl-design-system-candidate/heading-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 import type { ReactNode } from 'react';
+import { KnopLink } from '../../components/KnopLink/KnopLink';
 import { Kruimelpad } from '../../components/Kruimelpad/Kruimelpad';
 import { ZijmenuPagina } from '../../components/Zijmenu/Zijmenu';
 import { useHuidigPad } from '../../navigatie';
@@ -39,6 +40,14 @@ export function MeerWetenPagina({ titel, tekst, children }: { titel: ReactNode; 
       <Heading level={1}>{titel}</Heading>
       <Paragraph purpose="lead">{tekst}</Paragraph>
       {children}
+      {/* Survey december: contact opnemen prominenter, met een knop */}
+      <aside className="mijninkomen-contactblok" aria-labelledby="mw-contact">
+        <div>
+          <h2 id="mw-contact">Nog vragen?</h2>
+          <p>Wil je meer weten over MijnInkomen of de samenwerking? Neem contact op met het programmateam.</p>
+        </div>
+        <KnopLink href="/contact">Neem contact op</KnopLink>
+      </aside>
     </ZijmenuPagina>
   );
 }

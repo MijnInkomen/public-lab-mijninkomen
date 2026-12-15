@@ -2,7 +2,7 @@
 
 Door Isabella Jansen. Dit is een levend document: ik vul het aan zodra ik een nieuwe stap zet. In de geschiedenis van GitLab is te zien wanneer ik wat heb toegevoegd.
 
-Ik heb een klikbaar prototype gemaakt van de MijnInkomen-website. Het begon met onderzoek en een schets op papier, groeide via drie versies van de openbare site (niveau 1) en staat nu aan het begin van de besloten communityomgeving (niveau 2). Hieronder vertel ik per fase wat ik deed en waarom.
+Ik heb een klikbaar prototype gemaakt van de MijnInkomen-website. Het begon met onderzoek en een schets op papier, groeide via drie versies van de openbare site (niveau 1), en daarna kwam de besloten communityomgeving (niveau 2) erbij. Hieronder vertel ik per fase wat ik deed. **Waarom** ik belangrijke keuzes maakte, met de onderbouwing uit Nielsen, de WCAG en NLDS, staat in `onderzoek/design-decisions.md`. De fasering van niveau 2 staat in `fasering-niveau-2.md`.
 
 ## Fase 1 – Onderzoek en een schets op papier
 
@@ -110,6 +110,68 @@ Op de pagina **Hoe werken we samen?** staat nu een kaart van Nederland met de de
 - **Uitbreiden:** komt er een gemeente bij, dan voeg je in `content/gemeenten.ts` één regel toe; kaart en tabel passen zich aan.
 - Dit is eigen initiatief en nog niet getest met de opdrachtgever. Vindt hij het niets, dan haal ik het weg.
 
+## Fase 10 – Feedback uit de survey verwerkt (december)
+
+Zeven stakeholders vulden de vragenlijst in. De pagina's van de website kregen gemiddeld een 7,4 voor duidelijkheid. De punten waar geen nieuwe inhoud of beslissing voor nodig was, heb ik meteen verwerkt:
+
+- **Home:** de tekst begint nu met wat MijnInkomen oplevert voor de inwoner en de consulent, en pas daarna dat gemeenten het samen maken.
+- **Ontwikkelingen:** het woord "aanvraag" staat erbij, en beide pagina's zeggen wat het verschil is: wat al af is, en waar nog aan wordt gebouwd.
+- **Meer weten:** onderaan elke pagina staat een duidelijk blok "Nog vragen?" met de knop "Neem contact op".
+- **Initiatief melden:** een nieuw kopje "Wat kun je melden?": een idee, een vraag, een ontwerp of software die al werkt, altijd over inkomensondersteuning.
+
+Ook nieuw: **het logo is nu een SVG** (vector), op niveau 1 en 2. Het is opnieuw opgebouwd uit mijn ontwerp, met dezelfde letters, vormen en groentinten, maar met strakke randen. De oude PNG had vage randjes, en een SVG blijft op elk formaat scherp.
+
+De andere punten (GBI, Common Ground, de rollen, de jaarplanning, een filmpje) staan in de keuzelijst voor de opdrachtgever, omdat daar tekst of een beslissing van MijnInkomen voor nodig is.
+
+## Fase 11 – De punten van Selmar en José verwerkt (december)
+
+De punten van Selmar en José uit de survey heb ik meteen verwerkt, omdat zij de belangrijkste stakeholders zijn:
+
+- **Home:** de tekst zegt nu ook wat er straks bij komt (wijzigingen doorgeven, je lopende regelingen zien, meldingen) en wat het doel is: de bestaanszekerheid van inwoners verbeteren. Eronder staat waar MijnInkomen op bouwt, met een link.
+- **Ontwikkelingen:** bovenaan staat het doel: op den duur alle inkomensregelingen, altijd met oplossingen voor alle gemeenten.
+- **Hoe werken we samen?:** Amsterdam is meefinancierende stad, de rollen heten "Meefinancierende stad", "Gebruikende gemeente" en "Kandidaat-lid", en de stuurgroep is de G3 plus één vertegenwoordiger van de kleinere gemeenten. De losse kaartjes zijn vervangen door een schema van de organisatie. Nieuw is het blok "Waar MijnInkomen op bouwt": GBI, Common Ground en open source, aansluiten op kernsystemen en zaaksystemen, en het integraal klantbeeld (ook gevraagd door Hans, Carl en Gert).
+- **Initiatief melden:** een nieuw kopje "Waar zoeken we naar?": goede resultaten kunnen een deel van MijnInkomen worden, en elk idee wordt beoordeeld op wat het oplevert voor de inwoner en de consulent.
+
+De kaart en de tabel passen zich vanzelf aan de nieuwe rollen aan. Het filmpje over MijnInkomen en het controleren van de voorbeelden bij Ontwikkelingen liggen bij MijnInkomen.
+
+## Fase 12 – Jaarplan 2027 verwerkt en "Hoe werken we samen?" opgesplitst (december)
+
+We kregen het **Jaarplan MijnInkomen 2027** (versie 1.0, 10 december 2026). Daarmee heb ik de website bijgewerkt:
+
+- **Home, "Waarom samen?":** de drie punten komen nu uit het jaarplan: één oplossing samen met het kernsysteem, minder werk voor consulenten (het doel: 90% minder administratief werk bij ALO), en duidelijkheid en regie voor inwoners. Dat vroeg Vincent in de survey.
+- **De feiten kloppen weer:** Utrecht is sinds juni 2026 live met ALO, Amsterdam zit sinds augustus in de stuurgroep en wil medio 2027 live, bijzondere bijstand wordt nog gebouwd (dus niet meer bij "Wat MijnInkomen al kan"), en 's-Hertogenbosch doet een GBI-pilot en is "Kandidaat-lid". Over de stuurgroep staat er nu dat er later één vertegenwoordiger van de kleinere gemeenten bij kan komen; dat is nog niet zeker.
+
+**"Hoe werken we samen?" was één lange pagina.** Nu zijn het drie korte pagina's in het zijmenu: "Wie doen mee?" (de kaart en de rollen), "Zo is het georganiseerd" (het schema en de afspraken) en "Waar MijnInkomen op bouwt". De logo's staan er niet meer dubbel; die staan al op de homepage.
+
+**De kaart heeft nu de twaalf provincies**, met de echte grenzen (bron: cartomap, gebaseerd op CBS/PDOK), vereenvoudigd zodat de site licht blijft. De legenda toont alleen de rollen die op de kaart staan. De kaart blijft een afbeelding met een beschrijving, en alle gegevens staan ook in de tabel.
+
+**De homepage had te veel tekst bovenaan.** In de hero staat nu alleen de kern, in één zin: inwoners vragen online hulp aan, consulenten handelen het snel af, en gemeenten maken het samen. Wat er eerst ook stond, staat nu verderop in een eigen blok "Nu en straks" (na "Wie doen mee?"; direct onder de hero oogde het druk), als een tijdlijntje met iconen: een vinkje voor "Nu", een pijl voor "Straks" en een vlag voor "Het doel", verbonden door een stippellijn. Het is een genummerde lijst, dus een schermlezer hoort de volgorde; de iconen en de lijn zijn versiering. Op een smal scherm staan ze onder elkaar en de zin over GBI en Common Ground. Er is niets weggehaald, alleen verplaatst.
+
+**"Initiatief melden" was te vol.** De pagina is nu korter en rustiger:
+
+- Het plaatje is een lamp met een vinkje (een idee dat aankomt), in plaats van drie poppetjes die niet vertelden waar de pagina over gaat.
+- "Wat kun je melden?" zijn twee korte blokjes met een icoon: een idee, of een uitgewerkt idee (een ontwerp of iets wat al gebouwd is). Een vraag is geen initiatief; daarvoor staat er een link naar Contact. Eén zin eronder zegt waar we naar kijken (wat het oplevert voor de inwoner en de consulent).
+- "Voor wie is dit?" staat nu in de inleiding: het kan ook als je gemeente of organisatie nog niet meedoet.
+- Voor het formulier staan drie genummerde stappen: wat er gebeurt nadat je iets meldt. Zo weet je vooraf waar je aan begint.
+- Het formulier zelf is niet veranderd, zodat het gelijk blijft aan de echte code (user story #82).
+
+Toegankelijk: het plaatje en de iconen zijn versiering (aria-hidden), de tekst staat er altijd bij. De stappen zijn een genummerde lijst, dus een schermlezer leest "1 van 3".
+
+**Wat is GBI? (feedback Hans Eggels, 15 december).** Op de pagina "Waar MijnInkomen op bouwt" staat nu bovenaan een eigen stuk over GBI: een samenwerking van gemeenten (motto "Samen beter"), al ongeveer tien jaar bezig, met vaste afspraken over de woorden en gegevens rond inkomen (de ontologie) en bouwbare ontwerpen voor ALO, IIT, bijzondere bijstand en terugvorderen en invorderen. GBI maakt de ontwerpen; gemeenten en leveranciers bouwen de software. Den Haag bouwde MijnInkomen op het ontwerp voor ALO. Met een link naar de ontologie. Bron: de mail van Hans en de GDAI.
+
+## Fase 13 – Bespreking surveyresultaten met Vincent (15 december)
+
+Uit de bespreking met Vincent kwamen vier punten voor de website, die ik in het prototype heb gebouwd:
+
+- **Ontwikkelingen › Wat MijnInkomen al kan:** een tabel "Welke gemeente gebruikt welke regeling?", met dezelfde labels (kleur, icoon en woord) als op het samenwerkplatform. (P10)
+- **Ontwikkelingen › Waar we nu aan werken:** je kiest bovenaan wat je wilt zien: alles, nieuwe functies of nieuwe gemeenten. Een schermlezer hoort hoeveel onderwerpen er dan staan. (W14)
+- **Initiatief melden:** een blok "Al gemelde initiatieven" met twee voorbeelden, duidelijk gemarkeerd als voorbeelddata, zodat je ziet wat er al is en dubbel werk voorkomt. (W17)
+- **Zo is het georganiseerd:** wat gemeenten samen doen via MijnInkomen en wat ze zelf regelen, naast elkaar. Bron: het Jaarplan 2027. (W9)
+
+## Fase 14 – Nieuwe banner op de homepage (15 december)
+
+De foto met het logo erop sprak me niet aan. De tekst bleef hetzelfde, maar rechts staat nu een tekening met gebouwen uit verschillende steden, verbonden door een brug met een fietser. De gebouwen staan op de onderrand van de banner. Een doorlopende lijn over de hele breedte heb ik geprobeerd, maar die oogde zwaar, dus die is weg. De kleuren komen uit het streepje onder het menu (groen, rood, geel en blauw), zodat de bovenkant van de pagina terugkomt. Eerst probeerde ik een kaart van Nederland met de gemeenten; die maakte de banner te vol, dus die heb ik weer weggehaald. Waarom ik dit koos: zie `onderzoek/design-decisions.md`, keuze 17.
+
 ## Hoe ik werk
 
 Zodra de requirements zijn opgehaald, bedenk ik per pagina wat erin moet komen. Dat leg ik vast in een schets of document, en dan laat ik het bouwen met de eisen van NL Design System, de WCAG en development erbij. Daarna bekijk ik het zelf in de browser en beslis ik wat beter moet.
@@ -120,15 +182,15 @@ Ik werk volgens de samenwerkingsafspraken van mijn team: elke versie staat op ee
 
 ## Waar ik nu sta en wat er nog komt
 
-Niveau 1 is na de feedback van Vincent bijna klaar, en niveau 2 staat aan het begin. Het ontwerp van beide niveaus moet nog worden goedgekeurd door Vincent, Selmar en José.
+Niveau 1 en niveau 2 zijn allebei uitgewerkt. Het prototype is getoond in de live demo van 25 november en getoetst met een survey onder zeven stakeholders (gemiddeld 4,6 van de 5 sterren). De punten van Selmar en José en het Jaarplan 2027 zijn verwerkt. Over de andere punten uit de survey beslist Vincent in de keuzelijst.
 
 De volgende stappen zijn:
 
-1.  Niveau 1 valideren met Vincent, Selmar en José.
-
-2.  Niveau 2 valideren en verder uitwerken met hun feedback.
-
-3.  Het beheer onderzoeken. Hoe redacteuren de site straks aanpassen, is een extra onderdeel. Ik ontwerp dat zelf, of ik geef Amin en Benito tips over wat logisch is.
+1.  De keuzes van Vincent in de keuzelijst verwerken.
+2.  Testrondes met medestudenten en ouders, en zo mogelijk met Gert en Carl.
+3.  Mijn leerdoel afronden: de WCAG- en NLDS-evaluatie is klaar (`onderzoek/wcag-nlds-evaluatie.md`); nog te doen zijn het validatie- en feedbackverslag, de voor- en na-analyse en de reflectie.
+4.  De overdracht en het handboek, samen met mijn team.
+5.  Het beheer: hoe redacteuren de site straks aanpassen. Ik geef Amin en Benito tips over wat logisch is.
 
 ## Bewijsstukken per fase
 
@@ -142,4 +204,11 @@ De volgende stappen zijn:
 | 6 Controle   | WCAG- en B1-controle                                        | AI-verantwoording.md                                                                           |
 | 7 Niveau 2   | Document van Tess, screenshots van het prototype            | Teams (document van Tess), branch feat/prototype-niveau-2                                      |
 | 8 Evaluatie  | Heuristische evaluatie en UX-onderzoek                      | onderzoek/heuristische-evaluatie.md, onderzoek/ux-onderzoek-nielsen.md                         |
+| 9 Kaart      | Kaart van Nederland met tabel                               | Pagina "Wie doen mee?", toegankelijkheid.md                                                    |
+| 10 Survey    | Surveyrapport, keuzelijst voor Vincent, Selmar en José      | Survio-rapport (PDF), keuzelijst "Resultaten survey MijnInkomen" (Claude Docs)                 |
+| 11 Selmar en José | Hun punten uit de survey, verwerkt in het prototype    | Keuzelijst (kolom "Gevraagd door"), fasering-niveau-2.md fase 9                                |
+| 12 Jaarplan  | Jaarplan MijnInkomen 2027, kaart met provincies, opgesplitste pagina's | Jaarplan (versie 1.0, 10 december 2026), prototype                                  |
+| Ontwerpkeuzes | Waarom ik de belangrijkste keuzes maakte                   | onderzoek/design-decisions.md                                                                  |
+| WCAG- en NLDS-evaluatie | Alle pagina's gecontroleerd op toegankelijkheid, NLDS en logica | onderzoek/wcag-nlds-evaluatie.md |
+| Advies       | Prototype vergeleken met Alkemio                            | Adviesrapport (PDF, versie 1)                                                                  |
 | Alle fases   | Wat ik deed en wat AI deed                                  | AI-verantwoording.md                                                                           |

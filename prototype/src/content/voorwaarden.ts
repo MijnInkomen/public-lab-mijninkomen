@@ -24,8 +24,9 @@ export const uitgangspunten: { titel: string; tekst: string }[] = [
 
 export const vormen: { rol: string; wat: string; invloed: string }[] = [
   { rol: 'Geïnteresseerde gemeente', wat: 'Oriënteert zich op MijnInkomen, nog geen afspraken', invloed: 'Geen, alleen informatie en contact' },
-  { rol: 'Communitylid', wat: 'Gebruikt MijnInkomen of bereidt aansluiting voor, en denkt mee', invloed: 'Brengt ideeën en wensen in via de community' },
-  { rol: 'Meefinancierende stad (stuurgroep)', wat: 'Financiert de ontwikkeling mee en zit in de stuurgroep', invloed: 'Beslist over roadmap, budget en planning' },
+  { rol: 'Kandidaat-lid', wat: 'Wil MijnInkomen gaan gebruiken en eraan bijdragen', invloed: 'Brengt ideeën en wensen in via de community' },
+  { rol: 'Gebruikende gemeente', wat: 'Gebruikt MijnInkomen en betaalt mee, maar zit niet in de stuurgroep', invloed: 'Brengt ideeën in via de community. Later mogelijk één vertegenwoordiger in de stuurgroep namens de kleinere gemeenten' },
+  { rol: 'Meefinancierende stad (stuurgroep)', wat: 'Financiert de ontwikkeling mee en zit in de stuurgroep: Den Haag, Utrecht en Amsterdam', invloed: 'Beslist over roadmap, budget en planning' },
 ];
 
 export type Voorwaarde = { voorwaarde: string; geldtVoor: string; bron: string; teBevestigen?: boolean };
@@ -33,16 +34,16 @@ export const categorieen: { titel: string; voorwaarden: Voorwaarde[] }[] = [
   {
     titel: 'Bestuurlijk',
     voorwaarden: [
-      { voorwaarde: 'Een bestuurlijk besluit of akkoord van de gemeente om mee te doen', geldtVoor: 'Communitylid, stuurgroep', bron: 'Roadmap', teBevestigen: true },
+      { voorwaarde: 'Een bestuurlijk besluit of akkoord van de gemeente om mee te doen', geldtVoor: 'Gebruikende gemeente, stuurgroep', bron: 'Roadmap', teBevestigen: true },
       { voorwaarde: 'Akkoord met de spelregels: de stuurgroep beslist over roadmap, budget en planning', geldtVoor: 'Alle deelnemers', bron: 'Roadmap, interview José en Selmar' },
-      { voorwaarde: 'Een vaste contactpersoon of product owner namens de gemeente', geldtVoor: 'Communitylid, stuurgroep', bron: '—', teBevestigen: true },
+      { voorwaarde: 'Een vaste contactpersoon of product owner namens de gemeente', geldtVoor: 'Gebruikende gemeente, stuurgroep', bron: '—', teBevestigen: true },
       { voorwaarde: 'Afwijkingen die niet gelijk te trekken zijn, gaan naar de stuurgroep', geldtVoor: 'Alle deelnemers', bron: 'Roadmap' },
     ],
   },
   {
     titel: 'Financieel',
     voorwaarden: [
-      { voorwaarde: 'Een bijdrage aan het gezamenlijke (generieke) deel van MijnInkomen', geldtVoor: 'Stuurgroep (voor communityleden nog te bevestigen)', bron: 'Roadmap', teBevestigen: true },
+      { voorwaarde: 'Een bijdrage aan het gezamenlijke (generieke) deel van MijnInkomen', geldtVoor: 'Stuurgroep (voor gebruikende gemeenten nog te bevestigen)', bron: 'Roadmap', teBevestigen: true },
       { voorwaarde: 'Wensen van één gemeente worden apart betaald', geldtVoor: 'Alle deelnemers', bron: 'Roadmap' },
       { voorwaarde: 'Hoogte van de bijdrage en de verdeling', geldtVoor: 'Vult José nog aan', bron: '—', teBevestigen: true },
     ],
@@ -50,18 +51,18 @@ export const categorieen: { titel: string; voorwaarden: Voorwaarde[] }[] = [
   {
     titel: 'Capaciteit en tijd',
     voorwaarden: [
-      { voorwaarde: 'Medewerkers voor analyse, inrichting en testen', geldtVoor: 'Communitylid, stuurgroep', bron: 'Sprintplanning (onboarding)' },
-      { voorwaarde: 'Meedoen aan de community- en stuurgroepoverleggen', geldtVoor: 'Communitylid, stuurgroep', bron: 'Roadmap' },
+      { voorwaarde: 'Medewerkers voor analyse, inrichting en testen', geldtVoor: 'Gebruikende gemeente, stuurgroep', bron: 'Sprintplanning (onboarding)' },
+      { voorwaarde: 'Meedoen aan de community- en stuurgroepoverleggen', geldtVoor: 'Gebruikende gemeente, stuurgroep', bron: 'Roadmap' },
       { voorwaarde: 'Verwachte tijd per maand', geldtVoor: 'Vult José nog aan', bron: 'Interview Carl van der Pol', teBevestigen: true },
     ],
   },
   {
     titel: 'Techniek (ICT)',
     voorwaarden: [
-      { voorwaarde: 'Werken volgens Common Ground', geldtVoor: 'Communitylid, stuurgroep', bron: 'Roadmap, interview Carl' },
-      { voorwaarde: 'Beschikken over of aansluiten op GZAC (zaakafhandeling) en OpenFormulieren', geldtVoor: 'Communitylid, stuurgroep', bron: 'Sprintplanning' },
-      { voorwaarde: 'Toegang tot de nodige bronnen, zoals de BRP', geldtVoor: 'Communitylid, stuurgroep', bron: 'Sprintplanning' },
-      { voorwaarde: 'Een aansluiting op een kernsysteem voor inkomen (zoals Socrates, Suite4 Inkomen of CiVision)', geldtVoor: 'Communitylid, stuurgroep', bron: 'Roadmap', teBevestigen: true },
+      { voorwaarde: 'Werken volgens Common Ground', geldtVoor: 'Gebruikende gemeente, stuurgroep', bron: 'Roadmap, interview Carl' },
+      { voorwaarde: 'Beschikken over of aansluiten op GZAC (zaakafhandeling) en OpenFormulieren', geldtVoor: 'Gebruikende gemeente, stuurgroep', bron: 'Sprintplanning' },
+      { voorwaarde: 'Toegang tot de nodige bronnen, zoals de BRP', geldtVoor: 'Gebruikende gemeente, stuurgroep', bron: 'Sprintplanning' },
+      { voorwaarde: 'Een aansluiting op een kernsysteem voor inkomen (zoals Socrates, Suite4 Inkomen of CiVision)', geldtVoor: 'Gebruikende gemeente, stuurgroep', bron: 'Roadmap', teBevestigen: true },
       { voorwaarde: 'Wijzigingen bied je aan als bijdrage aan de ene gezamenlijke versie', geldtVoor: 'Alle deelnemers', bron: 'Roadmap' },
     ],
   },
@@ -70,14 +71,14 @@ export const categorieen: { titel: string; voorwaarden: Voorwaarde[] }[] = [
     voorwaarden: [
       { voorwaarde: 'Voldoen aan de AVG en de BIO bij het delen van gegevens', geldtVoor: 'Alle deelnemers', bron: 'Interview Gert, roadmap (BIO/ENSIA)' },
       { voorwaarde: 'Afspraken over welke informatie wel en niet gedeeld mag worden', geldtVoor: 'Alle deelnemers', bron: 'Interview Gert' },
-      { voorwaarde: 'Inloggen op het besloten samenwerkplatform met tweestapsverificatie', geldtVoor: 'Communitylid, stuurgroep', bron: 'Interview Carl' },
+      { voorwaarde: 'Inloggen op het besloten samenwerkplatform met tweestapsverificatie', geldtVoor: 'Gebruikende gemeente, stuurgroep', bron: 'Interview Carl' },
     ],
   },
   {
     titel: 'Samenwerkingsafspraken',
     voorwaarden: [
       { voorwaarde: 'Belangrijke wijzigingen worden vooraf aangekondigd, ongeveer drie weken (afhankelijk van de impact)', geldtVoor: 'Programmateam naar de deelnemers', bron: 'Interview Carl' },
-      { voorwaarde: 'Kennis, documentatie en ervaringen deel je via het samenwerkplatform', geldtVoor: 'Communitylid, stuurgroep', bron: 'Sprintplanning' },
+      { voorwaarde: 'Kennis, documentatie en ervaringen deel je via het samenwerkplatform', geldtVoor: 'Gebruikende gemeente, stuurgroep', bron: 'Sprintplanning' },
       { voorwaarde: 'Opzegtermijn en voorwaarden om te stoppen', geldtVoor: 'Vult José nog aan', bron: '—', teBevestigen: true },
     ],
   },

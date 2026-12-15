@@ -12,7 +12,16 @@
 export const meerWetenMenu = {
   titel: 'Meer weten',
   items: [
-    { label: 'Hoe werken we samen?', href: '/meer-weten' },
+    {
+      label: 'Hoe werken we samen?',
+      href: '/meer-weten',
+      // December: drie korte pagina's in plaats van één lange (feedback Isabella)
+      sub: [
+        { label: 'Wie doen mee?', href: '/meer-weten' },
+        { label: 'Zo is het georganiseerd', href: '/meer-weten/organisatie' },
+        { label: 'Waar MijnInkomen op bouwt', href: '/meer-weten/bouwt-op' },
+      ],
+    },
     { label: 'Webinar', href: '/meer-weten/webinar' },
     { label: 'Kennismakingsgesprek', href: '/meer-weten/kennismaking' },
     { label: 'Communitylid worden', href: '/meer-weten/communitylid' },
@@ -22,25 +31,71 @@ export const meerWetenMenu = {
 // ── Hoe werken we samen? ──
 export const samenwerken = {
   titel: 'Hoe werken we samen?',
-  tekst: 'MijnInkomen is van de gemeenten samen. Hier lees je wie er meedoen en hoe de samenwerking is georganiseerd.',
-  gemeentenTitel: 'Wie doen mee?',
+  tekst: 'MijnInkomen is van de gemeenten samen. Op de kaart zie je wie er meedoen, en in welke rol.',
+  gemeentenTitel: 'Waar doen gemeenten mee?',
   // De gemeenten zelf (logo + rol) staan in content/gemeenten.ts
   // Zelfde rollen als in de communityomgeving (niveau 2), zodat beide niveaus hetzelfde zeggen
-  rollenIntro: 'Elke gemeente doet op haar eigen manier mee. Dit betekenen de rollen:',
+  rollenTitel: 'Wat betekenen de rollen?',
   rollenUitleg: [
-    { rol: 'Meefinancierende stad', uitleg: 'Betaalt mee aan de ontwikkeling en zit in de stuurgroep. Beslist mee over wat er gebouwd wordt, het geld en de planning.' },
-    { rol: 'Stapt in', uitleg: 'Gaat meebetalen en schuift aan bij de stuurgroep, het programmateam en de teams.' },
-    { rol: 'Communitylid', uitleg: 'Gebruikt MijnInkomen of bereidt de aansluiting voor, en denkt mee in de community.' },
+    // Survey december (Selmar en José): nieuwe rollen, Amsterdam financiert al mee
+    { rol: 'Meefinancierende stad', uitleg: 'Betaalt mee aan de ontwikkeling en zit in de stuurgroep. Dat zijn Den Haag, Utrecht en Amsterdam. Beslist mee over wat er gebouwd wordt, het geld en de planning.' },
+    { rol: 'Gebruikende gemeente', uitleg: 'Gebruikt MijnInkomen en betaalt mee, maar zit niet zelf in de stuurgroep.' },
+    { rol: 'Kandidaat-lid', uitleg: 'Wil MijnInkomen gaan gebruiken en draagt er al aan bij, bijvoorbeeld met een pilot.' },
   ],
+  rollenCommunity: 'Alle gemeenten in deze rollen zijn lid van de community.',
   inAantocht: 'Ook Enschede en Lelystad oriënteren zich op deelname.',
-  kaartTitel: 'Waar doen gemeenten mee?',
+  kaartTitel: 'Kaart van de deelnemende gemeenten',
   organisatieTitel: 'Zo is het georganiseerd',
+  organisatieTekst: 'Wie beslist er, wie voert het uit, en wat spreken de gemeenten met elkaar af?',
+  schemaTitel: 'Van stuurgroep tot community',
   organisatie: [
-    { naam: 'Stuurgroep', icoon: 'tandwiel', tekst: 'Neemt de besluiten. Hierin zitten mensen van de deelnemende gemeenten.' },
+    { naam: 'Stuurgroep', icoon: 'tandwiel', tekst: 'Neemt de besluiten. Hierin zitten Den Haag, Utrecht en Amsterdam (de G3). Later kan er één vertegenwoordiger van de kleinere gemeenten bij komen.' },
     { naam: 'Programmateam', icoon: 'grafiek', tekst: 'Voert de besluiten uit en houdt het overzicht. Het eerste aanspreekpunt.' },
     { naam: 'Werkgroepen', icoon: 'lamp', tekst: 'Werken een onderwerp uit, bijvoorbeeld een nieuwe regeling.' },
     { naam: 'Community', icoon: 'mensen', tekst: 'Alle gemeenten en organisaties die meedoen. Ze denken mee en delen kennis.' },
   ] as const,
+  // Survey december (Selmar, Carl, Hans, Gert): waar MijnInkomen op bouwt, in gewone taal
+  bouwtTitel: 'Waar MijnInkomen op bouwt',
+  bouwtTekst: 'MijnInkomen staat niet op zichzelf. Het bouwt op de ontwerpen van GBI en op landelijke afspraken, en werkt samen met de systemen die gemeenten al hebben.',
+  bouwtVerderTitel: 'En verder',
+  bouwt: [
+    { titel: 'Common Ground en open source', tekst: 'Gemeenten delen de software met elkaar. Gegevens blijven bij de bron en worden niet steeds gekopieerd.' },
+    { titel: 'Aansluiten op wat er al is', tekst: 'MijnInkomen werkt samen met de systemen voor inkomen van de gemeente, zoals CiVision of Socrates, en met zaaksystemen zoals GZAC en Open Zaak.' },
+    { titel: 'Eén beeld van de inwoner', tekst: 'MijnInkomen hoort bij het sociaal domein. Via het integraal klantbeeld zien consulenten alles wat ze nodig hebben op één plek.' },
+  ],
+  bouwtLink: { label: 'Meer over Common Ground', href: 'https://commonground.nl' },
+  // Feedback Hans Eggels (informatiearchitect Inkomen / GBI, 15 december): op het openbare deel uitleggen wat GBI is.
+  // Bron: zijn mail en "Gemeentelijke domeinarchitectuur Inkomen (GDAI)".
+  gbi: {
+    titel: 'Wat is GBI?',
+    tekst: [
+      'GBI (Gemeentelijke Basisprocessen Inkomen) is een samenwerking van gemeenten, met het motto "Samen beter". Samen verbeteren ze de dienstverlening rond inkomen.',
+      'GBI bestaat al ongeveer tien jaar. Al zeven jaar maakt GBI vaste afspraken over de woorden en gegevens rond inkomen (de ontologie), en bouwbare ontwerpen. Die zijn er voor:',
+    ],
+    ontwerpen: ['Aanvraag levensonderhoud (ALO)', 'Individuele inkomenstoeslag (IIT)', 'Bijzondere bijstand', 'Terugvorderen en invorderen'],
+    onder: 'Alles is gebaseerd op de Participatiewet. GBI maakt de ontwerpen; gemeenten en leveranciers bouwen de software. MijnInkomen is zo\'n oplossing: Den Haag bouwde MijnInkomen op het ontwerp voor ALO.',
+    link: { label: 'Bekijk de ontologie van Inkomen', href: 'https://vng-realisatie.github.io/Ontologie-Inkomen/' },
+  },
+  // Survey december (Paul; Vincent: "gebruik het jaarplan"): wat gemeenten samen doen en wat ze zelf regelen.
+  // Bron: Jaarplan MijnInkomen 2027, paragraaf 3.2 en 5.2 (G1-beheer en implementatie).
+  samenZelf: {
+    titel: 'Wat doen we samen, wat regelt elke gemeente zelf?',
+    samenTitel: 'Samen, via MijnInkomen',
+    samen: [
+      'Eén gezamenlijke versie van MijnInkomen voor alle gemeenten',
+      'De gezamenlijke functies bouwen, beheren en onderhouden',
+      'Releases, release notes en documentatie',
+      'Afspraken over kwaliteit, zodat elke invoering op dezelfde manier gaat',
+    ],
+    zelfTitel: 'Zelf, als gemeente',
+    zelf: [
+      'MijnInkomen invoeren in de eigen organisatie',
+      'Het beheer van de eigen systemen en infrastructuur',
+      'Lokale verschillen in werkwijze',
+      'Consulenten en key users betrekken bij nieuwe versies',
+    ],
+    bron: 'Bron: Jaarplan MijnInkomen 2027.',
+  },
   afsprakenTitel: 'Afspraken',
   afspraken: [
     'De afspraken zijn voor alle deelnemende gemeenten gelijk.',

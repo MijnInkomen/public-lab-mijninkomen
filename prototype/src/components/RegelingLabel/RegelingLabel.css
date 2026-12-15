@@ -1,0 +1,43 @@
+/* Regeling-labels: dezelfde vorm en kleuren als de fase-labels op de tijdlijn */
+.mi-regeling {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.1rem 0.6rem;
+  border: 2px solid var(--regeling-rand);
+  border-radius: 999px;
+  background-color: var(--regeling-vlak);
+  color: var(--regeling-tekst);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mi-regeling svg {
+  flex: none;
+}
+/* Zoals "Realisatie": het werkt al */
+.mi-regeling--in-gebruik {
+  --regeling-vlak: var(--mijninkomen-color-groen);
+  --regeling-rand: var(--mijninkomen-color-groen);
+  --regeling-tekst: var(--mijninkomen-color-wit);
+}
+/* Zoals "Ontwerp": wordt gebouwd */
+.mi-regeling--in-ontwikkeling {
+  --regeling-vlak: var(--mijninkomen-color-blauw-licht);
+  --regeling-rand: var(--mijninkomen-color-blauw);
+  --regeling-tekst: var(--mijninkomen-color-blauw);
+}
+/* Zoals "Analyse": wordt onderzocht */
+.mi-regeling--in-onderzoek {
+  --regeling-vlak: var(--mijninkomen-color-geel-licht);
+  --regeling-rand: var(--mijninkomen-color-geel-donker);
+  --regeling-tekst: var(--mijninkomen-color-grijs-donker);
+}
+/* Zoals "Niet doen": grijs met een stippelrand */
+.mi-regeling--niet-in-gebruik {
+  --regeling-vlak: var(--mijninkomen-color-grijs-vlak);
+  --regeling-rand: var(--mijninkomen-form-border-color);
+  --regeling-tekst: var(--mijninkomen-text-subtle-color);
+  border-style: dashed;
+  font-weight: 400;
+}

@@ -105,6 +105,8 @@ Voor de ernst gebruik ik de schaal van Nielsen (1994). Zo kan ik kiezen wat eers
 
 De problemen met score 3 en 4 los ik als eerste op. Daarna leg ik de verbeteringen voor aan Vincent, Selmar en José.
 
+De evaluatie zelf staat in `heuristische-evaluatie.md`. Waarom ik daarna welke ontwerpkeuzes maakte, staat in `design-decisions.md`.
+
 ## Bronnen
 
 - Nielsen, J. (1994). *Severity ratings for usability problems*. Nielsen Norman Group. <https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/>

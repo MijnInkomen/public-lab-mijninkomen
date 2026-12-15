@@ -17,10 +17,10 @@
   height: auto;
 }
 
-.mi-kaart__land {
-  fill: var(--mijninkomen-color-groen-licht);
+.mi-kaart__provincie {
+  fill: var(--mijninkomen-color-groen-zeer-licht);
   stroke: var(--mijninkomen-color-groen);
-  stroke-width: 1.2;
+  stroke-width: 0.8;
   stroke-linejoin: round;
 }
 

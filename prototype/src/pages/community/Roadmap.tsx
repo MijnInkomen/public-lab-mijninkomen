@@ -31,7 +31,7 @@ import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Badge } from '../../components/Badge/Badge';
 import '../../components/Formulier/Formulier.css';
-import { fasen, jaardoelen, roadmap, roadmapHoofdlijnen, synclog, themas, type Fase } from '../../content/community';
+import { fasen, jaardoelen, roadmap, roadmapHoofdlijnen, synclog, themas, vragenPagina, type Fase } from '../../content/community';
 import { epics, ontwikkellijnen, tertiaalKolommen, tertiaalNu, tertiaalPeriode, type Epic } from '../../content/roadmap-epics';
 import { backlog, backlogStatussen, type BacklogEpic, type Voortgang } from '../../content/backlog-jira';
 import { CommunityPagina, TabelVak } from './CommunityPagina';
@@ -121,7 +121,7 @@ const HoofdIcoon = ({ naam }: { naam: string }) => (
 
 /** Kolomnaam in maanden: "sep – dec 2026", "2027" of "Nog niet gepland" */
 const kolomNaam = (t: string) =>
-  ({ 'T1 2026': 'jan – apr 2026', 'T2 2026': 'mei – aug 2026', 'T3 2026': 'sep – dec 2026' } as Record<string, string>)[t] ?? t;
+  ({ 'T1 2026': 'jan – apr 2026', 'T2 2026': 'mei – aug 2026', 'T3 2026': 'sep 2026 – feb 2027' } as Record<string, string>)[t] ?? t;
 
 /** Filter-icoon (alleen versiering, de knop heeft zelf tekst) */
 const FilterIcoon = () => (
@@ -221,7 +221,7 @@ export function RoadmapTijdlijn() {
       <section className="mijninkomen-c-sectie" aria-labelledby="c-hoofdlijnen">
         <div className="mijninkomen-hoofdlijnen__kop">
           <Heading level={2} id="c-hoofdlijnen" appearance="level-3">Op hoofdlijnen</Heading>
-          <span className="mijninkomen-te-bevestigen">{roadmapHoofdlijnen.voorstel}</span>
+          <span className="mijninkomen-tabel__klein">{roadmapHoofdlijnen.bron}</span>
         </div>
 
         <Heading level={3} appearance="level-5" className="mijninkomen-hoofdlijnen__sub">{roadmapHoofdlijnen.doelenTitel}</Heading>
@@ -499,6 +499,10 @@ export function RoadmapTijdlijn() {
                   <Paragraph>{epic.toelichting}</Paragraph>
                 </>
               )}
+              {/* Survey december (Selmar): op de roadmap kunnen reageren met een vraag of idee */}
+              <p>
+                <a href={`/community/roadmap/vragen?epic=${encodeURIComponent(epic.epic)}`}>{vragenPagina.epicLink}</a>
+              </p>
               <Button purpose="secondary" onClick={sluit}>
                 Sluiten
               </Button>

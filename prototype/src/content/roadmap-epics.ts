@@ -34,7 +34,8 @@ export const tertiaalNu: Tertiaal = 'T3 2026';
 export const tertiaalPeriode: Record<Tertiaal, string> = {
   'T1 2026': 'januari – april 2026',
   'T2 2026': 'mei – augustus 2026',
-  'T3 2026': 'september – december 2026',
+  // Jaarplan 2027: T3 2026 loopt door tot half februari 2027 (PI-kalender Den Haag)
+  'T3 2026': 'september 2026 – half februari 2027',
   '2027': 'heel 2027',
   'Nog niet gepland': 'nog geen tertiaal gekozen',
 };

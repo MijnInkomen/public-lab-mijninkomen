@@ -296,3 +296,291 @@
 .mijninkomen-cl-vraagt .mijninkomen-lijst {
   margin-bottom: 0;
 }
+
+/* Contactblok onderaan de Meer weten-pagina's (survey december) */
+.mijninkomen-contactblok {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-m) var(--mijninkomen-space-l);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--mijninkomen-space-xl);
+  padding: var(--mijninkomen-space-l);
+  border-radius: var(--mijninkomen-radius-groot);
+  background-color: var(--mijninkomen-color-groen-licht);
+}
+
+.mijninkomen-contactblok h2 {
+  margin: 0 0 var(--mijninkomen-space-xs);
+  color: var(--mijninkomen-heading-color);
+  font-size: 1.25rem;
+}
+
+.mijninkomen-contactblok p {
+  margin: 0;
+}
+
+
+/* Initiatief melden (december): drie soorten als rustige blokjes, en de stappen als genummerde rij */
+.mijninkomen-init-soorten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--mijninkomen-space-m);
+  margin: var(--mijninkomen-space-m) 0;
+  padding: 0;
+  list-style: none;
+}
+.mijninkomen-init-soort {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: var(--mijninkomen-space-m);
+  border-radius: var(--mijninkomen-radius-groot);
+  background: var(--mijninkomen-color-groen-zeer-licht);
+}
+.mijninkomen-init-soort__icoon {
+  color: var(--mijninkomen-color-groen-donker);
+  margin-bottom: 0.25rem;
+}
+.mijninkomen-init-soort span:last-child {
+  color: var(--mijninkomen-text-subtle-color);
+}
+.mijninkomen-init-stappen {
+  display: grid;
+  gap: var(--mijninkomen-space-s);
+  margin: var(--mijninkomen-space-m) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: init;
+}
+.mijninkomen-init-stappen li {
+  counter-increment: init;
+  display: flex;
+  gap: var(--mijninkomen-space-s);
+  align-items: baseline;
+}
+.mijninkomen-init-stappen li::before {
+  content: counter(init);
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--mijninkomen-color-groen-donker);
+  color: var(--mijninkomen-color-wit);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+/* Home: Nu en straks (december) - een tijdlijntje met iconen, verbonden door een lijn */
+.mijninkomen-nu-straks {
+  --rondje: 3.25rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--mijninkomen-space-l);
+  margin: var(--mijninkomen-space-l) 0;
+  padding: 0;
+  list-style: none;
+}
+/* De lijn achter de rondjes */
+.mijninkomen-nu-straks::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--rondje) / 2 - 1px);
+  left: calc(100% / 6);
+  right: calc(100% / 6);
+  border-top: 3px dashed var(--mijninkomen-color-groen);
+}
+.mijninkomen-nu-straks li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+.mijninkomen-nu-straks__icoon {
+  display: grid;
+  place-items: center;
+  width: var(--rondje);
+  height: var(--rondje);
+  border-radius: 50%;
+  background: var(--mijninkomen-color-groen-zeer-licht);
+  border: 2px solid var(--mijninkomen-color-groen);
+  color: var(--mijninkomen-color-groen-donker);
+  margin-bottom: 0.25rem;
+}
+.mijninkomen-nu-straks__doel .mijninkomen-nu-straks__icoon {
+  background: var(--mijninkomen-color-groen-donker);
+  border-color: var(--mijninkomen-color-groen-donker);
+  color: var(--mijninkomen-color-wit);
+}
+.mijninkomen-nu-straks__titel {
+  font-size: 1.125rem;
+  color: var(--mijninkomen-color-groen-donker);
+}
+.mijninkomen-nu-straks li > span:last-child {
+  max-width: 18rem;
+}
+/* Smal scherm: onder elkaar, met de lijn verticaal */
+@media (max-width: 40rem) {
+  .mijninkomen-nu-straks {
+    grid-template-columns: 1fr;
+  }
+  .mijninkomen-nu-straks::before {
+    top: var(--rondje);
+    bottom: var(--rondje);
+    left: calc(var(--rondje) / 2 - 1px);
+    right: auto;
+    border-top: 0;
+    border-left: 3px dashed var(--mijninkomen-color-groen);
+  }
+  .mijninkomen-nu-straks li {
+    display: grid;
+    grid-template-columns: var(--rondje) 1fr;
+    column-gap: var(--mijninkomen-space-s);
+    align-items: start;
+    text-align: left;
+  }
+  .mijninkomen-nu-straks__icoon {
+    grid-row: span 2;
+  }
+}
+
+/* Nu en straks als eigen blok: alles in het midden, met ruimte eromheen */
+.mijninkomen-nu-straks-sectie {
+  text-align: center;
+}
+.mijninkomen-nu-straks-sectie .mijninkomen-nu-straks {
+  max-width: 56rem;
+  margin: var(--mijninkomen-space-xl) auto var(--mijninkomen-space-l);
+}
+.mijninkomen-nu-straks__bouwt {
+  margin: 0 auto;
+  max-width: 40rem;
+  color: var(--mijninkomen-text-subtle-color);
+}
+@media (max-width: 40rem) {
+  .mijninkomen-nu-straks-sectie {
+    text-align: left;
+  }
+}
+
+/* Initiatief melden: al gemelde initiatieven (voorbeelddata) */
+.mijninkomen-voorbeeldbanner-n1 {
+  margin: var(--mijninkomen-space-s) 0;
+  padding: 0.5rem var(--mijninkomen-space-m);
+  border: 2px dashed var(--mijninkomen-color-geel-donker);
+  border-radius: var(--mijninkomen-border-radius);
+  background: var(--mijninkomen-color-geel-licht);
+  font-weight: 600;
+}
+.mijninkomen-al-gemeld {
+  display: grid;
+  gap: var(--mijninkomen-space-m);
+  margin: var(--mijninkomen-space-m) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mijninkomen-al-gemeld__item {
+  padding: var(--mijninkomen-space-m);
+  border: 1px solid var(--mijninkomen-color-grijs-lijn);
+  border-radius: var(--mijninkomen-radius-groot);
+}
+.mijninkomen-al-gemeld__item p {
+  margin: 0.25rem 0 var(--mijninkomen-space-s);
+}
+.mijninkomen-al-gemeld__item dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--mijninkomen-space-s);
+  margin: 0;
+}
+.mijninkomen-al-gemeld__item dt {
+  font-size: 0.875rem;
+  color: var(--mijninkomen-text-subtle-color);
+}
+.mijninkomen-al-gemeld__item dd {
+  margin: 0;
+}
+
+/* Hoe werken we samen: samen en zelf naast elkaar */
+.mijninkomen-samen-zelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--mijninkomen-space-m);
+}
+.mijninkomen-samen-zelf > div {
+  padding: var(--mijninkomen-space-m);
+  border-radius: var(--mijninkomen-radius-groot);
+  background: var(--mijninkomen-color-groen-zeer-licht);
+}
+
+/* Een eenvoudige tabel op niveau 1 (regelingen per gemeente) */
+.mijninkomen-n1-tabel {
+  overflow-x: auto;
+  margin-top: var(--mijninkomen-space-s);
+  border: 1px solid var(--mijninkomen-color-grijs-lijn);
+  border-radius: 12px;
+}
+.mijninkomen-n1-tabel:focus-visible {
+  outline: 3px solid var(--mijninkomen-focus-outline-color);
+  outline-offset: 2px;
+}
+.mijninkomen-n1-tabel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.mijninkomen-n1-tabel th,
+.mijninkomen-n1-tabel td {
+  padding: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  border-top: 1px solid var(--mijninkomen-color-grijs-lijn);
+  text-align: left;
+  vertical-align: top;
+}
+.mijninkomen-n1-tabel thead th {
+  border-top: 0;
+  background-color: var(--mijninkomen-color-groen-zeer-licht);
+  color: var(--mijninkomen-color-groen-donker);
+}
+.mijninkomen-n1-tabel__klein {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--mijninkomen-text-subtle-color);
+}
+
+/* Waar we nu aan werken: weergave kiezen */
+.mijninkomen-weergave {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  align-items: center;
+  margin: 0 0 var(--mijninkomen-space-s);
+  padding: 0;
+  border: 0;
+}
+.mijninkomen-weergave legend {
+  float: left;
+  margin-right: var(--mijninkomen-space-s);
+  font-weight: 700;
+}
+.mijninkomen-weergave__keuze {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--mijninkomen-color-grijs-lijn);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.mijninkomen-weergave__keuze:has(input:checked) {
+  border-color: var(--mijninkomen-color-groen);
+  background: var(--mijninkomen-color-groen-zeer-licht);
+  font-weight: 600;
+}
+.mijninkomen-weergave__aantal {
+  margin: 0 0 var(--mijninkomen-space-s);
+  color: var(--mijninkomen-text-subtle-color);
+}

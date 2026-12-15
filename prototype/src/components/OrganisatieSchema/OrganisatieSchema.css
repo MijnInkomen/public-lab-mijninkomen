@@ -1,0 +1,81 @@
+/* Organisatieschema: blokken onder elkaar, verbonden met een lijntje. Rustig, in de groene huisstijl. */
+.mi-org {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: var(--mijninkomen-space-m) 0 0;
+  max-width: 44rem;
+}
+
+.mi-org__blok {
+  width: 100%;
+  max-width: 30rem;
+  padding: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  border: 1px solid var(--mijninkomen-color-grijs-lijn);
+  border-radius: var(--mijninkomen-radius-groot);
+  background: var(--mijninkomen-color-wit);
+  text-align: center;
+}
+
+.mi-org__blok p {
+  margin: 0.25rem 0 0;
+  color: var(--mijninkomen-text-subtle-color);
+}
+
+.mi-org__naam {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--mijninkomen-heading-color);
+}
+
+.mi-org__blok--stuur {
+  border-color: var(--mijninkomen-color-groen-donker);
+  background: var(--mijninkomen-color-groen-donker);
+}
+
+.mi-org__blok--stuur .mi-org__naam,
+.mi-org__blok--stuur p {
+  color: var(--mijninkomen-color-wit);
+}
+
+.mi-org__blok--community {
+  max-width: 44rem;
+  background: var(--mijninkomen-color-groen-zeer-licht);
+  border-color: var(--mijninkomen-color-groen-licht);
+}
+
+.mi-org__lijn {
+  width: 2px;
+  height: 1.25rem;
+  background: var(--mijninkomen-color-groen);
+}
+
+.mi-org__rollen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--mijninkomen-space-xs);
+  margin: var(--mijninkomen-space-s) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mi-org__rol {
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--mijninkomen-border-radius);
+  background: var(--mijninkomen-color-wit);
+  border: 1px solid var(--mijninkomen-color-grijs-lijn);
+  font-size: 0.9375rem;
+}
+
+.mi-org__rol span {
+  color: var(--mijninkomen-text-subtle-color);
+}
+
+.mi-org__uitleg {
+  margin-top: var(--mijninkomen-space-s);
+  font-size: 0.9375rem;
+  color: var(--mijninkomen-text-subtle-color);
+}

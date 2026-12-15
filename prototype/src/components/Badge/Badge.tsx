@@ -22,7 +22,7 @@ type BadgeProps = {
  * hoe het ervoor staat). De status staat er altijd in tekst bij, de kleur is extra (WCAG 1.4.1).
  */
 const statusKleur: Record<string, 'groen' | 'blauw' | 'geel' | 'rood' | 'grijs'> = {
-  Besloten: 'groen', Uitgevoerd: 'groen', Afgerond: 'groen', 'In gebruik': 'groen', 'Naar de roadmap': 'groen',
+  Besloten: 'groen', Beantwoord: 'groen', 'Opgenomen in de roadmap': 'groen', Uitgevoerd: 'groen', Afgerond: 'groen', 'In gebruik': 'groen', 'Naar de roadmap': 'groen',
   'In uitvoering': 'blauw', 'In behandeling': 'blauw', 'In beoordeling': 'blauw', 'In ontwikkeling': 'blauw',
   Open: 'geel', Ingediend: 'geel', 'In onderzoek': 'geel', Uitgesteld: 'geel',
   Afgewezen: 'rood',

@@ -20,6 +20,8 @@ export type Agendapunt = {
 
 // Eén voorbeeldpunt voor het eerstvolgende PO-overleg, zodat "Bereid mijn overleg voor" iets laat zien
 const volgendePo = volgendeOverleggen(12).find((m) => m.overleg.id === 'po-overleg');
+// Survey december (Selmar): nieuwe vragen en ideeën zijn een vast agendapunt in de community-vergadering
+const volgendeCommunity = volgendeOverleggen(12).find((m) => m.overleg.id === 'community');
 let lijst: Agendapunt[] = volgendePo
   ? [
       {
@@ -34,7 +36,19 @@ let lijst: Agendapunt[] = volgendePo
       },
     ]
   : [];
-let volgendId = 2;
+if (volgendeCommunity) {
+  lijst.push({
+    id: 2,
+    overlegId: 'community',
+    datum: volgendeCommunity.datum,
+    onderwerp: 'Ingezonden vragen en ideeën',
+    toelichting: 'Vast agendapunt: het programmateam bespreekt de nieuwe vragen en ideeën bij de roadmap.',
+    doel: 'Informeren',
+    minuten: 15,
+    door: 'Programmateam',
+  });
+}
+let volgendId = 3;
 const luisteraars = new Set<() => void>();
 
 export function voegAgendapuntToe(punt: Omit<Agendapunt, 'id'>) {

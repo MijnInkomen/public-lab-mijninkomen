@@ -26,6 +26,7 @@ import '../../components/Formulier/Formulier.css';
 import {
   actieStatussen,
   alleGemeenten,
+  besluitenAfspraken,
   besluitStatussen,
   isEigenaar,
   isMijnActie,
@@ -63,7 +64,7 @@ const vandaag = () => {
 };
 
 /** Eén verplicht tekstveld met foutmelding, voor de formulieren hieronder */
-function Verplicht({ id, label, fout, children }: { id: string; label: string; fout?: string; children: ReactNode }) {
+export function Verplicht({ id, label, fout, children }: { id: string; label: string; fout?: string; children: ReactNode }) {
   return (
     <div className="mijninkomen-formulier__veld">
       <label htmlFor={id} className="mijninkomen-formulier__label">
@@ -202,6 +203,8 @@ function ActieToevoegen({ klaar }: { klaar: (melding?: string) => void }) {
   const [gemeente, setGemeente] = useState<Gemeente>(gebruiker.gemeente === 'Programmateam' ? alleGemeenten[0] : gebruiker.gemeente);
   const [streefdatum, setStreefdatum] = useState('');
   const [overleg, setOverleg] = useState('');
+  const [besluit, setBesluit] = useState('');
+  const besluiten = useBesluiten();
   const [fouten, setFouten] = useState<{ actie?: string; eigenaar?: string; streefdatum?: string }>({});
   const kopRef = useRef<HTMLHeadingElement>(null);
 
@@ -223,6 +226,7 @@ function ActieToevoegen({ klaar }: { klaar: (melding?: string) => void }) {
       eigenaar: eigenaar.trim(),
       eigenaarId: eigenaar.trim() === gebruiker.naam ? gebruiker.id : undefined,
       overleg: (overleg || undefined) as Overleg | undefined,
+      besluit: besluit || undefined,
       gemeente: soort === 'Landelijk' ? 'Alle' : gemeente,
       soort,
       streefdatum,
@@ -287,6 +291,18 @@ function ActieToevoegen({ klaar }: { klaar: (melding?: string) => void }) {
           </select>
         </div>
       </div>
+      {/* Survey december: een actie koppelen aan een besluit */}
+      <div className="mijninkomen-formulier__veld">
+        <label htmlFor="na-besluit" className="mijninkomen-formulier__label">Hoort bij besluit</label>
+        <select id="na-besluit" className="mijninkomen-formulier__invoer" value={besluit} onChange={(e) => setBesluit(e.target.value)}>
+          <option value="">Bij geen besluit</option>
+          {besluiten.map((b) => (
+            <option key={b.besluit} value={b.besluit}>
+              {b.besluit}
+            </option>
+          ))}
+        </select>
+      </div>
       <div className="mijninkomen-button-group">
         <Button type="submit" purpose="primary">Actie opslaan</Button>
         <Button type="button" purpose="subtle" onClick={() => klaar()}>Annuleren</Button>
@@ -299,8 +315,8 @@ function ActieToevoegen({ klaar }: { klaar: (melding?: string) => void }) {
  * Een rij met links het aantal resultaten en rechts de knop Toevoegen (keuze Isabella: rustig,
  * onder de zoekbalk en de filters). Het formulier opent onder de rij; daarna een melding.
  */
-function Toevoegen({ knop, aantal, formulier }: { knop: string; aantal: ReactNode; formulier: (klaar: (melding?: string) => void) => ReactNode }) {
-  const [open, setOpen] = useState(false);
+export function Toevoegen({ knop, aantal, formulier, beginOpen = false }: { knop: string; aantal: ReactNode; formulier: (klaar: (melding?: string) => void) => ReactNode; beginOpen?: boolean }) {
+  const [open, setOpen] = useState(beginOpen);
   const [melding, setMelding] = useState('');
   const knopRef = useRef<HTMLButtonElement>(null);
 
@@ -338,9 +354,12 @@ function Toevoegen({ knop, aantal, formulier }: { knop: string; aantal: ReactNod
 function BesluitenLogboek() {
   const mijn = useGebruiker().gemeente;
   const besluiten = useBesluiten();
+  const acties = useActies();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [zoek, setZoek] = useState('');
   const [status, setStatus] = useState('');
+  // Survey december: ook filteren op overleg
+  const [overlegF, setOverlegF] = useState('');
   const [gemeente, setGemeente] = useState('');
   const [vanaf, setVanaf] = useState('');
   const [tot, setTot] = useState('');
@@ -349,6 +368,7 @@ function BesluitenLogboek() {
     (b) =>
       (!zoek || b.besluit.toLowerCase().includes(zoek.toLowerCase())) &&
       (!status || b.status === status) &&
+      (!overlegF || b.overleg === overlegF) &&
       (!gemeente || b.gemeenten === 'Alle' || b.gemeenten.includes(gemeente as never)) &&
       // Datums als 'JJJJ-MM-DD' kun je gewoon als tekst vergelijken
       (!vanaf || b.datum >= vanaf) &&
@@ -356,10 +376,11 @@ function BesluitenLogboek() {
   );
 
   // Hoeveel filters aan staan (de zoekbalk telt niet mee), dit staat op de knop
-  const aantalFilters = [status, gemeente, vanaf, tot].filter(Boolean).length;
+  const aantalFilters = [status, overlegF, gemeente, vanaf, tot].filter(Boolean).length;
 
   function wisFilters() {
     setStatus('');
+    setOverlegF('');
     setGemeente('');
     setVanaf('');
     setTot('');
@@ -393,6 +414,15 @@ function BesluitenLogboek() {
             <option value="">Alle statussen</option>
             {besluitStatussen.map((s) => (
               <option key={s}>{s}</option>
+            ))}
+          </select>
+        </div>
+        <div className="mijninkomen-formulier__veld">
+          <label htmlFor="b-overleg" className="mijninkomen-formulier__label">Overleg</label>
+          <select id="b-overleg" className="mijninkomen-formulier__invoer" value={overlegF} onChange={(e) => setOverlegF(e.target.value)}>
+            <option value="">Alle overleggen</option>
+            {overleggen.map((o) => (
+              <option key={o.id}>{o.naam}</option>
             ))}
           </select>
         </div>
@@ -445,7 +475,19 @@ function BesluitenLogboek() {
             {resultaat.map((b) => (
               <tr key={b.besluit}>
                 <td><Datum iso={b.datum} /></td>
-                <td>{b.besluit}</td>
+                <td>
+                  {b.besluit}
+                  {/* Acties die bij dit besluit horen (survey december) */}
+                  {acties.some((a) => a.besluit === b.besluit) && (
+                    <>
+                      <br />
+                      <span className="mijninkomen-tabel__klein">
+                        Acties: {acties.filter((a) => a.besluit === b.besluit).map((a) => a.actie).join('; ')}{' '}
+                        <a href="/community/vergaderingen/actielijst">Naar de Actielijst</a>
+                      </span>
+                    </>
+                  )}
+                </td>
                 <td className="mijninkomen-tabel__klein">{b.overleg}</td>
                 <td>
                   {b.gemeenten === 'Alle' ? 'Alle gemeenten' : b.gemeenten.join(', ')}
@@ -554,6 +596,8 @@ function Actielijst() {
   const [status, setStatus] = useState('');
   const [alleenMijn, setAlleenMijn] = useState(false);
   const [zoek, setZoek] = useState('');
+  // Survey december: filteren op landelijk of lokaal
+  const [soort, setSoort] = useState('');
   const [open, setOpen] = useState<string | null>(null);
   const [melding, setMelding] = useState('');
   const knoppen = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -562,6 +606,7 @@ function Actielijst() {
     (a) =>
       (!zoek || `${a.actie} ${a.eigenaar}`.toLowerCase().includes(zoek.toLowerCase())) &&
       (!status || a.status === status) &&
+      (!soort || a.soort === soort) &&
       (!alleenMijn || isMijnActie(gebruiker, a)),
   );
 
@@ -589,6 +634,14 @@ function Actielijst() {
             {actieStatussen.map((s) => (
               <option key={s}>{s}</option>
             ))}
+          </select>
+        </div>
+        <div className="mijninkomen-formulier__veld">
+          <label htmlFor="a-soort" className="mijninkomen-formulier__label">Landelijk of lokaal</label>
+          <select id="a-soort" className="mijninkomen-formulier__invoer" value={soort} onChange={(e) => setSoort(e.target.value)}>
+            <option value="">Alle acties</option>
+            <option>Landelijk</option>
+            <option>Lokaal</option>
           </select>
         </div>
         <div className="mijninkomen-filters__vinkje">
@@ -640,6 +693,12 @@ function Actielijst() {
                         <>
                           <br />
                           <span className="mijninkomen-tabel__klein">Uit overleg: {a.overleg}</span>
+                        </>
+                      )}
+                      {a.besluit && (
+                        <>
+                          <br />
+                          <span className="mijninkomen-tabel__klein">Bij besluit: {a.besluit}</span>
                         </>
                       )}
                       {a.opmerking && (
@@ -713,6 +772,7 @@ function Actielijst() {
 export function VergaderingenAgendas() {
   return (
     <CommunityPagina onderdeel={vergaderingen.titel} titel={vergaderingen.agendaTitel} tekst={vergaderingen.agendaTekst}>
+      <p className="mijninkomen-home__sub">{vergaderingen.agendaGebruikers}</p>
       <AgendaKalender />
     </CommunityPagina>
   );
@@ -722,6 +782,20 @@ export function VergaderingenAgendas() {
 export function VergaderingenBesluiten() {
   return (
     <CommunityPagina onderdeel={vergaderingen.titel} titel={vergaderingen.besluitenTitel} tekst={vergaderingen.besluitenTekst}>
+      {/* Survey december (Hans en Paul): afspraken over wat erin komt en wie het bijhoudt. Voorbeeldtekst. */}
+      <details className="mijninkomen-uitklap mijninkomen-uitleg-klap">
+        <summary>
+          {besluitenAfspraken.vraag} <Badge />
+        </summary>
+        <div className="mijninkomen-uitleg-klap__inhoud">
+          <ul className="mijninkomen-lijst">
+            {besluitenAfspraken.items.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          <p className="mijninkomen-tabel__klein">{besluitenAfspraken.noot}</p>
+        </div>
+      </details>
       <BesluitenLogboek />
     </CommunityPagina>
   );

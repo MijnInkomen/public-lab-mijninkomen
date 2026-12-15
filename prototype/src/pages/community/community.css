@@ -346,19 +346,19 @@
   margin-top: var(--mijninkomen-space-s);
 }
 
-.mijninkomen-c-fasen--regelingen > div:has(.mijninkomen-regeling--in-gebruik) {
+.mijninkomen-c-fasen--regelingen > div:has(.mi-regeling--in-gebruik) {
   border-left-color: var(--mijninkomen-color-groen);
 }
 
-.mijninkomen-c-fasen--regelingen > div:has(.mijninkomen-regeling--in-ontwikkeling) {
+.mijninkomen-c-fasen--regelingen > div:has(.mi-regeling--in-ontwikkeling) {
   border-left-color: var(--mijninkomen-color-blauw);
 }
 
-.mijninkomen-c-fasen--regelingen > div:has(.mijninkomen-regeling--in-onderzoek) {
+.mijninkomen-c-fasen--regelingen > div:has(.mi-regeling--in-onderzoek) {
   border-left-color: var(--mijninkomen-color-geel);
 }
 
-.mijninkomen-c-fasen--regelingen > div:has(.mijninkomen-regeling--niet-in-gebruik) {
+.mijninkomen-c-fasen--regelingen > div:has(.mi-regeling--niet-in-gebruik) {
   border-left-color: var(--mijninkomen-form-border-color);
 }
 
@@ -411,6 +411,14 @@
   --overleg-vlak: var(--mijninkomen-color-blauw-licht);
   --overleg-kleur: var(--mijninkomen-color-blauw);
   --overleg-tekst: var(--mijninkomen-color-blauw);
+}
+
+/* Losse overleggen die iemand zelf toevoegt (alleen prototype): grijs, met een stippelrand */
+[class*='mijninkomen-agenda__item--los-'] {
+  --overleg-vlak: var(--mijninkomen-color-grijs-vlak);
+  --overleg-kleur: var(--mijninkomen-color-grijs);
+  --overleg-tekst: var(--mijninkomen-color-grijs-donker);
+  border-style: dashed;
 }
 
 .mijninkomen-agenda__item--community,
@@ -2368,6 +2376,8 @@
 .mijninkomen-bord__knop {
   display: block;
   width: 100%;
+  /* WCAG 2.5.8: klikvlak minstens 24 pixels hoog (check december) */
+  min-block-size: 24px;
   padding: 0;
   background: none;
   border: 0;
@@ -3660,13 +3670,15 @@
 /* ══ Hulp (review 10 december): rustig, smalle kaartjes, kleine keuzeknoppen ══ */
 .mijninkomen-hulp__rondleiding {
   display: flex;
+  /* WCAG 1.4.10: bij 400% zoom gaat de knop onder de tekst staan (check december) */
+  flex-wrap: wrap;
   gap: var(--mijninkomen-space-m);
   align-items: center;
   margin-bottom: var(--mijninkomen-space-l);
 }
 
 .mijninkomen-hulp__rondleiding > div {
-  flex: 1;
+  flex: 1 1 16rem;
 }
 
 .mijninkomen-hulp__rondleiding p {
@@ -4182,3 +4194,100 @@
   border-top: 1px solid var(--mijninkomen-border-color);
 }
 
+/* Regelingen als labels in Rollen en contactpersonen (survey december) */
+.mijninkomen-regelingen-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Banner "Voorbeelddata" bovenaan het uitgewerkte initiatief (survey december) */
+.mijninkomen-voorbeeldbanner {
+  margin: 0 0 var(--mijninkomen-space-l);
+  padding: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  border-left: 4px solid var(--mijninkomen-color-geel-donker);
+  border-radius: var(--mijninkomen-border-radius);
+  background-color: var(--mijninkomen-color-geel-licht);
+  font-weight: 600;
+}
+
+
+/* Home niveau 2: Wat MijnInkomen al kan (survey december) */
+.mijninkomen-home__alkan {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 var(--mijninkomen-space-s);
+  padding: 0;
+  list-style: none;
+}
+.mijninkomen-home__alkan li {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Vragen en ideeën (survey december) */
+.mijninkomen-vragen__stroom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-xs);
+  margin: 0 0 var(--mijninkomen-space-s);
+  padding: 0;
+  list-style: none;
+  counter-reset: stap;
+}
+.mijninkomen-vragen__stroom li {
+  counter-increment: stap;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--mijninkomen-border-radius);
+  background: var(--mijninkomen-color-groen-zeer-licht);
+}
+.mijninkomen-vragen__stroom li::before {
+  content: counter(stap) '. ';
+  font-weight: 700;
+}
+.mijninkomen-vragen__antwoord {
+  margin-top: var(--mijninkomen-space-s);
+}
+
+/* GBI-standaarden: vier blokjes met wat het is en de link */
+.mijninkomen-gbi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--mijninkomen-space-m);
+  margin: var(--mijninkomen-space-s) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mijninkomen-gbi__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: var(--mijninkomen-space-m);
+  border: 1px solid var(--mijninkomen-color-grijs-lijn);
+  border-radius: var(--mijninkomen-radius-groot);
+  background: var(--mijninkomen-color-wit);
+}
+
+/* Korte uitleg die je openklapt (besluitenlogboek, initiatieven) */
+.mijninkomen-uitleg-klap {
+  margin: 0 0 var(--mijninkomen-space-m);
+}
+.mijninkomen-uitleg-klap > summary {
+  padding: 0.6rem var(--mijninkomen-space-m);
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--mijninkomen-color-groen-donker);
+}
+.mijninkomen-uitleg-klap__inhoud {
+  padding: 0 var(--mijninkomen-space-m) var(--mijninkomen-space-s);
+}
+
+/* E-mailadressen bij contactpersonen: lange adressen breken netjes af */
+.mijninkomen-tabel__persoon a[href^="mailto:"],
+.mijninkomen-gemeente__mensen a[href^="mailto:"] {
+  display: block;
+  overflow-wrap: anywhere;
+}

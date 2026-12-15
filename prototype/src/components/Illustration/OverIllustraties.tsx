@@ -126,3 +126,21 @@ export function GroeiIllustratie() {
     </svg>
   );
 }
+
+/**
+ * Initiatief melden (december): een lamp, het idee, met een vinkje: je idee komt aan.
+ * Vervangt de drie poppetjes, die niet vertelden waar de pagina over gaat.
+ */
+export function IdeeIllustratie() {
+  return (
+    <svg className="mijninkomen-illustration" viewBox="0 0 420 300" aria-hidden="true" focusable="false">
+      <path d="M30 170C20 90 90 30 200 40s210 30 200 120-80 120-190 120S40 250 30 170z" fill={LICHT} />
+      <g stroke={GROEN} strokeWidth="9" strokeLinecap="round">
+        <path d="M210 38v-18M150 62l-12-13M270 62l12-13M124 120h-18M296 120h18" />
+      </g>
+      <path d="M210 66c-36 0-62 27-62 60 0 24 13 38 24 50 7 8 10 15 10 24h56c0-9 3-16 10-24 11-12 24-26 24-50 0-33-26-60-62-60z" fill="#ffffff" stroke={DONKER} strokeWidth="10" strokeLinejoin="round" />
+      <path d="M186 222h48M192 242h36" stroke={DONKER} strokeWidth="10" strokeLinecap="round" />
+      <path d="M190 128l14 14 26-28" fill="none" stroke={GROEN} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}

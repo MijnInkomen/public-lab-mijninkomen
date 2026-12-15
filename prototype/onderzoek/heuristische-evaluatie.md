@@ -228,6 +228,8 @@ In totaal heb ik 32 problemen gevonden: 14 op niveau 1, 15 op niveau 2 en 3 in d
 - Niet elk probleem moet worden opgelost. Soms is er een goede reden om iets zo te laten, zoals een vaste opbouw voor schermlezers. Die afweging leg ik vast.
 - Bij elke oplossing let ik op de WCAG: informatie nooit alleen met kleur, en wat je ziet, moet een schermlezer ook kunnen voorlezen.
 
+**Na de evaluatie:** welke ontwerpkeuzes ik daarna maakte, en waarom, staat in `design-decisions.md`.
+
 ---
 
 ## Bron

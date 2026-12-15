@@ -5,9 +5,9 @@
  * de M bestaat uit twee personen die elkaar een hand geven. De puntjes
  * op de i en de j zijn weggelaten, zodat alleen de twee hoofdjes opvallen.
  *
- * Het logo is een afbeelding (PNG met doorzichtige achtergrond) in src/assets.
- * Bij de echte bouw: vraag een SVG-versie van het definitieve logo, die blijft
- * op elk formaat scherp.
+ * Het logo is een SVG (vector) in src/assets: het blijft op elk formaat scherp.
+ * December: opnieuw opgebouwd uit het ontwerp van Isabella, met strakke randen
+ * (de eerdere PNG had vage randjes). De oude PNG's staan nog in assets, maar worden niet meer gebruikt.
  *
  * Twee varianten:
  *   - "volledig" → de M met de rest van het woord (in de kop van de site)
@@ -16,8 +16,8 @@
  * Toegankelijkheid: alt="MijnInkomen", zodat een schermlezer het logo
  * voorleest als het woord MijnInkomen.
  */
-import logoVolledig from '../../assets/logo-mijninkomen.png';
-import logoIcoon from '../../assets/logo-icoon.png';
+import logoVolledig from '../../assets/logo-mijninkomen.svg';
+import logoIcoon from '../../assets/logo-icoon.svg';
 import './Logo.css';
 
 type LogoProps = {

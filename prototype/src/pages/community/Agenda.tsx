@@ -33,7 +33,7 @@ import { Button } from '@nl-design-system-candidate/button-react/css';
 import { Heading } from '@nl-design-system-candidate/heading-react/css';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import '../../components/Formulier/Formulier.css';
-import { overlegMomenten, overleggen, type OverlegMoment } from '../../content/community';
+import { isLosOverleg, overlegMomenten, overleggen, voegOverlegToe, type OverlegMoment } from '../../content/community';
 import { Badge } from '../../components/Badge/Badge';
 import { voegAgendapuntToe, useAgendapunten, type Doel } from './agendapunten';
 import { TabelVak } from './CommunityPagina';
@@ -229,6 +229,88 @@ export function AgendapuntFormulier({
 
 const weekdagen = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag'];
 
+/** Zelf een overleg toevoegen (survey december, Vincent; alleen in het prototype) */
+function OverlegToevoegen({ klaar }: { klaar: (melding?: string) => void }) {
+  const [naam, setNaam] = useState('');
+  const [datum, setDatum] = useState('');
+  const [tijd, setTijd] = useState('14.00 – 15.00 uur');
+  const [waar, setWaar] = useState('Online (Teams)');
+  const [wie, setWie] = useState('De MijnInkomen-community');
+  const [waarover, setWaarover] = useState('');
+  const [fouten, setFouten] = useState<{ naam?: string; datum?: string }>({});
+  const kopRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => kopRef.current?.focus(), []);
+
+  function opslaan(e: FormEvent) {
+    e.preventDefault();
+    const nieuw: typeof fouten = {};
+    if (!naam.trim()) nieuw.naam = 'Geef het overleg een naam.';
+    if (!datum) nieuw.datum = 'Kies een datum.';
+    setFouten(nieuw);
+    const eerste = (['naam', 'datum'] as const).find((k) => nieuw[k]);
+    if (eerste) return document.getElementById(`no-${eerste}`)?.focus();
+    voegOverlegToe({ naam: naam.trim(), datum, tijd, waar, wie, waarover: waarover.trim() });
+    klaar(`"${naam.trim()}" staat nu in de agenda op ${voluit(datum)}.`);
+  }
+
+  const veld = (k: keyof typeof fouten) => ({
+    'aria-required': true,
+    'aria-invalid': fouten[k] ? true : undefined,
+    'aria-describedby': fouten[k] ? `no-${k}-fout` : undefined,
+    className: `mijninkomen-formulier__invoer${fouten[k] ? ' mijninkomen-formulier__invoer--fout' : ''}`,
+  });
+  const Fout = ({ k }: { k: keyof typeof fouten }) =>
+    fouten[k] ? (
+      <p id={`no-${k}-fout`} className="mijninkomen-formulier__fout">
+        <span aria-hidden="true">⚠ </span>
+        {fouten[k]}
+      </p>
+    ) : null;
+
+  return (
+    <form className="mijninkomen-init-paneel mijninkomen-toevoegen" onSubmit={opslaan} noValidate aria-labelledby="no-kop">
+      <h2 id="no-kop" ref={kopRef} tabIndex={-1} className="mijninkomen-actie-form__kop">
+        Overleg toevoegen
+      </h2>
+      <p className="mijninkomen-formulier__uitleg">Bijvoorbeeld een refinement met de community. Velden met een * zijn verplicht.</p>
+      <div className="mijninkomen-agendapunt__twee">
+        <div className="mijninkomen-formulier__veld">
+          <label htmlFor="no-naam" className="mijninkomen-formulier__label">Naam van het overleg<span aria-hidden="true"> *</span></label>
+          <Fout k="naam" />
+          <input id="no-naam" type="text" value={naam} onChange={(e) => setNaam(e.target.value)} {...veld('naam')} />
+        </div>
+        <div className="mijninkomen-formulier__veld">
+          <label htmlFor="no-datum" className="mijninkomen-formulier__label">Datum<span aria-hidden="true"> *</span></label>
+          <Fout k="datum" />
+          <input id="no-datum" type="date" min={vandaagIso()} value={datum} onChange={(e) => setDatum(e.target.value)} {...veld('datum')} />
+        </div>
+      </div>
+      <div className="mijninkomen-agendapunt__twee">
+        <div className="mijninkomen-formulier__veld">
+          <label htmlFor="no-tijd" className="mijninkomen-formulier__label">Tijd</label>
+          <input id="no-tijd" type="text" className="mijninkomen-formulier__invoer" value={tijd} onChange={(e) => setTijd(e.target.value)} />
+        </div>
+        <div className="mijninkomen-formulier__veld">
+          <label htmlFor="no-waar" className="mijninkomen-formulier__label">Waar</label>
+          <input id="no-waar" type="text" className="mijninkomen-formulier__invoer" value={waar} onChange={(e) => setWaar(e.target.value)} />
+        </div>
+      </div>
+      <div className="mijninkomen-formulier__veld">
+        <label htmlFor="no-wie" className="mijninkomen-formulier__label">Voor wie</label>
+        <input id="no-wie" type="text" className="mijninkomen-formulier__invoer" value={wie} onChange={(e) => setWie(e.target.value)} />
+      </div>
+      <div className="mijninkomen-formulier__veld">
+        <label htmlFor="no-waarover" className="mijninkomen-formulier__label">Waarover gaat het? (niet verplicht)</label>
+        <textarea id="no-waarover" rows={3} className="mijninkomen-formulier__invoer" value={waarover} onChange={(e) => setWaarover(e.target.value)} />
+      </div>
+      <div className="mijninkomen-button-group">
+        <Button type="submit" purpose="primary">Overleg opslaan</Button>
+        <Button type="button" purpose="subtle" onClick={() => klaar()}>Annuleren</Button>
+      </div>
+    </form>
+  );
+}
+
 export function AgendaKalender() {
   const [weergave, setWeergave] = useState<Weergave>('maand');
   const [datum, setDatum] = useState(vandaagIso());
@@ -242,6 +324,9 @@ export function AgendaKalender() {
   const [aandragen, setAandragen] = useState<{ overlegId: string; datum?: string; vanaf: 'balk' | 'details' } | null>(null);
   const [melding, setMelding] = useState('');
   const aandraagKnop = useRef<HTMLButtonElement>(null);
+  // Zelf een overleg toevoegen (alleen prototype)
+  const [overlegOpen, setOverlegOpen] = useState(false);
+  const overlegKnop = useRef<HTMLButtonElement>(null);
   const detailKnop = useRef<HTMLButtonElement>(null);
 
   function aandragenKlaar(nieuweMelding?: string) {
@@ -330,7 +415,7 @@ export function AgendaKalender() {
         <dt>Wie</dt>
         <dd>{m.overleg.wie}</dd>
       </dl>
-      <p className="mijninkomen-formulier__label">Vaste agenda</p>
+      <p className="mijninkomen-formulier__label">{isLosOverleg(m.overleg.id) ? 'Waarover' : 'Vaste agenda'}</p>
       <ol className="mijninkomen-agenda__punten">
         {m.overleg.agenda.map((punt) => (
           <li key={punt}>{punt}</li>
@@ -525,7 +610,7 @@ export function AgendaKalender() {
                 <Heading level={3}>{m.overleg.naam}</Heading>
                 <OverlegGegevens m={m} />
                 <OverlegVerslag m={m} />
-                <a href={overlegLink(m.overleg.id, m.datum)}>Alles van dit overleg</a>
+                {!isLosOverleg(m.overleg.id) && <a href={overlegLink(m.overleg.id, m.datum)}>Alles van dit overleg</a>}
               </li>
             ))}
           </ul>
@@ -550,10 +635,35 @@ export function AgendaKalender() {
         >
           Agendapunt aandragen
         </Button>
+        {/* Survey december (Vincent): zelf een overleg toevoegen, bijvoorbeeld een refinement. Alleen in het prototype. */}
+        <Button
+          ref={overlegKnop}
+          purpose="subtle"
+          iconStart={<Plus />}
+          aria-expanded={overlegOpen}
+          aria-controls="overleg-paneel"
+          onClick={() => {
+            setMelding('');
+            setOverlegOpen(!overlegOpen);
+          }}
+        >
+          Overleg toevoegen
+        </Button>
       </div>
       <p role="status" className="mijninkomen-actie-melding">
         {melding}
       </p>
+      <div id="overleg-paneel">
+        {overlegOpen && (
+          <OverlegToevoegen
+            klaar={(m) => {
+              setOverlegOpen(false);
+              setMelding(m ?? '');
+              requestAnimationFrame(() => overlegKnop.current?.focus());
+            }}
+          />
+        )}
+      </div>
       <div id="agendapunt-paneel">
         {aandragen?.vanaf === 'balk' && <AgendapuntFormulier overlegId={aandragen.overlegId} klaar={aandragenKlaar} />}
       </div>
@@ -603,9 +713,11 @@ export function AgendaKalender() {
             </>
           )}
           {/* Naar de pagina van dit overleg: voorbereiden, tijdens en na (review 9 december) */}
-          <p>
-            <a href={overlegLink(gekozen.overleg.id, gekozen.datum)}>Alles van dit overleg: voorbereiden, tijdens en na</a>
-          </p>
+          {!isLosOverleg(gekozen.overleg.id) && (
+            <p>
+              <a href={overlegLink(gekozen.overleg.id, gekozen.datum)}>Alles van dit overleg: voorbereiden, tijdens en na</a>
+            </p>
+          )}
           <OverlegVerslag m={gekozen} />
           {aandragen?.vanaf === 'details' ? (
             <AgendapuntFormulier overlegId={gekozen.overleg.id} datum={gekozen.datum} klaar={aandragenKlaar} />

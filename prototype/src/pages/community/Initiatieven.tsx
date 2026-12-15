@@ -18,7 +18,8 @@ import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Badge } from '../../components/Badge/Badge';
 import { Formulier, type Veld } from '../../components/Formulier/Formulier';
-import { beoordelingStappen, criteria, ingediend, initiatieven } from '../../content/community';
+import { beoordelingStappen, criteria, ingediend, initiatiefVoorbeeld, initiatieven, initiatievenBacklog } from '../../content/community';
+import { KnopLink } from '../../components/KnopLink/KnopLink';
 import { CommunityPagina, Datum, TabelVak } from './CommunityPagina';
 import { useGebruiker } from './gebruiker';
 import { IdeePad } from './IdeePad';
@@ -112,6 +113,17 @@ export function InitiatievenOverzicht() {
 
   return (
     <CommunityPagina onderdeel={initiatieven.titel} titel={initiatieven.backlogTitel} tekst={initiatieven.tekst}>
+      {/* Survey december (Paul): waarom staan initiatieven los van de backlog? Voorbeeldtekst. */}
+      <details className="mijninkomen-uitklap mijninkomen-uitleg-klap">
+        <summary>
+          {initiatievenBacklog.vraag} <Badge />
+        </summary>
+        <div className="mijninkomen-uitleg-klap__inhoud">
+          {initiatievenBacklog.tekst.map((t) => (
+            <Paragraph key={t}>{t}</Paragraph>
+          ))}
+        </div>
+      </details>
       <div className="mijninkomen-filters">
         <div className="mijninkomen-filters__vinkje">
           <input
@@ -126,10 +138,16 @@ export function InitiatievenOverzicht() {
           <label htmlFor="i-mijn">{initiatieven.alleenMijn}</label>
         </div>
       </div>
-      {/* aria-live: schermlezers horen hoeveel initiatieven er nu staan */}
-      <p className="mijninkomen-filters__aantal" aria-live="polite">
-        {lijst.length === 1 ? '1 initiatief' : `${lijst.length} initiatieven`}
-      </p>
+      {/* aria-live: schermlezers horen hoeveel initiatieven er nu staan.
+          Rechts: meteen een nieuw initiatief melden vanaf het overzicht (survey december) */}
+      <div className="mijninkomen-toevoegen__rij">
+        <p className="mijninkomen-filters__aantal" aria-live="polite">
+          {lijst.length === 1 ? '1 initiatief' : `${lijst.length} initiatieven`}
+        </p>
+        <KnopLink href="/community/initiatieven/melden" purpose="secondary">
+          + Initiatief melden
+        </KnopLink>
+      </div>
       <TabelVak label={initiatieven.backlogTitel}>
         <table className="mijninkomen-tabel mijninkomen-tabel--initiatieven">
           <thead>
@@ -151,7 +169,10 @@ export function InitiatievenOverzicht() {
               return (
                 <Fragment key={i.naam}>
                   <tr>
-                    <th scope="row">{i.naam}</th>
+                    <th scope="row">
+                      {/* Het uitgewerkte voorbeeld is klikbaar (survey december) */}
+                      {i.voorbeeld ? <a href={`/community/initiatieven/${initiatiefVoorbeeld.slug}`}>{i.naam}</a> : i.naam}
+                    </th>
                     <td>
                       {/* Een gemeente is een link naar de pagina van die gemeente */}
                       {gemeenteUitNaam(i.door) ? <a href={gemeenteLink(gemeenteUitNaam(i.door)!)}>{i.door}</a> : i.door}
@@ -167,6 +188,13 @@ export function InitiatievenOverzicht() {
                     {/* Van idee tot inwoner: de weg die het initiatief aflegt (review 9 december) */}
                     <td>
                       <IdeePad status={i.status} fase={i.fase} />
+                      {/* Wie het oppakt (survey december: "nog niet duidelijk wie wat oppakt") */}
+                      {i.opgepaktDoor && (
+                        <>
+                          <br />
+                          <span className="mijninkomen-tabel__klein">Opgepakt door: {i.opgepaktDoor}</span>
+                        </>
+                      )}
                       {i.toelichting && (
                         <>
                           <br />
@@ -289,3 +317,56 @@ export function InitiatievenMelden() {
     </CommunityPagina>
   );
 }
+
+/**
+ * NIVEAU 2 › Initiatieven › één uitgewerkt voorbeeld (survey december)
+ * Laat zien hoe een initiatief er helemaal uitziet: alle antwoorden uit het formulier, wie het oppakt,
+ * waar het bij hoort, de weg van idee tot inwoner, en wat er tot nu toe is gebeurd.
+ * Bovenaan staat duidelijk dat het voorbeelddata is.
+ */
+export function InitiatiefVoorbeeld() {
+  const v = initiatiefVoorbeeld;
+  const i = ingediend.find((x) => x.voorbeeld)!;
+  return (
+    <CommunityPagina onderdeel={initiatieven.titel} titel={v.naam} tekst="Een voorbeeld van een ingediend initiatief, van begin tot nu.">
+      <p className="mijninkomen-voorbeeldbanner" role="note">
+        {v.banner}
+      </p>
+      <section className="mijninkomen-home__vak mijninkomen-c-sectie" aria-labelledby="iv-waar">
+        <Heading level={2} appearance="level-4" id="iv-waar">Waar staat het?</Heading>
+        <IdeePad status={i.status} fase={i.fase} />
+      </section>
+      <section className="mijninkomen-home__vak mijninkomen-c-sectie" aria-labelledby="iv-gegevens">
+        <Heading level={2} appearance="level-4" id="iv-gegevens">Het initiatief</Heading>
+        <dl className="mijninkomen-gegevens">
+          {v.gegevens.map((g) => (
+            <div key={g.vraag}>
+              <dt>{g.vraag}</dt>
+              <dd>{g.antwoord}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section className="mijninkomen-home__vak mijninkomen-c-sectie" aria-labelledby="iv-tot-nu">
+        <Heading level={2} appearance="level-4" id="iv-tot-nu">Wat er tot nu toe is gebeurd</Heading>
+        <ol className="mijninkomen-besluit-tijdlijn">
+          {v.geschiedenis.map((g) => (
+            <li key={g.datum}>
+              <span className="mijninkomen-c-lijst__meta">
+                <Datum iso={g.datum} />
+              </span>
+              <strong>{g.wat}</strong>
+            </li>
+          ))}
+        </ol>
+        <Paragraph>
+          <strong>Volgende stap:</strong> {v.volgende}
+        </Paragraph>
+      </section>
+      <a href="/community/initiatieven">
+        Terug naar Ingediende initiatieven
+      </a>
+    </CommunityPagina>
+  );
+}
+

@@ -1,6 +1,6 @@
 # Fasering niveau 2 – de communityomgeving
 
-Door Isabella Jansen. Dit is een levend document: na elke stap in niveau 2 vul ik het aan. Per fase staat wat er veranderde en waar het vandaan kwam: van mijzelf, uit feedback, of uit een nieuw of verbeterd document. In de geschiedenis van GitLab is te zien wanneer ik wat heb toegevoegd. De fasering van niveau 1 staat in `fasering.md`.
+Door Isabella Jansen. Dit is een levend document: na elke stap in niveau 2 vul ik het aan. Per fase staat wat er veranderde en waar het vandaan kwam: van mijzelf, uit feedback, of uit een nieuw of verbeterd document. In de geschiedenis van GitLab is te zien wanneer ik wat heb toegevoegd. De fasering van niveau 1 staat in `fasering.md`. **Waarom** ik belangrijke keuzes maakte, met de onderbouwing, staat in `onderzoek/design-decisions.md`.
 
 **Waar komt een wijziging vandaan?**
 
@@ -171,6 +171,88 @@ Na de feedback heb ik gekeken wat MijnInkomen echt uniek, persoonlijk en duideli
 | 9 | **Eén pagina Instellingen.** De leesvoorkeuren en meldingen stonden onderaan Mijn gegevens. Nu staan ze overzichtelijk op een eigen pagina: Account › Instellingen. Daar kies je: **tekstgrootte in 5 maten** (Kleiner, Normaal, Groot, Groter, Grootst, met "Aa" in de echte maat), **licht, donker of zoals op je computer**, **meer contrast**, en of je een **samenvatting per e-mail** wilt: elke week, elke maand of nooit (met een voorbeeld van de mail). De donkere weergave is in het prototype een voorbeeld: het scherm wordt omgekeerd, foto's en de bij niet. Bij de echte bouw maak je beter aparte donkere kleuren. | Alles wat je zelf kunt instellen op één plek, zoals mensen dat van andere apps kennen. Vijf tekstmaten helpen slechtzienden; donker is prettig voor wie snel last heeft van fel licht. | Elke groep is een fieldset met een vraag (legend), met gewone keuzerondjes en vinkjes met een label. Tekst tot 150% zonder dat er iets wegvalt (WCAG 1.4.4). Contrast blijft in donker ongeveer gelijk. |
 | 10 | **Inloggen en beveiliging duidelijker.** Eerst stond er alleen "Heb je een nieuwe telefoon? Vraag een wijziging aan". Niet duidelijk waarom. Nu staat er: hoe je inlogt (e-mailadres, wachtwoord, code uit een app), waarom er een code van je telefoon nodig is (wie je wachtwoord heeft, kan er zonder jouw telefoon niet bij), en wat je doet als je een nieuwe telefoon hebt, je telefoon kwijt bent of je wachtwoord vergeten bent. | De pagina moet uitleggen waar de beveiliging goed voor is, anders snapt niemand waarom je beheer moet vragen bij een nieuwe telefoon. | Koppen per onderdeel, een genummerde lijst voor de stappen, teksten op B1. |
 
+## Fase 8 – Feedback uit de survey verwerkt (december)
+
+Zeven stakeholders vulden de vragenlijst in (Carl, Gert, Hans, José, Paul, Selmar en Vincent). Ze gaven het project gemiddeld 4,6 van de 5 sterren. Alle verbeterpunten staan in een keuzelijst voor Vincent, Selmar en José, met per punt een prioriteit (MoSCoW) en of wij de informatie al hebben. De punten die alleen over werking of vormgeving gaan, en waar geen nieuwe inhoud of beslissing voor nodig is, heb ik meteen gebouwd:
+
+| Pagina | Wat er is veranderd | Uit de survey |
+| --- | --- | --- |
+| Home | Nieuw blok "Veranderd in de roadmap": de laatste drie wijzigingen (voorbeelddata, straks uit Jira en GitHub) | 4 van de 7 willen dit op Home zien |
+| Besluitenlogboek | Filteren op overleg, naast status, gemeente en datum | "Handig om op Overleg, Gemeente en Status te kunnen filteren" |
+| Besluitenlogboek en Actielijst | Een actie koppelen aan een besluit: bij Actie toevoegen kies je het besluit. Bij het besluit staan de acties, bij de actie het besluit | "Actie bijzetten, ook bij besluiten" |
+| Actielijst | Filteren op landelijk of lokaal | "Filteren op lokaal/nationaal, anders wordt het een rijstebrij" |
+| Rollen en contactpersonen | De kolom "Wat doet de gemeente" is nu "Regelingen": per regeling een gekleurd label met de status in woorden, zoals "ALO: in gebruik" | "Labels welke regeling ze gebruiken, en kleur voor de status" |
+| Initiatieven | Bij elk initiatief staat wie het oppakt. Eén initiatief is helemaal uitgewerkt en klikbaar, met bovenaan "Voorbeelddata". Vanaf het overzicht meld je meteen een nieuw initiatief | "Werk er één fictief uit en maak het klikbaar", "Niet duidelijk wie wat oppakt", "Waarom kan ik hier geen nieuw idee toevoegen?" |
+
+Toegankelijk: nieuwe filters zijn gewone keuzelijsten met een label; de labels bij de regelingen hebben de status in woorden (niet alleen kleur, WCAG 1.4.1); de banner "Voorbeelddata" is tekst met een rand.
+
+Niet zelf gebouwd, maar voorgelegd: punten waar inhoud of een beslissing van MijnInkomen voor nodig is (GBI, de rollen en de stuurgroep, de governance, de jaardoelen, de voorwaarden, de juiste statussen per regeling, contactgegevens tonen, de menuvolgorde, een pagina "Vraag stellen").
+
+## Fase 9 – De punten van Selmar en José verwerkt (december)
+
+Selmar en José zijn de belangrijkste stakeholders. Daarom heb ik hun punten uit de survey meteen verwerkt, zonder te wachten op een keuze. In de keuzelijst staan ze op "Must have", met hun naam in de kolom "Gevraagd door". Moet er toch iets anders, dan horen we dat.
+
+| Pagina | Wat er is veranderd | Van |
+| --- | --- | --- |
+| Menu | "Roadmap & backlog" staat nu bovenaan, daarna pas "Vergaderondersteuning" | José |
+| Home | Nieuw blok "Wat MijnInkomen al kan": de regelingen die al af zijn, met een link naar de website | José |
+| Roadmap › Vragen en ideeën (nieuw) | Een communitylid stelt een vraag of draagt een idee aan: algemeen, over een epic of over een feature. Het programmateam beantwoordt het en kiest een status: "In behandeling", "Beantwoord", "Afgewezen" of "Opgenomen in de roadmap". Zo is er altijd terugkoppeling, en een archief | Selmar |
+| Tijdlijn | Bij elke epic staat de link "Vraag of idee bij deze epic". Het formulier opent dan meteen, met die epic al ingevuld | Selmar |
+| Agenda | Een vast agendapunt "Ingezonden vragen en ideeën" bij de community-vergadering | Selmar |
+| Agenda | Alleen de overleggen van de community, met een zin over de aparte website voor gebruikers (de link volgt) | José |
+| Rollen en contactpersonen | Amsterdam is nu meefinancierende stad. De rollen heten "Meefinancierende stad", "Gebruikende gemeente" en "Kandidaat-lid", en de stuurgroep is Den Haag, Utrecht en Amsterdam plus één vertegenwoordiger van de kleinere gemeenten. Ook nieuw: een schema van hoe de samenwerking is georganiseerd | Selmar en José |
+| Voorwaarden voor deelname | Minder dwingend: de zeven stappen staan bovenaan, de rest staat als "Eerste opzet" achter een uitklapper | José en Selmar |
+
+Toegankelijk: het schema van de organisatie is gewone HTML met koppen en lijsten, geen plaatje, dus een schermlezer leest het in dezelfde volgorde als je het ziet. Het formulier bij "Vragen en ideeën" heeft labels, sterretjes bij verplichte velden en foutmeldingen bij het veld. De status staat altijd in woorden, niet alleen in kleur.
+
+Nog open, omdat we daar eerst informatie van MijnInkomen voor nodig hebben: de jaardoelen bij de tijdlijn, de link naar de website voor gebruikers, Joris Pekel bij de contactpersonen, en de afspraken over wat er in het besluitenlogboek komt (voor het handboek).
+
+## Fase 10 – Jaarplan 2027 verwerkt (december)
+
+Met het **Jaarplan MijnInkomen 2027** (versie 1.0) konden we een punt van José afronden dat nog open stond: **de tijdlijn koppelen aan de jaardoelen**.
+
+| Pagina | Wat er is veranderd |
+| --- | --- |
+| Tijdlijn | De doelen voor 2027 komen nu uit het jaarplan: ALO met 90% minder administratief werk (ook geschikt voor kleinere gemeenten), bijzondere bijstand met 70% minder, wijzigingen doorgeven, en vijf generieke doelen. Het label "Voorstel" is weg; er staat nu de bron bij. De indeling in thema's blijft een voorstel. |
+| Tijdlijn en Backlog | Het derde tertiaal (T3 2026) loopt volgens het jaarplan tot half februari 2027. |
+| Rollen en contactpersonen, Status per regeling | Amsterdam: in de stuurgroep sinds augustus, ALO in ontwikkeling (live medio 2027). Den Haag: bijzondere bijstand wordt nog gebouwd. 's-Hertogenbosch: GBI-pilot, rol "Kandidaat-lid". |
+
+Het jaarplan noemt ons project zelf: bij programmadoel 5.1 wordt "de pilot met de HvA naar een samenwerkingsportaal" gebruikt om te bepalen hoe roadmapinformatie en bijdragen uit de community toegankelijk kunnen worden gemaakt.
+
+## Fase 11 – GBI-standaarden (feedback Hans Eggels, december)
+
+Hans Eggels (informatiearchitect Inkomen / GBI, Amsterdam) mailde op 15 december: zet op het besloten deel waar GBI aan werkt en waar je dat kunt vinden. Hij stuurde links en een stuk uit de domeinarchitectuur (GDAI).
+
+| Pagina | Wat er is veranderd | Bron |
+| --- | --- | --- |
+| Roadmap & backlog › GBI-standaarden (nieuw) | Wat de ontologie van Inkomen is, met links naar de officiële versie en de werkversie. Vier blokjes om wijzigingen te volgen op GitHub: de ontologie en de koppelvlakken Aanvragen, Behandelen en Beslissen, elk met één zin uitleg. Onderaan wat het betekent voor MijnInkomen (de pilot met 's-Hertogenbosch, koppelvlak Beslissen). | Feedback (mail Hans), Document (GDAI, Jaarplan 2027) |
+| Hulp en Bij | De uitleg per pagina en de woorden "GBI" en "ontologie" brengen je naar deze pagina. | Eigen keuze |
+
+De vier GitHub-links uit de mail van Hans staan er nu in: elk blokje gaat naar de lijst met wijzigingen (issues) van dat onderdeel.
+
+## Fase 12 – Bespreking surveyresultaten met Vincent (15 december)
+
+Op 15 december liepen we met Vincent (opdrachtgever) en Benito de keuzelijst uit de survey door. Vincent koos per punt Must, Should, Could of Won't, en of het alleen in het prototype komt of ook in de echte code. Wat in het prototype hoorde, heb ik meteen gebouwd:
+
+| Pagina | Wat er is veranderd | Bron |
+| --- | --- | --- |
+| Vergaderondersteuning › Agenda's | Nieuwe knop "Overleg toevoegen" naast "Agendapunt aandragen". Je vult een naam en datum in (verplicht), en eventueel tijd, plek, voor wie en waarover. Het overleg staat dan grijs met een stippelrand in de agenda. Alleen in het prototype; na verversen is het weg. | Survey (P2), keuze Vincent |
+| Steden › Status per regeling, Rollen en de gemeentepagina's | De status van een regeling heeft nu hetzelfde label als de tijdlijn: kleur, icoon én woord (in gebruik, in ontwikkeling, in onderzoek, niet in gebruik). | Survey (P24) |
+| Home (niveau 2) | Blok "Meedoen met MijnInkomen" met een knop naar de voorwaarden voor deelname. | Survey (P23) |
+| Initiatieven | Uitklapbare uitleg waarom initiatieven los van de backlog staan. | Survey (P26) |
+| Besluitenlogboek | Uitklapbare voorbeeldafspraken over wat er in het logboek komt en wie het bijhoudt. Moet nog met de community worden afgesproken. | Survey (P22) |
+
+Op niveau 1 (zie fasering.md, fase 13) kwamen er ook vier punten bij. Won't have: het filmpje, en de punten W15, P16 en P20. Ook de e-mailadressen bij de contactpersonen (P8) staan er nu in: Vincent gaf akkoord, en iedereen gaf in de survey toestemming voor contact. Ze staan in één apart bestand (`content/contactgegevens.ts`), zodat je ze makkelijk weer weghaalt of aanpast. Wie niet bij één gemeente hoort (Vincent en Paul Ruijgrok) staat onder "Ook betrokken". Telefoonnummers staan er bewust niet in.
+
+## Fase 13 – Controle op toegankelijkheid en logica (15 december)
+
+Ik heb het hele prototype gecontroleerd op WCAG 2.2 AA, NL Design System en logica (zie `onderzoek/wcag-nlds-evaluatie.md`). Wat er veranderde:
+
+- Een adres dat niet bestaat, toont nu de pagina "Deze pagina bestaat niet" in plaats van stil de homepage.
+- De knoppen op de Backlog zijn minstens 24 pixels hoog.
+- Op Hulp past de knop "Start de rondleiding" ook bij 400% zoom.
+- De voorbeelddata klopt met het Jaarplan 2027: Utrecht live in juni, Amsterdam in de stuurgroep, Enschede en Lelystad oriënteren zich nog, epics en features in Jira.
+
 ## Eigen initiatief: nog te testen met de opdrachtgever
 
 In de laatste sprint heb ik een paar dingen uit eigen initiatief toegevoegd. Het doel: de opdrachtgever en de stakeholders laten zien hoe makkelijk de samenwerkomgeving kan worden, bovenop wat ze zelf vroegen. Het gaat om:
@@ -183,9 +265,10 @@ Dit is nog niet getest met de opdrachtgever. Vindt de opdrachtgever het niets, d
 
 ## Wat er nog komt
 
-1. De doelen en de thema's van de roadmap bevestigen met de jaarplanning.
-2. Valideren met Selmar en José, en de testrondes met medestudenten en ouders. Daarin ook testen of Bij, de rondleiding en Hulp blijven.
-3. De laatste puntjes op de i met mijn team, en daarna de overdracht en het handboek.
+1. De keuzes van Vincent in de keuzelijst verwerken. Een paar punten wachten op informatie van MijnInkomen: de controle van de voorbeelden, het filmpje, Joris Pekel bij de contactpersonen en de link naar de website voor gebruikers.
+2. De indeling in thema's bevestigen. De doelen komen al uit het Jaarplan 2027.
+3. Testrondes met medestudenten en ouders, en zo mogelijk met Gert en Carl. Daarin ook testen of Bij, de rondleiding en Hulp blijven.
+4. De laatste puntjes op de i met mijn team, en daarna de overdracht en het handboek.
 
 ## Bewijsstukken per fase
 
@@ -197,4 +280,11 @@ Dit is nog niet getest met de opdrachtgever. Vindt de opdrachtgever het niets, d
 | 4 Overzichtelijker en levendiger | Eigen keuze | [Prototype versie 3](https://claude.ai/artifact/JhQMAcutRmxA7buTSndGDT), screenshots |
 | 5 Feedback op prototype | Feedback en document | Berichten van Vincent, stakeholderanalyse, Excel-roadmap, document van Fares |
 | 6 Feedback kennisdelingssessie | Feedback | Aantekeningen van 25 november, prototype |
+| 7 Laatste sprint (eigen initiatief) | Eigen keuze | Prototype, toegankelijkheid.md |
+| 8 Feedback uit de survey | Feedback | Survio-rapport (PDF), keuzelijst "Resultaten survey MijnInkomen" |
+| 9 Punten van Selmar en José | Feedback | Keuzelijst (kolom "Gevraagd door"), prototype |
+| 10 Jaarplan 2027 | Document | Jaarplan MijnInkomen 2027 (versie 1.0), tijdlijn in het prototype |
+| 11 GBI-standaarden | Feedback en document | Mail van Hans Eggels (15 december), GDAI |
+| Ontwerpkeuzes | | onderzoek/design-decisions.md |
+| WCAG- en NLDS-evaluatie | 3 problemen opgelost, voorbeelddata gelijkgetrokken met het jaarplan | onderzoek/wcag-nlds-evaluatie.md |
 | Alle fases | | AI-verantwoording.md, geschiedenis in GitLab |

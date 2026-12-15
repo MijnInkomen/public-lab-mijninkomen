@@ -80,7 +80,8 @@ export const projecten: Project[] = [
   },
   { slug: 'algemene-bijstand', naam: 'Algemene bijstand (ALO)', samenvatting: 'Geld om van te leven als je te weinig inkomen hebt en geen andere uitkering kunt krijgen.', soort: 'beschikbaar', status: 'In gebruik', gemeenten: 'Den Haag, Utrecht', bijgewerkt: '2026-06-01' },
   { slug: 'bbz', naam: 'Bbz (bijstand voor zelfstandigen)', samenvatting: 'Hulp voor ondernemers die tijdelijk te weinig inkomen hebben.', soort: 'beschikbaar', status: 'In gebruik', gemeenten: 'Den Haag', bijgewerkt: '2026-04-20' },
-  { slug: 'bijzondere-bijstand', naam: 'Bijzondere bijstand', samenvatting: 'Geld voor kosten die je echt moet maken, maar zelf niet kunt betalen.', soort: 'beschikbaar', status: 'In gebruik', gemeenten: 'Den Haag', bijgewerkt: '2026-03-30' },
+  // Jaarplan 2027: bijzondere bijstand wordt nog gebouwd (eerste versie T3 2026, live in 2027)
+  { slug: 'bijzondere-bijstand', naam: 'Bijzondere bijstand', samenvatting: 'Geld voor kosten die je echt moet maken, maar zelf niet kunt betalen. Een eerste versie van het aanvraagformulier en de afhandeling wordt gebouwd; het doel is live in 2027.', soort: 'bezig', status: 'In ontwikkeling', gemeenten: 'Den Haag', bijgewerkt: '2026-12-10' },
 
   // ── Waar we nu aan werken ──
   {
@@ -112,20 +113,29 @@ export const projecten: Project[] = [
       ],
     },
   },
-  { slug: 'aansluiting-amsterdam', naam: 'Aansluiting van Amsterdam', samenvatting: 'Amsterdam stapt in bij het ontwikkelteam. Samen met de andere gemeenten onderzoekt Amsterdam bijzondere bijstand.', soort: 'bezig', status: 'In onderzoek', gemeenten: 'Amsterdam', bijgewerkt: '2026-08-28' },
-  { slug: 'aansluiting-s-hertogenbosch', naam: "Aansluiting van 's‑Hertogenbosch", samenvatting: "'s‑Hertogenbosch doet een pilot met MijnInkomen voor algemene bijstand (ALO).", soort: 'bezig', status: 'In ontwikkeling', gemeenten: "'s-Hertogenbosch", bijgewerkt: '2026-10-01' },
+  { slug: 'aansluiting-amsterdam', naam: 'Aansluiting van Amsterdam', samenvatting: 'Amsterdam financiert mee, zit sinds augustus 2026 in de stuurgroep en wil medio 2027 live met ALO. Samen met de andere gemeenten onderzoekt Amsterdam bijzondere bijstand.', soort: 'bezig', status: 'In ontwikkeling', gemeenten: 'Amsterdam', bijgewerkt: '2026-08-28' },
+  { slug: 'aansluiting-s-hertogenbosch', naam: "Aansluiting van 's‑Hertogenbosch", samenvatting: "'s‑Hertogenbosch doet een GBI-pilot voor algemene bijstand (ALO), met een koppeling op CiVision. Die koppeling moet ook andere kleinere gemeenten helpen.", soort: 'bezig', status: 'In ontwikkeling', gemeenten: "'s-Hertogenbosch", bijgewerkt: '2026-10-01' },
   { slug: 'meer-regelingen-utrecht', naam: 'Meer regelingen in Utrecht', samenvatting: 'Utrecht onderzoekt of het ook bijzondere bijstand, Bbz en de U-pas via MijnInkomen gaat aanbieden.', soort: 'bezig', status: 'In onderzoek', gemeenten: 'Utrecht', bijgewerkt: '2026-09-20' },
   { slug: 'status-voor-inwoners', naam: 'Duidelijker status voor inwoners', samenvatting: 'Inwoners zien beter waar hun aanvraag is en wat de volgende stap is.', soort: 'bezig', status: 'In ontwikkeling', gemeenten: 'Alle gemeenten', bijgewerkt: '2026-09-30' },
 ];
 
 export const alKan = {
   titel: 'Wat MijnInkomen al kan',
-  tekst: 'Deze regelingen zijn af en worden al gebruikt in MijnInkomen.',
+  // Survey december: het woord "aanvraag", en het verschil met "Waar we nu aan werken"
+  // Survey december (José): het doel, en dat het altijd om oplossingen voor alle gemeenten gaat
+  tekst: 'Het doel is dat MijnInkomen op den duur alle inkomensregelingen ondersteunt, altijd met oplossingen die voor alle gemeenten werken. Deze aanvraagprocessen zijn af en worden al gebruikt in MijnInkomen. Wat nog wordt gebouwd, staat bij Waar we nu aan werken.',
+};
+
+// Survey december (Paul; should have volgens Vincent): het overzicht van regelingen per gemeente ook op de website.
+// Dezelfde gegevens en labels als "Status per regeling" op niveau 2.
+export const regelingenOverzicht = {
+  titel: 'Welke gemeente gebruikt welke regeling?',
+  tekst: 'Dezelfde gegevens als in de communityomgeving.',
 };
 
 export const nuBezig = {
   titel: 'Waar we nu aan werken',
-  tekst: 'Deze onderwerpen lopen nu. Bij elk onderwerp zie je hoe ver het is.',
+  tekst: 'Hier wordt nu aan gebouwd: nieuwe aanvraagprocessen en verbeteringen. Bij elk onderwerp zie je hoe ver het is. Wat al af is, staat bij Wat MijnInkomen al kan.',
 };
 
 /** De projecten die het laatst zijn bijgewerkt, nieuwste eerst (voor de homepage) */

@@ -19,8 +19,11 @@ import {
   InitiatievenBeoordeling,
   InitiatievenMelden,
   InitiatievenOverzicht,
+  InitiatiefVoorbeeld,
 } from './pages/community/Initiatieven';
 import { RoadmapBacklog, RoadmapKoppeling, RoadmapTijdlijn } from './pages/community/Roadmap';
+import { RoadmapVragen } from './pages/community/Vragen';
+import { RoadmapGbi } from './pages/community/Gbi';
 import { StedenRegelingen, StedenRollen, StedenVoorwaarden } from './pages/community/Steden';
 import { VergaderingenActies, VergaderingenAgendas, VergaderingenBesluiten } from './pages/community/Vergaderingen';
 import { Contact } from './pages/Contact';
@@ -29,9 +32,10 @@ import { InitiatiefMelden } from './pages/InitiatiefMelden';
 import { Inloggen } from './pages/Inloggen';
 import { Communitylid } from './pages/meer-weten/Communitylid';
 import { Kennismaking } from './pages/meer-weten/Kennismaking';
-import { Samenwerken } from './pages/meer-weten/Samenwerken';
+import { Samenwerken, SamenwerkenBouwt, SamenwerkenOrganisatie } from './pages/meer-weten/Samenwerken';
 import { Webinar } from './pages/meer-weten/Webinar';
 import { AlKan } from './pages/ontwikkelingen/AlKan';
+import { NietGevonden } from './pages/NietGevonden';
 import { NuBezig } from './pages/ontwikkelingen/NuBezig';
 import { ProjectDetail } from './pages/ontwikkelingen/ProjectDetail';
 import { Privacy } from './pages/Privacy';
@@ -55,6 +59,8 @@ const paginas: Record<string, Pagina> = {
   '/ontwikkelingen/nu': { titel: 'Waar we nu aan werken – Ontwikkelingen – MijnInkomen', inhoud: NuBezig },
   // Meer weten (met zijmenu)
   '/meer-weten': { titel: 'Hoe werken we samen? – Meer weten – MijnInkomen', inhoud: Samenwerken },
+  '/meer-weten/organisatie': { titel: 'Zo is het georganiseerd – Meer weten – MijnInkomen', inhoud: SamenwerkenOrganisatie },
+  '/meer-weten/bouwt-op': { titel: 'Waar MijnInkomen op bouwt – Meer weten – MijnInkomen', inhoud: SamenwerkenBouwt },
   '/meer-weten/webinar': { titel: 'Webinar – Meer weten – MijnInkomen', inhoud: Webinar },
   '/meer-weten/kennismaking': { titel: 'Kennismakingsgesprek – Meer weten – MijnInkomen', inhoud: Kennismaking },
   '/meer-weten/communitylid': { titel: 'Communitylid worden – Meer weten – MijnInkomen', inhoud: Communitylid },
@@ -75,10 +81,13 @@ const paginas: Record<string, Pagina> = {
   '/community/steden/voorwaarden': { titel: 'Voorwaarden voor deelname – Stand van zaken steden – Communityomgeving – MijnInkomen', inhoud: StedenVoorwaarden },
   '/community/roadmap': { titel: 'Tijdlijn – Roadmap & backlog – Communityomgeving – MijnInkomen', inhoud: RoadmapTijdlijn },
   '/community/roadmap/backlog': { titel: 'Backlog – Roadmap & backlog – Communityomgeving – MijnInkomen', inhoud: RoadmapBacklog },
+  '/community/roadmap/vragen': { titel: 'Vragen en ideeën – Roadmap & backlog – Communityomgeving – MijnInkomen', inhoud: RoadmapVragen },
+  '/community/roadmap/gbi': { titel: 'GBI-standaarden – Roadmap & backlog – Communityomgeving – MijnInkomen', inhoud: RoadmapGbi },
   '/community/roadmap/koppeling': { titel: 'Koppeling met Jira en GitHub – Roadmap & backlog – Communityomgeving – MijnInkomen', inhoud: RoadmapKoppeling },
   '/community/initiatieven': { titel: 'Ingediende initiatieven – Initiatieven – Communityomgeving – MijnInkomen', inhoud: InitiatievenOverzicht },
   '/community/initiatieven/beoordeling': { titel: 'Zo beoordelen we – Initiatieven – Communityomgeving – MijnInkomen', inhoud: InitiatievenBeoordeling },
   // Dezelfde naam als op niveau 1 en in de echte code: Initiatief melden
+  '/community/initiatieven/herinnering-aanvraag': { titel: 'Voorbeeld initiatief – Initiatieven – Communityomgeving – MijnInkomen', inhoud: InitiatiefVoorbeeld },
   '/community/initiatieven/melden': { titel: 'Initiatief melden – Initiatieven – Communityomgeving – MijnInkomen', inhoud: InitiatievenMelden },
   '/community/hulp': { titel: 'Hulp – Communityomgeving – MijnInkomen', inhoud: HulpPagina },
   '/community/account': { titel: 'Mijn gegevens – Account – Communityomgeving – MijnInkomen', inhoud: AccountGegevens },
@@ -106,7 +115,9 @@ function zoekPagina(pad: string): Pagina {
     const naam = projecten.find((p) => p.slug === slug)?.naam ?? 'Project';
     return { titel: `${naam} – Ontwikkelingen – MijnInkomen`, inhoud: () => <ProjectDetail slug={slug} /> };
   }
-  return paginas['/'];
+  // Onbekend adres: een eigen pagina in plaats van stil de homepage (WCAG- en NLDS-check december)
+  const community = pad === '/community' || pad.startsWith('/community/');
+  return { titel: 'Pagina niet gevonden – MijnInkomen', inhoud: () => <NietGevonden community={community} /> };
 }
 
 export function App() {

@@ -165,3 +165,38 @@
     display: none;
   }
 }
+
+/* Tekening met gebouwen rechts in de banner: de gebouwen staan op de onderrand van het groene vlak (zonder extra lijn, keuze Isabella) */
+.mijninkomen-hero--skyline {
+  padding-block: var(--mijninkomen-space-xl) 0;
+  overflow: hidden;
+}
+.mijninkomen-hero--skyline .mijninkomen-hero__inner {
+  grid-template-columns: minmax(26rem, 1fr) minmax(0, 1.35fr);
+  gap: var(--mijninkomen-space-l);
+}
+.mijninkomen-hero--skyline .mijninkomen-hero__tekst {
+  align-self: center;
+  padding-block-end: var(--mijninkomen-space-xl);
+}
+.mijninkomen-hero__skyline {
+  display: block;
+  align-self: end;
+  /* Iets breder en meer naar rechts: hij loopt tot over de rand van de inhoud (keuze Isabella) */
+  inline-size: calc(100% + var(--mijninkomen-space-xl));
+  max-inline-size: none;
+  block-size: auto;
+  margin-block-end: 0;
+}
+/* Smal scherm (of 400% zoom): de tekening onder de tekst, over de hele breedte */
+@media (max-width: 48rem) {
+  .mijninkomen-hero--skyline .mijninkomen-hero__inner {
+    grid-template-columns: 1fr;
+  }
+  .mijninkomen-hero--skyline .mijninkomen-hero__tekst {
+    padding-block-end: 0;
+  }
+  .mijninkomen-hero__skyline {
+    inline-size: 100%;
+  }
+}

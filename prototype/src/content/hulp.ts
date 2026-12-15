@@ -61,6 +61,8 @@ export const uitlegPerPagina: Record<string, UitlegStap[]> = {
     { tekst: 'Zoek een epic, filter op fase, of klap alles in één keer uit.', doel: '.mijninkomen-werkbalk' },
     { tekst: 'De tijdlijn: links de onderwerpen, in de kolommen de periodes. Klik op een epic voor de toelichting, de eigenaar en de leverancier.', doel: '#c-tijdlijn' },
   ],
+  '/community/roadmap/gbi': [{ tekst: 'Hier zie je waar GBI aan werkt: de ontologie en de koppelvlakken. Via de links lees je mee en praat je mee.', doel: '.mijninkomen-gbi' }],
+  '/community/roadmap/vragen': [{ tekst: 'Stel een vraag of draag een idee aan bij de roadmap. Het programmateam beantwoordt het, en in de lijst zie je de status.', doel: '.mijninkomen-tabel' }],
   '/community/roadmap/backlog': [{ tekst: 'Dezelfde epics zoals ze in Jira staan, en hoe ver ze zijn. Klik op een kaartje voor meer.', doel: '.mijninkomen-werkbalk' }],
   '/community/roadmap/koppeling': [{ tekst: 'Hier zie je wanneer de epics en features voor het laatst uit Jira en GitHub zijn bijgewerkt.' }],
   '/community/initiatieven': [
@@ -105,6 +107,9 @@ export const bijUitleg: UitlegStap[] = [
 
 /** Woorden waarmee Bij herkent welke pagina je bedoelt ("Ik snap de roadmap niet") */
 export const hulpWoorden: [string, string][] = [
+  ['ideeën', '/community/roadmap/vragen'],
+  ['gbi', '/community/roadmap/gbi'],
+  ['ontologie', '/community/roadmap/gbi'],
   ['backlog', '/community/roadmap/backlog'],
   ['jira', '/community/roadmap/koppeling'],
   ['github', '/community/roadmap/koppeling'],
