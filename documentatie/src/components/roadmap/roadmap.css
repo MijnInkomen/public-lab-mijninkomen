@@ -193,6 +193,22 @@
   cursor: pointer;
 }
 
+.mijninkomen-tijdlijn-tabel__row-title div {
+  display: flex;
+}
+
+.mijninkomen-tijdlijn-tabel__row-arrow {
+  transition: transform 200ms;
+}
+
+.arrow-closed {
+  transform: rotate(0);
+}
+
+.arrow-opened {
+  transform: rotate(90deg);
+}
+
 .mijninkomen-tijdlijn-tabel__row-title:hover {
   background-color: var(--basis-color-accent-1-bg-hover);
 }
@@ -201,13 +217,13 @@
   font-size: 0.9rem;
 }
 
-.mijninkomen-tijdlijn-tabel__row div:first-child {
+.mijninkomen-tijdlijn-tabel__row > div:first-child {
   position: sticky;
   left: 0;
   z-index: 2;
 }
 
-.mijninkomen-tijdlijn-tabel__row div {
+.mijninkomen-tijdlijn-tabel__row > div {
   padding: 0.5rem 0.5rem;
 }
 
@@ -222,11 +238,11 @@
   text-align: center;
 }
 
-.mijninkomen-tijdlijn-tabel__header div.mijninkomen-tijdlijn-tabel__header-current {
+.mijninkomen-tijdlijn-tabel__header > div.mijninkomen-tijdlijn-tabel__header-current {
   background-color: var(--basis-color-accent-1-color-default);
 }
 
-:is(.mijninkomen-tijdlijn-tabel__body, .mijninkomen-tijdlijn-tabel__header) .mijninkomen-tijdlijn-tabel__row div:not(:last-child) {
+:is(.mijninkomen-tijdlijn-tabel__body, .mijninkomen-tijdlijn-tabel__header) .mijninkomen-tijdlijn-tabel__row > div:not(:last-child) {
   border-right: 1px solid var(--basis-color-border-subtle);
 }
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { IconChevronRight } from "@tabler/icons-react";
 import type { filteredObj } from "./TijdlijnTabel";
 import { Badge } from "../home/Badge";
 import { Button, Heading, TableCell, TableHeaderCell, TableRow } from "@utrecht/component-library-react";
@@ -28,7 +29,12 @@ export function TijdlijnTabelRij({ name, currentTertiaalIdx, epics, idx, epicSel
   return (
     <div className="mijninkomen-tijdlijn-tabel__row">
       <div className="mijninkomen-tijdlijn-tabel__row-title" onClick={() => setOpened(!opened)}>
-        <Heading level={5}>{name}</Heading>
+        <div>
+          <IconChevronRight
+            className={`mijninkomen-tijdlijn-tabel__row-arrow arrow-${opened ? "opened" : "closed"}`}
+          />
+          <Heading level={5}>{name}</Heading>
+        </div>
         <p>{count} {count === 1 ? "epic" : "epics"}</p>
       </div>
       {!opened && (
