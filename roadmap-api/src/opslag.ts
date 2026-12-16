@@ -1,16 +1,28 @@
 import pg, { Client, Pool } from "pg";
-import { type publiekeEndpointType, type roadmapEndpointType, type EPIC_STATUSSEN } from "./server.ts";
+import { type publiekeEndpointType, type roadmapEndpointType } from "./server.ts";
 
 // De feature en epic structuur die de server creërt vanuit de github structuur
 export type epicType = Omit<featureType, "description"> & {
-  description: string | null,
+  code: string,
+  description?: string,
   features: featureType[],
-  gebruikers: null | string[]
+  tertialen?: string[],
+  progressie?: {
+    naam: typeof EPIC_PROGRESSIE_TYPES[number],
+    beschrijving: string,
+  },
+  release?: typeof EPIC_RELEASES[number],
+  ouder?: {
+    code: string,
+    beschrijving: string,
+  },
+  points?: number,
+  eigenaars?: string[],
 };
 export type featureType = {
-  status: issueOpslag["status"],
   title: string,
   description: string,
+  status: issueOpslag["status"] | null,
   labels: string[],
   isOpen: boolean,
 };
@@ -20,11 +32,19 @@ export type issueOpslag = {
   id: string,
   parent_id: string | null,
   issue_type: "feature" | "epic",
+  code: string | null,
   title: string,
   description: string | null,
-  gebruikers: string[] | null,
-  status: typeof EPIC_STATUSSEN[number] | null,
+  period: string[] | null,
+  progression_name: string | null,
+  progression_description: string | null,
+  release: typeof EPIC_RELEASES[number] | null,
+  jira_parent_code: string | null,
+  jira_parent_description: string | null,
+  story_points: number | null,
+  owner: string[]
   open: boolean,
+  status: typeof EPIC_STATUSSEN[number],
 };
 
 export type roadmapEpicType = {
@@ -55,17 +75,30 @@ export type publiekeEpicType = {
   gebruikers: string[],
 });
 
+export const EPIC_STATUSSEN = ["In Behandeling", "Trechter", "Refinement", "PI Ready"] as const;
+export const EPIC_RELEASES = ["Inari", "Junin", "Kivu"] as const;
+export const EPIC_PROGRESSIE_TYPES = ["ON_TRACK", "AT_RISK_TAME", "AT_RISK_DEPENDENCEIS", "AT_RISK_DANGEROUS"] as const;
+
 const MAAK_TABLE = `
   CREATE TABLE IF NOT EXISTS issues (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     parent_id uuid,
     issue_type text NOT NULL
       CHECK (issue_type IN ('epic', 'feature')),
+    code text,
     title text NOT NULL,
     description text,
-    gebruikers text[],
-    open boolean DEFAULT FALSE,
-    status text NOT NULL DEFAULT 'In Behandeling',
+    period text[],
+    progression_name text,
+    progression_description text,
+    release text
+      CHECK (release IN ('Inari', 'Junin', 'Kivu', NULL)),
+    jira_parent_code text,
+    jira_parent_description text,
+    story_points real,
+    owners text[],
+    open boolean,
+    status text
       CHECK (status IN ('In Behandeling', 'Trechter', 'Refinement', 'PI Ready')),
     CONSTRAINT fk_features_epics FOREIGN KEY (parent_id)
       REFERENCES issues(id)
@@ -88,18 +121,26 @@ const MAAK_TABLE = `
   CREATE INDEX IF NOT EXISTS is_afgemaakt
     ON issues (id, open);
   CREATE INDEX IF NOT EXISTS welke_labels
-    ON issue_labels (issue_id, label)
+    ON issue_labels (issue_id, label);
 `;
 
 export function slaEpicOp(epic: epicType) {
-  const {title, description, isOpen, status, gebruikers } = epic;
+  const {
+    title, description, status, isOpen, code, tertialen,
+    progressie, release, ouder, points, eigenaars
+  } = epic;
+
   return {
     text: `
-      INSERT INTO issues (issue_type, title, description, gebruikers, open${status ? ", status": ""})
-      VALUES ('epic', $1, $2, $3, $4${status ? ", $5" : ""})
+      INSERT INTO issues (issue_type, code, title, description, period, progression_name, progression_description,
+      release, jira_parent_code, jira_parent_description, story_points, owners, open, status)
+      VALUES ('epic', $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
       RETURNING id;
     `,
-    values: [title, description, gebruikers, isOpen].concat(status ? [status] : [])
+    values: [
+      code, title, description, tertialen, progressie?.naam, progressie?.beschrijving, release,
+      ouder?.code, ouder?.beschrijving, points, eigenaars, isOpen, status
+    ]
   }
 }
 
@@ -107,11 +148,11 @@ export function slaFeatureOp(epicId: string, feature: featureType) {
   const { title, description, isOpen, status } = feature;
   return {
     text: `
-      INSERT INTO issues (issue_type, parent_id, title, description, open${status ? ", status" : ""})
-      VALUES ('feature', $1, $2, $3, $4${status ? ", $5" : ""})
+      INSERT INTO issues (issue_type, parent_id, title, description, open, status)
+      VALUES ('feature', $1, $2, $3, $4, $5)
       RETURNING id;
     `,
-    values: [epicId, title, description, isOpen].concat(status ? [status] : [])
+    values: [epicId, title, description, isOpen, status]
   }
 }
 

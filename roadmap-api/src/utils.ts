@@ -1,4 +1,7 @@
 import { setTimeout, clearTimeout } from "node:timers";
+import toml from "toml";
+import { EPIC_STATUSSEN, type featureType, type epicType } from "./opslag.ts";
+import type { githubFeatureType, githubEpicType, githubResponseType } from "./github.ts";
 
 type gedbouncdeFunctie = {
   (...args: any[]): any,
@@ -28,4 +31,92 @@ export function creëerDebouncer(callback: Function, wachtPeriode: number) {
   }
 
   return gedbouncde;
+}
+
+export function verwerkGithubResponse(response: githubResponseType["repository"]): epicType[] {
+  const epics: epicType[] = [];
+
+  for (const epic of response.epics.nodes) {
+    const vertaaldeEpic = vertaalGitHubEpic(epic);
+    if (!vertaaldeEpic) {
+        continue;
+    }
+
+    for (const feature of epic.subIssues.nodes) {
+        const vertaaldeFeature = vertaalGitHubFeature(feature);
+        if (!vertaaldeFeature) {
+            continue;
+        }
+
+        vertaaldeEpic.features.push(vertaaldeFeature);
+    }
+
+    epics.push(vertaaldeEpic);
+  }
+  console.log(epics)
+  return epics;
+}
+
+export function vertaalGitHubFeature(issue: githubFeatureType): featureType | null {
+  const feature: featureType = {
+    title: issue.title,
+    description: issue.body,
+    labels: issue.labels.nodes.map((label) => label.name),
+    isOpen: issue.state === "OPEN",
+    status: null,
+  };
+  feature.status = getStatus(feature.labels);
+
+  return feature
+}
+
+export function vertaalGitHubEpic(issue: githubEpicType): epicType | null {
+  const epic: epicType = {
+    code: "",
+    title: issue.title,
+    description: undefined,
+    tertialen: undefined,
+    progressie: undefined,
+    release: undefined,
+    labels: issue.labels.nodes.map((label) => label.name),
+    isOpen: issue.state === "OPEN",
+    status: null,
+    features: [] as featureType[],
+  };
+  epic.status = getStatus(epic.labels);
+  if (!epic.status) {
+    return null;
+  }
+
+  try {
+    // Github Epics moeten in hun body toml gebruiken
+    // Hierdoor kunnen beide de beschrijving en gebruikers opgehaald worden uit de bodies
+    // Als de body geen description en gebuikers heeft in toml, is deze oncompleet / ongeformuleerd
+    const { code, beschrijving, tertialen, progressie, points, ouder, eigenaars } = toml.parse(issue.body);
+    if (typeof beschrijving !== "string" || typeof code !== "string") {
+      return null;
+    }
+
+    epic.code = code;
+    epic.description = beschrijving;
+    epic.tertialen = tertialen ?? [];
+    epic.progressie = progressie;
+    epic.points = points;
+    epic.ouder = ouder;
+    epic.eigenaars = eigenaars;
+  } catch(e) {
+    console.error(e);
+    return null;
+  }
+
+  return epic;
+}
+
+function getStatus(labels: string[]): null | typeof EPIC_STATUSSEN[number] {
+  for (const status of EPIC_STATUSSEN) {
+    if (labels.includes(status)) {
+      return status;
+    }
+  }
+  return null;
 }

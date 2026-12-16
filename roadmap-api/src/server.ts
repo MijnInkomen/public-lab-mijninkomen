@@ -1,13 +1,11 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import toml from "toml";
 import { valideerWebhookEvent,valideerWebhookSignature, verzoekGitHubData, type githubEpicType, type githubFeatureType, type githubResponseType } from './github.ts';
 import { Opslag, type epicType, type featureType } from './opslag.ts';
 import { ROLLEN, type Keycloak } from './keycloak.ts';
-import { creëerDebouncer } from './utils.ts';
+import { creëerDebouncer, vertaalGitHubEpic, vertaalGitHubFeature, verwerkGithubResponse } from './utils.ts';
 
 const MAX_GROOTTE_BODY = 25 * 1024 * 1024;
 const UPDATE_DEBOUNCE_GROOTTE = 5 * 60 * 1000;
-export const EPIC_STATUSSEN = ["In Behandeling", "Trechter", "Refinement", "PI Ready"] as const;
 
 export type publiekeEndpointType = "huidig" | "toekomstig";
 export type roadmapEndpointType = "roadmap" | "innovatie";
@@ -121,67 +119,6 @@ function stuurStatus(antwoord: ServerResponse, statusCode: number) {
   antwoord.end()
 }
 
-function verwerkGithubResponse(response: githubResponseType["repository"]): epicType[] {
-  const epics: epicType[] = [];
-
-  for (const epic of response.epics.nodes) {
-    const vertaaldeEpic = vertaalGitHubEpic(epic);
-    vertaaldeEpic.features = epic.subIssues.nodes.map(
-      (feature) => vertaalGitHubFeature(feature)
-    );
-
-    epics.push(vertaaldeEpic);
-  }
-  console.log(epics)
-  return epics;
-}
-
-function vertaalGitHubFeature(issue: githubFeatureType): featureType {
-  const feature: featureType = {
-    title: issue.title,
-    description: issue.body,
-    labels: issue.labels.nodes.map((label) => label.name),
-    isOpen: issue.state === "OPEN",
-    status: null,
-  };
-  feature.status = getStatus(feature.labels);
-
-  return feature
-}
-
-class GithubTOMLBodyError extends Error {}
-function vertaalGitHubEpic(issue: githubEpicType): epicType {
-  const epic: epicType = {
-    title: issue.title,
-    description: null,
-    labels: issue.labels.nodes.map((label) => label.name),
-    isOpen: issue.state === "OPEN",
-    status: null,
-    gebruikers: null,
-    features: [],
-  };
-  epic.status = getStatus(epic.labels);
-
-  try {
-    // Github Epics moeten in hun body toml gebruiken
-    // Hierdoor kunnen beide de beschrijving en gebruikers opgehaald worden uit de bodies
-    // Als de body geen description en gebuikers heeft in toml, is deze oncompleet / ongeformuleerd
-    const { beschrijving, gebruikers } = toml.parse(issue.body);
-    if (typeof beschrijving !== "string" || !Array.isArray(gebruikers)) {
-      throw new Error("Github: Toml bodies hebben niet de goede structuur");
-    }
-
-    epic.description = beschrijving;
-    epic.gebruikers = gebruikers;
-  } catch(e) {
-    if (e instanceof GithubTOMLBodyError) {
-      console.error(e);
-    }
-  }
-
-  return epic;
-}
-
 export async function verwerkUpdateVerzoek(opslag: Opslag) {
   const result = await verzoekGitHubData();
   if (!result) {
@@ -215,13 +152,4 @@ function leesHeading(verzoek: IncomingMessage, header: string) {
   }
 
   return waarde ? waarde.trim() : null;
-}
-
-function getStatus(labels: string[]): null | typeof EPIC_STATUSSEN[number] {
-  for (const status of EPIC_STATUSSEN) {
-    if (labels.includes(status)) {
-      return status;
-    }
-  }
-  return null;
 }

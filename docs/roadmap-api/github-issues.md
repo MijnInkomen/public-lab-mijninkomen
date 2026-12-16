@@ -20,7 +20,7 @@ Deze informatie moet, of wordt al automatisch, toegevoegd aan de issues binnen G
 
 Nadat een issue is gecreëerd op GitHub wordt die niet automatisch ingeladen bij de volgende vernieuwing van de Roadmap-API. Dit komt doordat de Roadmap-API alleen de informatie en sub-issues ophaalt als de issues een "Epic" label heeft. Hierbij worden de sub-issues allemaal beschouwd als Features. Als je dus een issue wil toevoegen aan de API moet de issues, of de parent van de issue, de "Epic" label hebben. In de toekomst is het idee om ook te implementeren dat sub-issues alleen worden opgehaald als ze de "Feature" label hebben, maar dat is nog niet geïmplementeerd.
 
-#### Issue fases: In Behandeling / Trechter / Refinement / PI Ready **-verplicht**
+#### Issue status: In Behandeling / Trechter / Refinement / PI Ready **-verplicht**
 
 Deze label hoef je zelf niet te zetten op de issues en wordt automatisch gezet bij de transitie van Jira naar GitHub. Deze moet wel handmatig bij gehouden worden door het veranderen van de status label wanneer een issue naar de volgende status hoort te gaan.
 
@@ -42,26 +42,6 @@ Het grootste verschil tussen labels en attributen ligt in de eigenschap en sterk
 
 Om die problemen tegen te gaan is ervoor gekozen om structuur te brengen in de body van de epics. Binnen dit systeem bevat de body van een epic niet gewoon de beschrijving van de epic, de body wordt binnen de API gezien als een [toml-string](https://toml.io/en/). Het voordeel hiervan is dat meer informatie kan bestaan binnen de issues. Daarnaast wordt toml niet tegengehouden door de zwaktes die labels hebben. Ook is toml een simpele taal om te leren en gemaakt om makkelijk lees- en schrijfbaar te zijn voor mensen. Het enige nadeel is dat dit wel betekent dat epics hun bodies goed geformuleerd moeten worden, voordat de API de juiste informatie kan opslaan in de database. De API slaat namelijk null op voor attributen die horen te staan in de toml, als de body geen toml is. Hierdoor is het nodig om per epic te checken of er een beschrijving mist. Als er geen beschrijving is voor een epic, dan weetje daardoor dat die epic nog niet goed geformuleerd is. Wat je dan kan vermelden in de front-end.
 
-#### beschrijving
-
-- Description
-
-    Aangezien de body van de issue nu niet meer gebruikt kan worden als body, moet de beschrijving ook als eigenschap staan binnen de toml-body. Hierin wordt dan de beschrijving van de issue vermeldt.
-
-- Type
-
-    !string
-
-- Syntax
-
-    `beschrijving = "<string>"`
-
-- Toml Example
-
-    ```toml
-    beschrijving = "Dit is mijn beschrijving"
-    ```
-
 #### code
 
 - Description
@@ -80,6 +60,26 @@ Om die problemen tegen te gaan is ervoor gekozen om structuur te brengen in de b
 
     ```toml
     code = "TIO-67"
+    ```
+
+#### beschrijving
+
+- Description
+
+    Aangezien de body van de issue nu niet meer gebruikt kan worden als body, moet de beschrijving ook als eigenschap staan binnen de toml-body. Hierin wordt dan de beschrijving van de issue vermeldt.
+
+- Type
+
+    !string
+
+- Syntax
+
+    `beschrijving = "<string>"`
+
+- Toml Example
+
+    ```toml
+    beschrijving = "Dit is mijn beschrijving"
     ```
 
 #### tertialen
@@ -170,4 +170,24 @@ Om die problemen tegen te gaan is ervoor gekozen om structuur te brengen in de b
         code = "RMAP-67",
         beschrijving = "Dit is een ouder hun beschrijving!"
     }
+    ```
+
+#### eigenaars
+
+- Description
+
+    Binnen deze attribuut komt te staan wie de issue beheren.
+
+- Type
+
+    string[]
+
+- Syntax
+
+    `eigenaars = [<string>, ...]`
+
+- Toml Example
+
+    ```toml
+    eigenaars = ["Foo", "Bar", "Baz"]
     ```
