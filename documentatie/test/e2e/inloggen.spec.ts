@@ -45,7 +45,7 @@ test('zonder login is er geen Roadmap en is de inhoud afgeschermd', async ({ pag
 
   expect((await request.get(`${websiteURL}/community/roadmap.json`)).status()).toBe(401);
 
-  await page.goto(`${websiteURL}/roadmap/`);
+  await page.goto(`${websiteURL}/roadmap/tijdlijn/`);
   await expect(page.getByRole('heading', { name: 'Inloggen als communitylid' })).toBeVisible();
 });
 
@@ -86,11 +86,11 @@ test('na inloggen navigeer je via het zijmenu van de communityomgeving tot je ui
   await balk.getByRole('link', { name: 'Communityomgeving' }).click();
   await expect(page.getByRole('heading', { name: "Agenda's", level: 1 })).toBeVisible();
   const zijmenu = page.locator('.theme-doc-sidebar-menu');
-  for (const item of ['Home', 'Vergaderondersteuning', 'Stand van zaken steden', 'Roadmap & backlog', 'Initiatieven', 'Account']) {
+  for (const item of ['Home', 'Vergaderondersteuning', 'Stand van zaken steden', 'Roadmap', 'Initiatieven', 'Account']) {
     await expect(zijmenu.getByRole('link', { name: item, exact: true })).toBeVisible();
   }
-  await zijmenu.getByRole('link', { name: 'Roadmap & backlog' }).click();
-  await expect(page.getByRole('heading', { name: 'Roadmap', level: 1 })).toBeVisible();
+  await zijmenu.getByRole('link', { name: 'Roadmap' }).click();
+  await expect(page.getByRole('heading', { name: 'Tijdlijn', level: 1 })).toBeVisible();
   await zijmenu.getByRole('link', { name: 'Account', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Mijn gegevens', level: 1 })).toBeVisible();
   await expect(zijmenu.getByRole('link', { name: 'Vergaderondersteuning' })).toBeVisible();
