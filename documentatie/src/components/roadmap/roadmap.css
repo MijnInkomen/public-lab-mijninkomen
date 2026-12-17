@@ -9,22 +9,23 @@
   margin-block-start: 2rem;
 }
 
-.mijninkomen-backlog-filters {
+.mijninkomen-roadmap-filters {
   display: flex;
   gap: 0.5rem 1rem;
   align-items: center;
 }
 
-.mijninkomen-backlog-filter__container {
+.mijninkomen-roadmap-filter__container {
   min-width: 0;
   flex: 1 1;
 }
 
-.mijninkomen-backlog-filter__container .mijninkomen-backlog-filter__label {
+.mijninkomen-roadmap-filter__container .mijninkomen-roadmap-filter__label {
+  display: block;
   color: var(--basis-heading-color);
 }
 
-.mijninkomen-backlog-filter__container .mijninkomen-backlog-filter {
+.mijninkomen-roadmap-filter__container .mijninkomen-roadmap-filter {
   border-radius: 8px;
 }
 

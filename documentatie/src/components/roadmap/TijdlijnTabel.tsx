@@ -6,6 +6,7 @@ import { TijdlijnTabelRij } from "./TijdlijnTabelRij";
 import { Badge } from "../home/Badge";
 import { TijdlijnEpicCard } from "./TijdlijnEpicCard";
 import { maandenVanTertiaal } from "./utils";
+import { TijdlijnFilters } from "./TijdlijnFilters";
 
 const RELEASES = ["Inari", "Junin", "Kivu"] as const;
 const PROGRESSIE_TYPES = ["ON_TRACK", "AT_RISK_TAME", "AT_RISK_DEPENDENCEIS", "AT_RISK_DANGEROUS"] as const;
@@ -189,6 +190,7 @@ export function TijdlijnTabel({ input } : { input: input }) {
   const currTertiaalIdx = Math.ceil(currMonth / 4) - 1;
   return (
     <>
+      <TijdlijnFilters backlog={backlog} setFilter={updateFilter} />
       <p className="mijninkomen-backlog-counter">{`${count} ${count == 1 ? "epic" : "epics"}`}</p>
       <section className="mijninkomen-tijdlijn-tabel__container">
         <div className="mijninkomen-tijdlijn-tabel">

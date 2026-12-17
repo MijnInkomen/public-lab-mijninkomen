@@ -52,16 +52,16 @@ export function BacklogFilters({ backlog, setFilter }: filterPropType) {
   useEffect(() => setFilter(filterEpics));
 
   return (
-    <div className="mijninkomen-backlog-filters">
-      <FormField className="mijninkomen-backlog-filter__container">
-        <FormLabel htmlFor="zoek-filter" className="mijninkomen-backlog-filter__label">Zoeken</FormLabel>
-        <Textbox id="zoek-filter" className="mijninkomen-backlog-filter"
+    <div className="mijninkomen-roadmap-filters">
+      <FormField className="mijninkomen-roadmap-filter__container">
+        <FormLabel htmlFor="zoek-filter" className="mijninkomen-roadmap-filter__label">Zoeken</FormLabel>
+        <Textbox id="zoek-filter" className="mijninkomen-roadmap-filter"
           onInput={(e) => setTextFilter(e.currentTarget.value.toLowerCase())}
         />
       </FormField>
-      <FormField className="mijninkomen-backlog-filter__container">
-        <FormLabel className="mijninkomen-backlog-filter__label">Onderdeel</FormLabel>
-        <Select className="mijninkomen-backlog-filter" defaultValue=""
+      <FormField className="mijninkomen-roadmap-filter__container">
+        <FormLabel className="mijninkomen-roadmap-filter__label">Onderdeel</FormLabel>
+        <Select className="mijninkomen-roadmap-filter" defaultValue=""
           onInput={(e) => setOnderdeelFilter(e.currentTarget.value)}
         >
           <SelectOption value="">Alle</SelectOption>
@@ -70,9 +70,9 @@ export function BacklogFilters({ backlog, setFilter }: filterPropType) {
           ))}
         </Select>
       </FormField>
-      <FormField className="mijninkomen-backlog-filter__container">
-        <FormLabel className="mijninkomen-backlog-filter__label">Tertiaal</FormLabel>
-        <Select className="mijninkomen-backlog-filter" defaultValue=""
+      <FormField className="mijninkomen-roadmap-filter__container">
+        <FormLabel className="mijninkomen-roadmap-filter__label">Tertiaal</FormLabel>
+        <Select className="mijninkomen-roadmap-filter" defaultValue=""
           onInput={(e) => setTertiaalFilter(e.currentTarget.value)}
         >
           <SelectOption value="">Alle</SelectOption>

@@ -1,11 +1,12 @@
 import { FormField, FormLabel, Textbox, Select, SelectOption } from "@utrecht/component-library-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { STATUSSEN, type epicType } from "./RoadmapBacklog";
 
 export type filterPropType = {
+  backlog: epicType[]
   setFilter: (filter: (epic: epicType) => boolean) => void
 };
-export function BacklogFilters({ setFilter }: filterPropType) {
+export function TijdlijnFilters({ setFilter }: filterPropType) {
   const [textFilter, setTextFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   
@@ -15,7 +16,7 @@ export function BacklogFilters({ setFilter }: filterPropType) {
       return true;
     }
     
-    if (statusFilter && !epic.subjects?.some((onderdeel) => onderdeel === statusFilter)) {
+    if (statusFilter && epic.status !== statusFilter) {
       return false;
     }
 
@@ -32,16 +33,16 @@ export function BacklogFilters({ setFilter }: filterPropType) {
   useEffect(() => setFilter(filterEpics));
 
   return (
-    <div className="mijninkomen-backlog-filters">
-      <FormField className="mijninkomen-backlog-filter__container">
-        <FormLabel htmlFor="zoek-filter" className="mijninkomen-backlog-filter__label">Zoeken</FormLabel>
-        <Textbox id="zoek-filter" className="mijninkomen-backlog-filter"
+    <div className="mijninkomen-roadmap-filters">
+      <FormField className="mijninkomen-roadmap-filter__container">
+        <FormLabel htmlFor="zoek-filter" className="mijninkomen-roadmap-filter__label">Zoeken</FormLabel>
+        <Textbox id="zoek-filter" className="mijninkomen-roadmap-filter"
           onInput={(e) => setTextFilter(e.currentTarget.value.toLowerCase())}
         />
       </FormField>
-      <FormField className="mijninkomen-backlog-filter__container">
-        <FormLabel className="mijninkomen-backlog-filter__label">Status</FormLabel>
-        <Select className="mijninkomen-backlog-filter" defaultValue=""
+      <FormField className="mijninkomen-roadmap-filter__container">
+        <FormLabel className="mijninkomen-roadmap-filter__label">Status</FormLabel>
+        <Select className="mijninkomen-roadmap-filter" defaultValue=""
           onInput={(e) => setStatusFilter(e.currentTarget.value)}
         >
           <SelectOption value="">Alle</SelectOption>
