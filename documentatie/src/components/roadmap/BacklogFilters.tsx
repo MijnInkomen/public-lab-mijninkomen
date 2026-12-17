@@ -16,8 +16,8 @@ export function BacklogFilters({ backlog, setFilter }: filterPropType) {
     const tertialen = new Set<string>();
     const onderdelen = new Set<string>();
     for (const epic of backlog) {
-      epic.tertialen.forEach((tertiaal) => tertialen.add(tertiaal));
-      epic.onderdelen.forEach((onderdeel) => onderdelen.add(onderdeel));
+      epic.periods?.forEach((tertiaal) => tertialen.add(tertiaal));
+      epic.subjects?.forEach((onderdeel) => onderdelen.add(onderdeel));
     }
 
     return {
@@ -31,11 +31,11 @@ export function BacklogFilters({ backlog, setFilter }: filterPropType) {
       return true;
     }
     
-    if (tertiaalFilter && !epic.tertialen.some((tertiaal) => tertiaal === tertiaalFilter)) {
+    if (tertiaalFilter && !epic.periods?.some((tertiaal) => tertiaal === tertiaalFilter)) {
       return false;
     }
 
-    if (onderdeelFilter && !epic.onderdelen.some((onderdeel) => onderdeel === onderdeelFilter)) {
+    if (onderdeelFilter && !epic.subjects?.some((onderdeel) => onderdeel === onderdeelFilter)) {
       return false;
     }
 

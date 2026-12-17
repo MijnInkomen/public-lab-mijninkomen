@@ -85,11 +85,11 @@ export function vertaalGitHubEpic(issue: githubEpicType): epicType | null {
     // Hierdoor kunnen beide de beschrijving en gebruikers opgehaald worden uit de bodies
     // Als de body geen description en gebuikers heeft in toml, is deze oncompleet / ongeformuleerd
 
-    type args = ["code", "tertialen", "progressie", "points", "ouder", "eigenaars"];
+    type args = ["code", "tertialen", "progressie", "points", "ouder", "eigenaars", "onderdelen"];
     type tomlType = Partial<{
       [key in args[number]]: epicType[key]
     } & {"beschrijving": string}>;
-    const { code, beschrijving, tertialen, progressie, points, ouder, eigenaars }: tomlType = toml.parse(issue.body);
+    const { code, beschrijving, tertialen, progressie, points, ouder, eigenaars, onderdelen }: tomlType = toml.parse(issue.body);
     if (typeof beschrijving !== "string" || typeof code !== "string") {
       return null;
     }
@@ -104,6 +104,7 @@ export function vertaalGitHubEpic(issue: githubEpicType): epicType | null {
       points,
       ouder,
       eigenaars,
+      onderdelen,
     };
   } catch(e) {
     console.error(e);

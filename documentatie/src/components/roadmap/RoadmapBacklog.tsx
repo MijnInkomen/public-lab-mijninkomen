@@ -4,6 +4,7 @@ import { BacklogItem } from "./BacklogItem";
 import { BacklogFilters } from "./BacklogFilters";
 import { BacklogKolom } from "./BacklogKolom";
 
+// Deze constante staan gelijk aan de constante in het roadmap-api/src/opslag.ts bestand
 export type statusTypes = typeof STATUSSEN[number]["naam"];
 export const STATUSSEN = [
   {
@@ -23,25 +24,31 @@ export const STATUSSEN = [
     uitleg: "Aan deze Epics wordt momenteel gewerkt"
   },
 ] as const;
+const RELEASES = ["Inari", "Junin", "Kivu"] as const;
+const PROGRESSIE_TYPES = ["ON_TRACK", "AT_RISK_TAME", "AT_RISK_DEPENDENCEIS", "AT_RISK_DANGEROUS"] as const;
 
 export type epicType = {
   code: string,
-  tertialen: string[],
-  onderdelen: string[],
-  progressie?: {
-    type: "GOED" | "RISICO",
-    beschrijving: string,
-  },
   title: string,
-  status: statusTypes,
-  features: featureType[],
-} & ({
   description: string,
-  gebruikers: string[],
-} | {
-  description: null,
-  gebruikers: null,
-});
+  status: typeof STATUSSEN[number]["naam"];
+  periods: string[] | null,
+  progression:{
+    name: typeof PROGRESSIE_TYPES[number] | null,
+    description: string | null,
+  } | null,
+  release: typeof RELEASES[number] | null,
+  parent: {
+    code: string | null,
+    description: string | null,
+  } | null,
+  storyPoints: number | null,
+  owners: string[] | null,
+  subjects: string[] | null,
+  labels: string[],
+  isOpen: boolean,
+  features: featureType[];
+}
 
 type featureType = {
   title: string,

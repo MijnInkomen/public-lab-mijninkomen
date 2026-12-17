@@ -191,3 +191,23 @@ Om die problemen tegen te gaan is ervoor gekozen om structuur te brengen in de b
     ```toml
     eigenaars = ["Foo", "Bar", "Baz"]
     ```
+
+#### onderdelen
+
+- Description
+
+    Binnen deze attribuut komt te staan wat de onderdelen / onderwerpen zijn van de issue. Deze veld is gelijk aan de Componenten veld.
+
+- Type
+
+    string[]
+
+- Syntax
+
+    `onderdelen = [<string>, ...]`
+
+- Toml Example
+
+    ```toml
+    onderdelen = ["Foo", "Bar", "Baz"]
+    ```

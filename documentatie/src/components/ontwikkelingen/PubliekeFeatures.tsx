@@ -9,26 +9,10 @@ export type APIResponseType = {
 
 export type cardInfo = {
     title: string,
+    description: string,
     status: string,
     isOpen: boolean,
-} & ({
-    description: null,
-    gebruikers: null,
-} | {
-    description: string,
-    gebruikers: string[],
-});
-
-export type epic = feature & {
-    features: feature[],
-};
-
-export type feature = {
-    title: string,
-    description: string,
-    labels: string[],
-    status: string,
-    isOpen: boolean,
+    owners: string[] | null,
 };
 
 type PubliekeFeaturesProps = {
@@ -72,23 +56,12 @@ export function PubliekeFeatures({ type }: PubliekeFeaturesProps) {
         return <>In de toekomst komen hier meer ontwikkelingen te staan, kom later terug</>
     }
     const cards = items?.map((cardInfo, index) => {
-        if (cardInfo.description === null) {
-            return (<Card
-                title={cardInfo.title}
-                {...(type === "toekomstig" ? {subheading: <Badge soort="status">{cardInfo.status}</Badge>} : {})}
-                heading={cardInfo.title}
-                description="Deze Epic moet nog uitgewerkt worden door het team"
-                href="#"
-                key={index}
-            ></Card>);
-        }
-
         return (<Card
             title={cardInfo.title}
             heading={cardInfo.title}
             {...(type === "toekomstig" ? {subheading: <Badge soort="status">{cardInfo.status}</Badge>} : {})}
             description={cardInfo.description}
-            metadata={`Gebruikt door: ${cardInfo.gebruikers.join(", ")}`}
+            {...(Array.isArray(cardInfo.owners) ? {metadata: `Gebruikt door: ${cardInfo.owners.join(", ")}`} : {})}
             href="#"
             linkLabel="Lees meer"
             key={index}
