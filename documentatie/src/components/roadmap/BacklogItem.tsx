@@ -2,6 +2,7 @@ import { PreHeading, Heading, UnorderedList, UnorderedListItem } from "@utrecht/
 import { Badge } from "@site/packages/mijninkomen/components/Badge";
 import type { epicType } from "./RoadmapBacklog";
 import { useRef, useState } from "react";
+import { progressieTranslator } from "./utils";
 
 export function BacklogItem({ epic }: {epic: epicType}) {
   const [opened, setOpened] = useState(false);
@@ -19,8 +20,10 @@ export function BacklogItem({ epic }: {epic: epicType}) {
         { epic.periods && epic.periods.map((tertiaal) => (
           <Badge soort="status" key={tertiaal}>{tertiaal}</Badge>
         ))}
-        {epic.progression && (
-          <Badge soort="status">{epic.progression.description}</Badge>
+        {epic.progression?.name && (
+          <Badge soort="status">
+            {progressieTranslator(epic.progression.name)}
+          </Badge>
         )}
       </div>
       {opened && (
@@ -42,6 +45,12 @@ export function BacklogItem({ epic }: {epic: epicType}) {
             <section>
               <Heading level={4}>Onderdelen:</Heading>
               <p>{epic.subjects.join(", ")}</p>
+            </section>
+          )}
+          {epic.progression?.description && epic.progression?.name && (
+            <section>
+              <Heading level={4}>Progressie: {progressieTranslator(epic.progression.name)}</Heading>
+              <p>{epic.progression.description}</p>
             </section>
           )}
         </>

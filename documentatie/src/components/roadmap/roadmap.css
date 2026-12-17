@@ -65,12 +65,18 @@
   border-left-color: var(--basis-color-border-default);
 }
 
-.mijninkomen-backlog-item-progressie__GOED {
+.mijninkomen-backlog-item-progressie__ON_TRACK {
   border-left-color: var(--basis-color-border-goed);
 }
 
-.mijninkomen-backlog-item-progressie__RISICO {
+.mijninkomen-backlog-item-progressie__AT_RISK_TAME {
+  border-left-color: var(--basis-color-border-waarschuwing);
+}
+.mijninkomen-backlog-item-progressie__AT_RISK_DEPENDENCEIS {
   border-left-color: var(--basis-color-border-risico);
+}
+.mijninkomen-backlog-item-progressie__AT_RISK_DANGEROUS {
+  border-left-color: var(--basis-color-border-slecht);
 }
 
 .mijninkomen-backlog-item__button {
@@ -87,7 +93,9 @@
 
 .mijninkomen-backlog-item__labels {
   display: flex;
+  flex-wrap: wrap;
   column-gap: 0.5rem;
+  row-gap: 0.25rem;
 }
 
 .mijninkomen-backlog-item__description {
