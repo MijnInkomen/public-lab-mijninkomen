@@ -47,7 +47,6 @@ export function TijdlijnEpicCard({ epic, innerRef, closer }: props) {
                     epic.periods.map((periode => {
                       const [tertiaal, jaar] = periode.split(" ");
                       const nummer = parseInt(tertiaal.at(-1) || "-1");
-                      console.log(nummer)
                       if (isNaN(nummer) || !(1 <= nummer && nummer <= 3)) {
                         return "";
                       }

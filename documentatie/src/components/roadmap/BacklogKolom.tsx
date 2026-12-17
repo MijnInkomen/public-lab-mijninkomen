@@ -1,7 +1,7 @@
 import { Heading, Button } from "@utrecht/component-library-react";
 import type { epicType } from "./RoadmapBacklog";
 import { BacklogItem } from "./BacklogItem";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 
 type propType = {
@@ -12,18 +12,10 @@ type propType = {
 export function BacklogKolom({ title, description, epics }: propType) {
   const [showAll, setShowAll] = useState(false);
   const [shownEpics, setShownEpics] = useState<epicType[]>(epics.slice(0, 6));
-  const isInitiated = useRef(false);
   
   function toggleEpics() {
     setShownEpics(!showAll ? epics : epics.slice(0, 6));
     setShowAll(!showAll);
-  }
-
-  if (!isInitiated.current) {
-    toggleEpics();
-    isInitiated.current = true;
-  } else {
-    isInitiated.current = false;
   }
 
   return (
