@@ -1,14 +1,8 @@
-import { Heading, Paragraph, Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow } from "@utrecht/component-library-react";
+import { Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow } from "@utrecht/component-library-react";
 import { useState, useCallback, useEffect } from "react";
-import { BacklogItem } from "./BacklogItem";
-import { BacklogFilters } from "./BacklogFilters";
-import { BacklogKolom } from "./BacklogKolom";
 
 // Statisch adres voor testing
-const ADRES = "/community/roadmap.json";
-
-// Dynamische adres connectie aan github API
-// const ADRES = "/api/roadmap/privaat/roadmap";
+const ADRES = "/community/koppelingen.json";
 
 const statusText = {
   "GELUKT": "✓ Gelukt",
@@ -16,43 +10,46 @@ const statusText = {
   "MISLUKT": "✕ Mislukt",
 } as const;
 
-type input = {
+type APIresponseType = {
+  koppelingen: koppeling[],
+};
+type koppeling = {
   source: string,
   description: string,
   time: string,
   status: keyof typeof statusText,
-}[];
-export function KoppelingTabel({ input }: { input: input}) {
-  const [rows, setRows] = useState<null | false | input>(input);
-  // const haalOp = useCallback(async () => {
-  //     try {
-  //         const response = await fetch(ADRES);
-  //         if (response.status === 401) {
-  //           window.location.assign("/inloggen/");
-  //           return;
-  //         }
+};
 
-  //         if (response.status === 403) {
-  //           window.location.assign("/geen-toegang/");
-  //           return;
-  //         }
+export function KoppelingTabel() {
+  const [rows, setRows] = useState<null | false | koppeling[]>(null);
+  const haalOp = useCallback(async () => {
+      try {
+          const response = await fetch(ADRES);
+          if (response.status === 401) {
+            window.location.assign("/inloggen/");
+            return;
+          }
 
-  //         if (!response.ok) {
-  //             throw new Error(`Status ${response.status}`);
-  //         }
+          if (response.status === 403) {
+            window.location.assign("/geen-toegang/");
+            return;
+          }
 
-  //         setBacklog((await response.json())["roadmap"]);
-  //     } catch(e) {
-  //         console.error(e);
-  //         setBacklog(false);
-  //     }
-  // }, []);
+          if (!response.ok) {
+              throw new Error(`Status ${response.status}`);
+          }
 
-  // if (!backlog) {
-  //   useEffect(() => {
-  //       haalOp();
-  //   }, [haalOp]);
-  // }
+          const json: APIresponseType = await response.json();
+          setRows(json["koppelingen"]);
+      } catch(e) {
+          console.error(e);
+          setRows(false);
+      }
+  }, []);
+
+  useEffect(() => {
+    haalOp();
+  }, [haalOp]);
 
   if (rows === null) {
     return <>De roadmap is aan het laden...</>;

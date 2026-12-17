@@ -2,7 +2,7 @@ import { useState } from "react";
 import { IconChevronRight } from "@tabler/icons-react";
 import type { filteredObj } from "./TijdlijnTabel";
 import { Badge } from "../home/Badge";
-import { Button, Heading, TableCell, TableHeaderCell, TableRow } from "@utrecht/component-library-react";
+import { Heading } from "@utrecht/component-library-react";
 import type { epicType } from "./RoadmapBacklog";
 
 type props = {

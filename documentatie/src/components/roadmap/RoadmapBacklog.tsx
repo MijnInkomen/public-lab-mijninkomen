@@ -1,6 +1,4 @@
-import { Heading, Paragraph } from "@utrecht/component-library-react";
 import { useState, useCallback, useEffect } from "react";
-import { BacklogItem } from "./BacklogItem";
 import { BacklogFilters } from "./BacklogFilters";
 import { BacklogKolom } from "./BacklogKolom";
 
@@ -70,9 +68,8 @@ const ADRES = "/community/roadmap.json";
 // Dynamische adres connectie aan github API
 // const ADRES = "/api/roadmap/privaat/roadmap";
 
-type input = {backlog: {roadmap: null | epicType[]}}
-export function RoadmapBacklog(input: input) {
-  const [backlog, setBacklog] = useState<null | false | epicType[]>(input.backlog.roadmap);
+export function RoadmapBacklog() {
+  const [backlog, setBacklog] = useState<null | false | epicType[]>(null);
 
   const [filter, setFilter] = useState<null | filter>(null);
   const [filtered, setFiltered] = useState<filteredObj>({
@@ -101,18 +98,17 @@ export function RoadmapBacklog(input: input) {
               throw new Error(`Status ${response.status}`);
           }
 
-          setBacklog((await response.json())["roadmap"]);
+          const json: APIresponseType = await response.json();
+          setBacklog(json["roadmap"]);
       } catch(e) {
           console.error(e);
           setBacklog(false);
       }
   }, []);
 
-  if (!backlog) {
-    useEffect(() => {
-        haalOp();
-    }, [haalOp]);
-  }
+  useEffect(() => {
+      haalOp();
+  }, [haalOp]);
 
   if (backlog === null) {
     return <>De roadmap is aan het laden...</>;

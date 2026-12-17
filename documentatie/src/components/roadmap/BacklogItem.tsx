@@ -1,4 +1,4 @@
-import { PreHeading, Heading, UnorderedList, UnorderedListItem } from "@utrecht/component-library-react";
+import { PreHeading, Heading } from "@utrecht/component-library-react";
 import { Badge } from "@site/packages/mijninkomen/components/Badge";
 import type { epicType } from "./RoadmapBacklog";
 import { useRef, useState } from "react";

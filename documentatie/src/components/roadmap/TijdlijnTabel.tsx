@@ -1,7 +1,6 @@
-import { useState, useCallback, useEffect, useMemo, useRef } from "react";
-
+import { useState, useCallback, useEffect, useRef } from "react";
 import { type statusTypes } from "./RoadmapBacklog";
-import { Table, TableHeader, TableHeaderCell, TableRow, Heading, TableBody, PreHeading } from "@utrecht/component-library-react";
+import { Heading, } from "@utrecht/component-library-react";
 import { TijdlijnTabelRij } from "./TijdlijnTabelRij";
 import { Badge } from "../home/Badge";
 import { TijdlijnEpicCard } from "./TijdlijnEpicCard";
@@ -48,7 +47,6 @@ function insertEpicsIntoTable(epics: epicType[], filter: filter | null, currYear
   let epicCount = 0;
 
   for (const epic of epics) {
-    console.log(epic.periods);
     if (filter && !filter(epic)) {
       continue;
     }
@@ -108,11 +106,10 @@ const ADRES = "/community/roadmap.json";
 // Dynamische adres connectie aan github API
 // const ADRES = "/api/roadmap/privaat/roadmap";
 
-type input = {roadmap: null | epicType[]};
-export function TijdlijnTabel({ input } : { input: input }) {
-  const currYear = Temporal.Now.plainDateISO().year;
+export function TijdlijnTabel() {
+  const currYear = new Date().getUTCFullYear();
 
-  const [backlog, setBacklog] = useState<null | false | epicType[]>(input.roadmap);
+  const [backlog, setBacklog] = useState<null | false | epicType[]>(null);
   const [filter, setFilter] = useState<null | filter>(null);
 
   const [filtered, setFiltered] = useState<filteredObj>(new Map());
@@ -121,36 +118,36 @@ export function TijdlijnTabel({ input } : { input: input }) {
   const [count, setCount] = useState(0);
 
   const [selectedEpic, setSelectedEpic] = useState<epicType | null>(null);
+  const epicWidget = useRef<HTMLElement | null>(null);
 
   const haalOp = useCallback(async () => {
-      try {
-          const response = await fetch(ADRES);
-          if (response.status === 401) {
-            window.location.assign("/inloggen/");
-            return;
-          }
-
-          if (response.status === 403) {
-            window.location.assign("/geen-toegang/");
-            return;
-          }
-
-          if (!response.ok) {
-              throw new Error(`Status ${response.status}`);
-          }
-
-          setBacklog((await response.json())["roadmap"]);
-      } catch(e) {
-          console.error(e);
-          setBacklog(false);
+    try {
+      const response = await fetch(ADRES);
+      if (response.status === 401) {
+        window.location.assign("/inloggen/");
+        return;
       }
+
+      if (response.status === 403) {
+        window.location.assign("/geen-toegang/");
+        return;
+      }
+
+      if (!response.ok) {
+          throw new Error(`Status ${response.status}`);
+      }
+
+      const json: APIresponseType = await response.json();
+      setBacklog(json["roadmap"]);
+    } catch(e) {
+      console.error(e);
+      setBacklog(false);
+    }
   }, []);
 
-  if (!backlog) {
-    useEffect(() => {
-        haalOp();
-    }, [haalOp]);
-  }
+  useEffect(() => {
+    haalOp();
+  }, [haalOp]);
 
   if (backlog === null) {
     return <>De roadmap is aan het laden...</>;
@@ -178,7 +175,6 @@ export function TijdlijnTabel({ input } : { input: input }) {
     setFilter(() => filter);
   }
 
-  const epicWidget = useRef<HTMLElement | null>(null);
   function handleClick(epic: epicType): void {
     setSelectedEpic(epic);
     if (epicWidget.current) {
@@ -186,7 +182,7 @@ export function TijdlijnTabel({ input } : { input: input }) {
     }
   }
 
-  const currMonth = Temporal.Now.plainDateISO().month;
+  const currMonth = new Date().getUTCMonth() + 1;
   const currTertiaalIdx = Math.ceil(currMonth / 4) - 1;
   return (
     <>

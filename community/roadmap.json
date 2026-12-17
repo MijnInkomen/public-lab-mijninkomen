@@ -1,115 +1,4277 @@
 {
-  "voorbeelddata": true,
-  "roadmap": [
-    {
-      "title": "Inkomensoverzicht in begrijpelijke taal",
-      "description": "Een overzicht van alle inkomsten en toeslagen van een inwoner, geschreven op B1-niveau.",
-      "gebruikers": ["Utrecht"],
-      "status": "In Behandeling",
-      "features": [
+    "roadmap": [
         {
-            "title": "Test1",
-            "description": "Test description voor de eerste test",
-            "isOpen": false
+            "code": "EPIC-001",
+            "title": "Identiteit en toegang: inloggen met meerdere verificatiemethoden",
+            "description": "Deze epic richt zich op het inloggen met meerdere verificatiemethoden, zodat we gebruikers veilig en passend toegang geven tot hun inkomenszaken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T1 2026", "T2 2026"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Inari",
+            "parent": null,
+            "storyPoints": 8,
+            "owners": [
+                "Team Atlas",
+                "Team Rivier"
+            ],
+            "subjects": [
+                "Toegang",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "toegang",
+                "procesverbetering"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Inloggen met meerdere verificatiemethoden ondersteunen",
+                    "description": "Maak de kernstroom voor inloggen met meerdere verificatiemethoden beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor inloggen met meerdere verificatiemethoden.",
+                    "isOpen": true
+                }
+            ]
         },
         {
-            "title": "Test2",
-            "description": "Test description voor de tweede test",
-            "isOpen": true
+            "code": "EPIC-002",
+            "title": "Identiteit en toegang: rollen en rechten centraal beheren",
+            "description": "Deze epic richt zich op het rollen en rechten centraal beheren, zodat we gebruikers veilig en passend toegang geven tot hun inkomenszaken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-001",
+                "description": "Onderdeel van de overkoepelende epic 'Identiteit en toegang: inloggen met meerdere verificatiemethoden'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Atlas",
+                "Team Rivier"
+            ],
+            "subjects": [
+                "Toegang",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "toegang",
+                "platform"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Rollen en rechten centraal beheren ondersteunen",
+                    "description": "Maak de kernstroom voor rollen en rechten centraal beheren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor rollen en rechten centraal beheren.",
+                    "isOpen": true
+                }
+            ]
         },
         {
-            "title": "Test3",
-            "description": "Test description voor de derde test",
-            "isOpen": true
+            "code": "EPIC-003",
+            "title": "Identiteit en toegang: accountinstellingen begrijpelijk maken",
+            "description": "Deze epic richt zich op het accountinstellingen begrijpelijk maken, zodat we gebruikers veilig en passend toegang geven tot hun inkomenszaken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T3 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-001",
+                "description": "Onderdeel van de overkoepelende epic 'Identiteit en toegang: inloggen met meerdere verificatiemethoden'."
+            },
+            "storyPoints": 21,
+            "owners": [
+                "Team Atlas",
+                "Team Rivier"
+            ],
+            "subjects": [
+                "Toegang",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "toegang",
+                "veiligheid",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Accountinstellingen begrijpelijk maken ondersteunen",
+                    "description": "Maak de kernstroom voor accountinstellingen begrijpelijk maken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor accountinstellingen begrijpelijk maken.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-004",
+            "title": "Identiteit en toegang: organisatieaccounts veilig koppelen",
+            "description": "Deze epic richt zich op het organisatieaccounts veilig koppelen, zodat we gebruikers veilig en passend toegang geven tot hun inkomenszaken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-001",
+                "description": "Onderdeel van de overkoepelende epic 'Identiteit en toegang: inloggen met meerdere verificatiemethoden'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Atlas",
+                "Team Rivier"
+            ],
+            "subjects": [
+                "Toegang",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "toegang",
+                "data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Organisatieaccounts veilig koppelen ondersteunen",
+                    "description": "Maak de kernstroom voor organisatieaccounts veilig koppelen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor organisatieaccounts veilig koppelen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-005",
+            "title": "Identiteit en toegang: sessies en apparaten inzichtelijk beheren",
+            "description": "Deze epic richt zich op het sessies en apparaten inzichtelijk beheren, zodat we gebruikers veilig en passend toegang geven tot hun inkomenszaken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": null,
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-001",
+                "description": "Onderdeel van de overkoepelende epic 'Identiteit en toegang: inloggen met meerdere verificatiemethoden'."
+            },
+            "storyPoints": 55,
+            "owners": [
+                "Team Atlas",
+                "Team Rivier"
+            ],
+            "subjects": [
+                "Toegang",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "toegang",
+                "gebruikerswaarde"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Sessies en apparaten inzichtelijk beheren ondersteunen",
+                    "description": "Maak de kernstroom voor sessies en apparaten inzichtelijk beheren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor sessies en apparaten inzichtelijk beheren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-006",
+            "title": "Identiteit en toegang: toegangsverzoeken laten beoordelen",
+            "description": "Deze epic richt zich op het toegangsverzoeken laten beoordelen, zodat we gebruikers veilig en passend toegang geven tot hun inkomenszaken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T3 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-001",
+                "description": "Onderdeel van de overkoepelende epic 'Identiteit en toegang: inloggen met meerdere verificatiemethoden'."
+            },
+            "storyPoints": 8,
+            "owners": null,
+            "subjects": [
+                "Toegang",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "toegang",
+                "procesverbetering",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Toegangsverzoeken laten beoordelen ondersteunen",
+                    "description": "Maak de kernstroom voor toegangsverzoeken laten beoordelen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor toegangsverzoeken laten beoordelen.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-007",
+            "title": "Identiteit en toegang: toegankelijk inloggen op mobiel ondersteunen",
+            "description": "Deze epic richt zich op het toegankelijk inloggen op mobiel ondersteunen, zodat we gebruikers veilig en passend toegang geven tot hun inkomenszaken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": null,
+            "parent": {
+                "code": "EPIC-001",
+                "description": "Onderdeel van de overkoepelende epic 'Identiteit en toegang: inloggen met meerdere verificatiemethoden'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Atlas",
+                "Team Rivier"
+            ],
+            "subjects": [
+                "Toegang",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "toegang",
+                "platform"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Toegankelijk inloggen op mobiel ondersteunen ondersteunen",
+                    "description": "Maak de kernstroom voor toegankelijk inloggen op mobiel ondersteunen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor toegankelijk inloggen op mobiel ondersteunen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-008",
+            "title": "Identiteit en toegang: auditlogs voor accountacties vastleggen",
+            "description": "Deze epic richt zich op het auditlogs voor accountacties vastleggen, zodat we gebruikers veilig en passend toegang geven tot hun inkomenszaken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-001",
+                "description": "Onderdeel van de overkoepelende epic 'Identiteit en toegang: inloggen met meerdere verificatiemethoden'."
+            },
+            "storyPoints": null,
+            "owners": [
+                "Team Atlas",
+                "Team Rivier"
+            ],
+            "subjects": [
+                "Toegang",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "toegang",
+                "veiligheid"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Auditlogs voor accountacties vastleggen ondersteunen",
+                    "description": "Maak de kernstroom voor auditlogs voor accountacties vastleggen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor auditlogs voor accountacties vastleggen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-009",
+            "title": "Identiteit en toegang: herstel van accounts versnellen",
+            "description": "Deze epic richt zich op het herstel van accounts versnellen, zodat we gebruikers veilig en passend toegang geven tot hun inkomenszaken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": null,
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-001",
+                "description": "Onderdeel van de overkoepelende epic 'Identiteit en toegang: inloggen met meerdere verificatiemethoden'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Atlas",
+                "Team Rivier"
+            ],
+            "subjects": [
+                "Toegang",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "toegang",
+                "data",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Herstel van accounts versnellen ondersteunen",
+                    "description": "Maak de kernstroom voor herstel van accounts versnellen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor herstel van accounts versnellen.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-010",
+            "title": "Identiteit en toegang: toegangsbeleid per doelgroep configureren",
+            "description": "Deze epic richt zich op het toegangsbeleid per doelgroep configureren, zodat we gebruikers veilig en passend toegang geven tot hun inkomenszaken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": null,
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-001",
+                "description": "Onderdeel van de overkoepelende epic 'Identiteit en toegang: inloggen met meerdere verificatiemethoden'."
+            },
+            "storyPoints": 55,
+            "owners": [
+                "Team Atlas",
+                "Team Rivier"
+            ],
+            "subjects": [
+                "Toegang",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "toegang",
+                "gebruikerswaarde"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Toegangsbeleid per doelgroep configureren ondersteunen",
+                    "description": "Maak de kernstroom voor toegangsbeleid per doelgroep configureren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor toegangsbeleid per doelgroep configureren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-011",
+            "title": "Inkomensoverzicht: bronnen van inkomen samenbrengen",
+            "description": "Deze epic richt zich op het bronnen van inkomen samenbrengen, zodat we inkomensinformatie begrijpelijk, actueel en controleerbaar presenteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Junin",
+            "parent": null,
+            "storyPoints": 8,
+            "owners": [
+                "Team Kompas",
+                "Team Noord"
+            ],
+            "subjects": [
+                "Inkomen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inkomen",
+                "procesverbetering"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Bronnen van inkomen samenbrengen ondersteunen",
+                    "description": "Maak de kernstroom voor bronnen van inkomen samenbrengen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor bronnen van inkomen samenbrengen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-012",
+            "title": "Inkomensoverzicht: maandelijkse wijzigingen duidelijk tonen",
+            "description": "Deze epic richt zich op het maandelijkse wijzigingen duidelijk tonen, zodat we inkomensinformatie begrijpelijk, actueel en controleerbaar presenteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T3 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-011",
+                "description": "Onderdeel van de overkoepelende epic 'Inkomensoverzicht: bronnen van inkomen samenbrengen'."
+            },
+            "storyPoints": 13,
+            "owners": null,
+            "subjects": [
+                "Inkomen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inkomen",
+                "platform",
+                "synth-data"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Maandelijkse wijzigingen duidelijk tonen ondersteunen",
+                    "description": "Maak de kernstroom voor maandelijkse wijzigingen duidelijk tonen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor maandelijkse wijzigingen duidelijk tonen.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-013",
+            "title": "Inkomensoverzicht: historische inkomensgegevens vergelijken",
+            "description": "Deze epic richt zich op het historische inkomensgegevens vergelijken, zodat we inkomensinformatie begrijpelijk, actueel en controleerbaar presenteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-011",
+                "description": "Onderdeel van de overkoepelende epic 'Inkomensoverzicht: bronnen van inkomen samenbrengen'."
+            },
+            "storyPoints": 21,
+            "owners": [
+                "Team Kompas",
+                "Team Noord"
+            ],
+            "subjects": [
+                "Inkomen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inkomen",
+                "veiligheid"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Historische inkomensgegevens vergelijken ondersteunen",
+                    "description": "Maak de kernstroom voor historische inkomensgegevens vergelijken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor historische inkomensgegevens vergelijken.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-014",
+            "title": "Inkomensoverzicht: verwachte inkomsten samenvatten",
+            "description": "Deze epic richt zich op het verwachte inkomsten samenvatten, zodat we inkomensinformatie begrijpelijk, actueel en controleerbaar presenteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": null,
+            "parent": {
+                "code": "EPIC-011",
+                "description": "Onderdeel van de overkoepelende epic 'Inkomensoverzicht: bronnen van inkomen samenbrengen'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Kompas",
+                "Team Noord"
+            ],
+            "subjects": [
+                "Inkomen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inkomen",
+                "data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Verwachte inkomsten samenvatten ondersteunen",
+                    "description": "Maak de kernstroom voor verwachte inkomsten samenvatten beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor verwachte inkomsten samenvatten.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-015",
+            "title": "Inkomensoverzicht: onvolledige gegevens signaleren",
+            "description": "Deze epic richt zich op het onvolledige gegevens signaleren, zodat we inkomensinformatie begrijpelijk, actueel en controleerbaar presenteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T3 2026"
+            ],
+            "progression": null,
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-011",
+                "description": "Onderdeel van de overkoepelende epic 'Inkomensoverzicht: bronnen van inkomen samenbrengen'."
+            },
+            "storyPoints": 55,
+            "owners": [
+                "Team Kompas",
+                "Team Noord"
+            ],
+            "subjects": [
+                "Inkomen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inkomen",
+                "gebruikerswaarde",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Onvolledige gegevens signaleren ondersteunen",
+                    "description": "Maak de kernstroom voor onvolledige gegevens signaleren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor onvolledige gegevens signaleren.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-016",
+            "title": "Inkomensoverzicht: correcties bij een bron toelichten",
+            "description": "Deze epic richt zich op het correcties bij een bron toelichten, zodat we inkomensinformatie begrijpelijk, actueel en controleerbaar presenteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-011",
+                "description": "Onderdeel van de overkoepelende epic 'Inkomensoverzicht: bronnen van inkomen samenbrengen'."
+            },
+            "storyPoints": null,
+            "owners": [
+                "Team Kompas",
+                "Team Noord"
+            ],
+            "subjects": [
+                "Inkomen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inkomen",
+                "procesverbetering"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Correcties bij een bron toelichten ondersteunen",
+                    "description": "Maak de kernstroom voor correcties bij een bron toelichten beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor correcties bij een bron toelichten.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-017",
+            "title": "Inkomensoverzicht: jaaroverzichten exporteerbaar maken",
+            "description": "Deze epic richt zich op het jaaroverzichten exporteerbaar maken, zodat we inkomensinformatie begrijpelijk, actueel en controleerbaar presenteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-011",
+                "description": "Onderdeel van de overkoepelende epic 'Inkomensoverzicht: bronnen van inkomen samenbrengen'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Kompas",
+                "Team Noord"
+            ],
+            "subjects": [
+                "Inkomen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inkomen",
+                "platform"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Jaaroverzichten exporteerbaar maken ondersteunen",
+                    "description": "Maak de kernstroom voor jaaroverzichten exporteerbaar maken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor jaaroverzichten exporteerbaar maken.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-018",
+            "title": "Inkomensoverzicht: bedragen per periode uitsplitsen",
+            "description": "Deze epic richt zich op het bedragen per periode uitsplitsen, zodat we inkomensinformatie begrijpelijk, actueel en controleerbaar presenteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": null,
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-011",
+                "description": "Onderdeel van de overkoepelende epic 'Inkomensoverzicht: bronnen van inkomen samenbrengen'."
+            },
+            "storyPoints": 21,
+            "owners": null,
+            "subjects": [
+                "Inkomen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inkomen",
+                "veiligheid",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Bedragen per periode uitsplitsen ondersteunen",
+                    "description": "Maak de kernstroom voor bedragen per periode uitsplitsen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor bedragen per periode uitsplitsen.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-019",
+            "title": "Inkomensoverzicht: status van inkomensgegevens verklaren",
+            "description": "Deze epic richt zich op het status van inkomensgegevens verklaren, zodat we inkomensinformatie begrijpelijk, actueel en controleerbaar presenteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-011",
+                "description": "Onderdeel van de overkoepelende epic 'Inkomensoverzicht: bronnen van inkomen samenbrengen'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Kompas",
+                "Team Noord"
+            ],
+            "subjects": [
+                "Inkomen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inkomen",
+                "data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Status van inkomensgegevens verklaren ondersteunen",
+                    "description": "Maak de kernstroom voor status van inkomensgegevens verklaren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor status van inkomensgegevens verklaren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-020",
+            "title": "Inkomensoverzicht: persoonlijke meldingen over wijzigingen tonen",
+            "description": "Deze epic richt zich op het persoonlijke meldingen over wijzigingen tonen, zodat we inkomensinformatie begrijpelijk, actueel en controleerbaar presenteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": null,
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-011",
+                "description": "Onderdeel van de overkoepelende epic 'Inkomensoverzicht: bronnen van inkomen samenbrengen'."
+            },
+            "storyPoints": 55,
+            "owners": [
+                "Team Kompas",
+                "Team Noord"
+            ],
+            "subjects": [
+                "Inkomen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inkomen",
+                "gebruikerswaarde"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Persoonlijke meldingen over wijzigingen tonen ondersteunen",
+                    "description": "Maak de kernstroom voor persoonlijke meldingen over wijzigingen tonen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor persoonlijke meldingen over wijzigingen tonen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-021",
+            "title": "Documentbeheer: documenten veilig uploaden",
+            "description": "Deze epic richt zich op het documenten veilig uploaden, zodat we documenten gedurende het hele proces veilig en vindbaar beheren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T3 2026"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": null,
+            "parent": null,
+            "storyPoints": 8,
+            "owners": [
+                "Team Horizon",
+                "Team Delta"
+            ],
+            "subjects": [
+                "Documenten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "documenten",
+                "procesverbetering",
+                "synth-data"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Documenten veilig uploaden ondersteunen",
+                    "description": "Maak de kernstroom voor documenten veilig uploaden beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor documenten veilig uploaden.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-022",
+            "title": "Documentbeheer: bestanden automatisch categoriseren",
+            "description": "Deze epic richt zich op het bestanden automatisch categoriseren, zodat we documenten gedurende het hele proces veilig en vindbaar beheren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-021",
+                "description": "Onderdeel van de overkoepelende epic 'Documentbeheer: documenten veilig uploaden'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Horizon",
+                "Team Delta"
+            ],
+            "subjects": [
+                "Documenten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "documenten",
+                "platform"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Bestanden automatisch categoriseren ondersteunen",
+                    "description": "Maak de kernstroom voor bestanden automatisch categoriseren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor bestanden automatisch categoriseren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-023",
+            "title": "Documentbeheer: documentstatussen zichtbaar maken",
+            "description": "Deze epic richt zich op het documentstatussen zichtbaar maken, zodat we documenten gedurende het hele proces veilig en vindbaar beheren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-021",
+                "description": "Onderdeel van de overkoepelende epic 'Documentbeheer: documenten veilig uploaden'."
+            },
+            "storyPoints": 21,
+            "owners": [
+                "Team Horizon",
+                "Team Delta"
+            ],
+            "subjects": [
+                "Documenten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "documenten",
+                "veiligheid"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Documentstatussen zichtbaar maken ondersteunen",
+                    "description": "Maak de kernstroom voor documentstatussen zichtbaar maken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor documentstatussen zichtbaar maken.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-024",
+            "title": "Documentbeheer: documenten versiebeheer geven",
+            "description": "Deze epic richt zich op het documenten versiebeheer geven, zodat we documenten gedurende het hele proces veilig en vindbaar beheren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T3 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-021",
+                "description": "Onderdeel van de overkoepelende epic 'Documentbeheer: documenten veilig uploaden'."
+            },
+            "storyPoints": null,
+            "owners": null,
+            "subjects": [
+                "Documenten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "documenten",
+                "data",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Documenten versiebeheer geven ondersteunen",
+                    "description": "Maak de kernstroom voor documenten versiebeheer geven beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor documenten versiebeheer geven.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-025",
+            "title": "Documentbeheer: ontbrekende bewijsstukken gericht opvragen",
+            "description": "Deze epic richt zich op het ontbrekende bewijsstukken gericht opvragen, zodat we documenten gedurende het hele proces veilig en vindbaar beheren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": null,
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-021",
+                "description": "Onderdeel van de overkoepelende epic 'Documentbeheer: documenten veilig uploaden'."
+            },
+            "storyPoints": 55,
+            "owners": [
+                "Team Horizon",
+                "Team Delta"
+            ],
+            "subjects": [
+                "Documenten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "documenten",
+                "gebruikerswaarde"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Ontbrekende bewijsstukken gericht opvragen ondersteunen",
+                    "description": "Maak de kernstroom voor ontbrekende bewijsstukken gericht opvragen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor ontbrekende bewijsstukken gericht opvragen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-026",
+            "title": "Documentbeheer: documenten toegankelijk doorzoeken",
+            "description": "Deze epic richt zich op het documenten toegankelijk doorzoeken, zodat we documenten gedurende het hele proces veilig en vindbaar beheren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-021",
+                "description": "Onderdeel van de overkoepelende epic 'Documentbeheer: documenten veilig uploaden'."
+            },
+            "storyPoints": 8,
+            "owners": [
+                "Team Horizon",
+                "Team Delta"
+            ],
+            "subjects": [
+                "Documenten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "documenten",
+                "procesverbetering"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Documenten toegankelijk doorzoeken ondersteunen",
+                    "description": "Maak de kernstroom voor documenten toegankelijk doorzoeken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor documenten toegankelijk doorzoeken.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-027",
+            "title": "Documentbeheer: bestanden veilig delen met behandelaars",
+            "description": "Deze epic richt zich op het bestanden veilig delen met behandelaars, zodat we documenten gedurende het hele proces veilig en vindbaar beheren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": null,
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-021",
+                "description": "Onderdeel van de overkoepelende epic 'Documentbeheer: documenten veilig uploaden'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Horizon",
+                "Team Delta"
+            ],
+            "subjects": [
+                "Documenten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "documenten",
+                "platform",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Bestanden veilig delen met behandelaars ondersteunen",
+                    "description": "Maak de kernstroom voor bestanden veilig delen met behandelaars beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor bestanden veilig delen met behandelaars.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-028",
+            "title": "Documentbeheer: bewaartermijnen beheren",
+            "description": "Deze epic richt zich op het bewaartermijnen beheren, zodat we documenten gedurende het hele proces veilig en vindbaar beheren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": null,
+            "parent": {
+                "code": "EPIC-021",
+                "description": "Onderdeel van de overkoepelende epic 'Documentbeheer: documenten veilig uploaden'."
+            },
+            "storyPoints": 21,
+            "owners": [
+                "Team Horizon",
+                "Team Delta"
+            ],
+            "subjects": [
+                "Documenten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "documenten",
+                "veiligheid"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Bewaartermijnen beheren ondersteunen",
+                    "description": "Maak de kernstroom voor bewaartermijnen beheren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor bewaartermijnen beheren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-029",
+            "title": "Documentbeheer: documenten op mobiel bekijken",
+            "description": "Deze epic richt zich op het documenten op mobiel bekijken, zodat we documenten gedurende het hele proces veilig en vindbaar beheren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-021",
+                "description": "Onderdeel van de overkoepelende epic 'Documentbeheer: documenten veilig uploaden'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Horizon",
+                "Team Delta"
+            ],
+            "subjects": [
+                "Documenten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "documenten",
+                "data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Documenten op mobiel bekijken ondersteunen",
+                    "description": "Maak de kernstroom voor documenten op mobiel bekijken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor documenten op mobiel bekijken.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-030",
+            "title": "Documentbeheer: onjuiste uploads laten vervangen",
+            "description": "Deze epic richt zich op het onjuiste uploads laten vervangen, zodat we documenten gedurende het hele proces veilig en vindbaar beheren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T3 2027"
+            ],
+            "progression": null,
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-021",
+                "description": "Onderdeel van de overkoepelende epic 'Documentbeheer: documenten veilig uploaden'."
+            },
+            "storyPoints": 55,
+            "owners": null,
+            "subjects": [
+                "Documenten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "documenten",
+                "gebruikerswaarde",
+                "synth-data"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Onjuiste uploads laten vervangen ondersteunen",
+                    "description": "Maak de kernstroom voor onjuiste uploads laten vervangen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor onjuiste uploads laten vervangen.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-031",
+            "title": "Aanvragen en dossiers: aanvragen stapsgewijs invullen",
+            "description": "Deze epic richt zich op het aanvragen stapsgewijs invullen, zodat we aanvraag- en dossierprocessen voorspelbaar en transparant ondersteunen. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Inari",
+            "parent": null,
+            "storyPoints": 8,
+            "owners": [
+                "Team Rivier",
+                "Team Sprong"
+            ],
+            "subjects": [
+                "Dossiers",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "dossiers",
+                "procesverbetering"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Aanvragen stapsgewijs invullen ondersteunen",
+                    "description": "Maak de kernstroom voor aanvragen stapsgewijs invullen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor aanvragen stapsgewijs invullen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-032",
+            "title": "Aanvragen en dossiers: conceptaanvragen bewaren",
+            "description": "Deze epic richt zich op het conceptaanvragen bewaren, zodat we aanvraag- en dossierprocessen voorspelbaar en transparant ondersteunen. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-031",
+                "description": "Onderdeel van de overkoepelende epic 'Aanvragen en dossiers: aanvragen stapsgewijs invullen'."
+            },
+            "storyPoints": null,
+            "owners": [
+                "Team Rivier",
+                "Team Sprong"
+            ],
+            "subjects": [
+                "Dossiers",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "dossiers",
+                "platform"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Conceptaanvragen bewaren ondersteunen",
+                    "description": "Maak de kernstroom voor conceptaanvragen bewaren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor conceptaanvragen bewaren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-033",
+            "title": "Aanvragen en dossiers: dossierstatussen eenduidig tonen",
+            "description": "Deze epic richt zich op het dossierstatussen eenduidig tonen, zodat we aanvraag- en dossierprocessen voorspelbaar en transparant ondersteunen. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T3 2026"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-031",
+                "description": "Onderdeel van de overkoepelende epic 'Aanvragen en dossiers: aanvragen stapsgewijs invullen'."
+            },
+            "storyPoints": 21,
+            "owners": [
+                "Team Rivier",
+                "Team Sprong"
+            ],
+            "subjects": [
+                "Dossiers",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "dossiers",
+                "veiligheid",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Dossierstatussen eenduidig tonen ondersteunen",
+                    "description": "Maak de kernstroom voor dossierstatussen eenduidig tonen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor dossierstatussen eenduidig tonen.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-034",
+            "title": "Aanvragen en dossiers: aanvullende informatie opvragen",
+            "description": "Deze epic richt zich op het aanvullende informatie opvragen, zodat we aanvraag- en dossierprocessen voorspelbaar en transparant ondersteunen. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-031",
+                "description": "Onderdeel van de overkoepelende epic 'Aanvragen en dossiers: aanvragen stapsgewijs invullen'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Rivier",
+                "Team Sprong"
+            ],
+            "subjects": [
+                "Dossiers",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "dossiers",
+                "data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Aanvullende informatie opvragen ondersteunen",
+                    "description": "Maak de kernstroom voor aanvullende informatie opvragen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor aanvullende informatie opvragen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-035",
+            "title": "Aanvragen en dossiers: behandelstappen traceerbaar maken",
+            "description": "Deze epic richt zich op het behandelstappen traceerbaar maken, zodat we aanvraag- en dossierprocessen voorspelbaar en transparant ondersteunen. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": null,
+            "release": null,
+            "parent": {
+                "code": "EPIC-031",
+                "description": "Onderdeel van de overkoepelende epic 'Aanvragen en dossiers: aanvragen stapsgewijs invullen'."
+            },
+            "storyPoints": 55,
+            "owners": [
+                "Team Rivier",
+                "Team Sprong"
+            ],
+            "subjects": [
+                "Dossiers",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "dossiers",
+                "gebruikerswaarde"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Behandelstappen traceerbaar maken ondersteunen",
+                    "description": "Maak de kernstroom voor behandelstappen traceerbaar maken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor behandelstappen traceerbaar maken.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-036",
+            "title": "Aanvragen en dossiers: meerdere aanvragen overzichtelijk beheren",
+            "description": "Deze epic richt zich op het meerdere aanvragen overzichtelijk beheren, zodat we aanvraag- en dossierprocessen voorspelbaar en transparant ondersteunen. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": null,
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-031",
+                "description": "Onderdeel van de overkoepelende epic 'Aanvragen en dossiers: aanvragen stapsgewijs invullen'."
+            },
+            "storyPoints": 8,
+            "owners": null,
+            "subjects": [
+                "Dossiers",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "dossiers",
+                "procesverbetering",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Meerdere aanvragen overzichtelijk beheren ondersteunen",
+                    "description": "Maak de kernstroom voor meerdere aanvragen overzichtelijk beheren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor meerdere aanvragen overzichtelijk beheren.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-037",
+            "title": "Aanvragen en dossiers: aanvragen hervatten na onderbreking",
+            "description": "Deze epic richt zich op het aanvragen hervatten na onderbreking, zodat we aanvraag- en dossierprocessen voorspelbaar en transparant ondersteunen. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-031",
+                "description": "Onderdeel van de overkoepelende epic 'Aanvragen en dossiers: aanvragen stapsgewijs invullen'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Rivier",
+                "Team Sprong"
+            ],
+            "subjects": [
+                "Dossiers",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "dossiers",
+                "platform"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Aanvragen hervatten na onderbreking ondersteunen",
+                    "description": "Maak de kernstroom voor aanvragen hervatten na onderbreking beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor aanvragen hervatten na onderbreking.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-038",
+            "title": "Aanvragen en dossiers: dossiernotities structureren",
+            "description": "Deze epic richt zich op het dossiernotities structureren, zodat we aanvraag- en dossierprocessen voorspelbaar en transparant ondersteunen. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-031",
+                "description": "Onderdeel van de overkoepelende epic 'Aanvragen en dossiers: aanvragen stapsgewijs invullen'."
+            },
+            "storyPoints": 21,
+            "owners": [
+                "Team Rivier",
+                "Team Sprong"
+            ],
+            "subjects": [
+                "Dossiers",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "dossiers",
+                "veiligheid"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Dossiernotities structureren ondersteunen",
+                    "description": "Maak de kernstroom voor dossiernotities structureren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor dossiernotities structureren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-039",
+            "title": "Aanvragen en dossiers: besluiten begrijpelijk presenteren",
+            "description": "Deze epic richt zich op het besluiten begrijpelijk presenteren, zodat we aanvraag- en dossierprocessen voorspelbaar en transparant ondersteunen. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T3 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-031",
+                "description": "Onderdeel van de overkoepelende epic 'Aanvragen en dossiers: aanvragen stapsgewijs invullen'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Rivier",
+                "Team Sprong"
+            ],
+            "subjects": [
+                "Dossiers",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "dossiers",
+                "data",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Besluiten begrijpelijk presenteren ondersteunen",
+                    "description": "Maak de kernstroom voor besluiten begrijpelijk presenteren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor besluiten begrijpelijk presenteren.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-040",
+            "title": "Aanvragen en dossiers: afgeronde dossiers archiveren",
+            "description": "Deze epic richt zich op het afgeronde dossiers archiveren, zodat we aanvraag- en dossierprocessen voorspelbaar en transparant ondersteunen. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": null,
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-031",
+                "description": "Onderdeel van de overkoepelende epic 'Aanvragen en dossiers: aanvragen stapsgewijs invullen'."
+            },
+            "storyPoints": null,
+            "owners": [
+                "Team Rivier",
+                "Team Sprong"
+            ],
+            "subjects": [
+                "Dossiers",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "dossiers",
+                "gebruikerswaarde"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Afgeronde dossiers archiveren ondersteunen",
+                    "description": "Maak de kernstroom voor afgeronde dossiers archiveren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor afgeronde dossiers archiveren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-041",
+            "title": "Berekeningen en betalingen: berekeningen stap voor stap toelichten",
+            "description": "Deze epic richt zich op het berekeningen stap voor stap toelichten, zodat we bedragen en betalingen beter inzichtelijk en navolgbaar maken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Junin",
+            "parent": null,
+            "storyPoints": 8,
+            "owners": [
+                "Team Noord",
+                "Team Basis"
+            ],
+            "subjects": [
+                "Betalingen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "betalingen",
+                "procesverbetering"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Berekeningen stap voor stap toelichten ondersteunen",
+                    "description": "Maak de kernstroom voor berekeningen stap voor stap toelichten beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor berekeningen stap voor stap toelichten.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-042",
+            "title": "Berekeningen en betalingen: betalingsmomenten vooruit tonen",
+            "description": "Deze epic richt zich op het betalingsmomenten vooruit tonen, zodat we bedragen en betalingen beter inzichtelijk en navolgbaar maken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T3 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": null,
+            "parent": {
+                "code": "EPIC-041",
+                "description": "Onderdeel van de overkoepelende epic 'Berekeningen en betalingen: berekeningen stap voor stap toelichten'."
+            },
+            "storyPoints": 13,
+            "owners": null,
+            "subjects": [
+                "Betalingen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "betalingen",
+                "platform",
+                "synth-data"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Betalingsmomenten vooruit tonen ondersteunen",
+                    "description": "Maak de kernstroom voor betalingsmomenten vooruit tonen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor betalingsmomenten vooruit tonen.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-043",
+            "title": "Berekeningen en betalingen: bedragen met brongegevens onderbouwen",
+            "description": "Deze epic richt zich op het bedragen met brongegevens onderbouwen, zodat we bedragen en betalingen beter inzichtelijk en navolgbaar maken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-041",
+                "description": "Onderdeel van de overkoepelende epic 'Berekeningen en betalingen: berekeningen stap voor stap toelichten'."
+            },
+            "storyPoints": 21,
+            "owners": [
+                "Team Noord",
+                "Team Basis"
+            ],
+            "subjects": [
+                "Betalingen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "betalingen",
+                "veiligheid"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Bedragen met brongegevens onderbouwen ondersteunen",
+                    "description": "Maak de kernstroom voor bedragen met brongegevens onderbouwen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor bedragen met brongegevens onderbouwen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-044",
+            "title": "Berekeningen en betalingen: wijzigingen in uitkomsten vergelijken",
+            "description": "Deze epic richt zich op het wijzigingen in uitkomsten vergelijken, zodat we bedragen en betalingen beter inzichtelijk en navolgbaar maken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-041",
+                "description": "Onderdeel van de overkoepelende epic 'Berekeningen en betalingen: berekeningen stap voor stap toelichten'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Noord",
+                "Team Basis"
+            ],
+            "subjects": [
+                "Betalingen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "betalingen",
+                "data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Wijzigingen in uitkomsten vergelijken ondersteunen",
+                    "description": "Maak de kernstroom voor wijzigingen in uitkomsten vergelijken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor wijzigingen in uitkomsten vergelijken.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-045",
+            "title": "Berekeningen en betalingen: betaalstatussen tijdig bijwerken",
+            "description": "Deze epic richt zich op het betaalstatussen tijdig bijwerken, zodat we bedragen en betalingen beter inzichtelijk en navolgbaar maken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": null,
+            "progression": null,
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-041",
+                "description": "Onderdeel van de overkoepelende epic 'Berekeningen en betalingen: berekeningen stap voor stap toelichten'."
+            },
+            "storyPoints": 55,
+            "owners": [
+                "Team Noord",
+                "Team Basis"
+            ],
+            "subjects": [
+                "Betalingen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "betalingen",
+                "gebruikerswaarde",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Betaalstatussen tijdig bijwerken ondersteunen",
+                    "description": "Maak de kernstroom voor betaalstatussen tijdig bijwerken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor betaalstatussen tijdig bijwerken.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-046",
+            "title": "Berekeningen en betalingen: terugvorderingen inzichtelijk maken",
+            "description": "Deze epic richt zich op het terugvorderingen inzichtelijk maken, zodat we bedragen en betalingen beter inzichtelijk en navolgbaar maken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-041",
+                "description": "Onderdeel van de overkoepelende epic 'Berekeningen en betalingen: berekeningen stap voor stap toelichten'."
+            },
+            "storyPoints": 8,
+            "owners": [
+                "Team Noord",
+                "Team Basis"
+            ],
+            "subjects": [
+                "Betalingen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "betalingen",
+                "procesverbetering"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Terugvorderingen inzichtelijk maken ondersteunen",
+                    "description": "Maak de kernstroom voor terugvorderingen inzichtelijk maken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor terugvorderingen inzichtelijk maken.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-047",
+            "title": "Berekeningen en betalingen: correcties gecontroleerd verwerken",
+            "description": "Deze epic richt zich op het correcties gecontroleerd verwerken, zodat we bedragen en betalingen beter inzichtelijk en navolgbaar maken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-041",
+                "description": "Onderdeel van de overkoepelende epic 'Berekeningen en betalingen: berekeningen stap voor stap toelichten'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Noord",
+                "Team Basis"
+            ],
+            "subjects": [
+                "Betalingen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "betalingen",
+                "platform"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Correcties gecontroleerd verwerken ondersteunen",
+                    "description": "Maak de kernstroom voor correcties gecontroleerd verwerken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor correcties gecontroleerd verwerken.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-048",
+            "title": "Berekeningen en betalingen: betalingshistorie exporteren",
+            "description": "Deze epic richt zich op het betalingshistorie exporteren, zodat we bedragen en betalingen beter inzichtelijk en navolgbaar maken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T3 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-041",
+                "description": "Onderdeel van de overkoepelende epic 'Berekeningen en betalingen: berekeningen stap voor stap toelichten'."
+            },
+            "storyPoints": null,
+            "owners": null,
+            "subjects": [
+                "Betalingen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "betalingen",
+                "veiligheid",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Betalingshistorie exporteren ondersteunen",
+                    "description": "Maak de kernstroom voor betalingshistorie exporteren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor betalingshistorie exporteren.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-049",
+            "title": "Berekeningen en betalingen: rekenregels configureerbaar beheren",
+            "description": "Deze epic richt zich op het rekenregels configureerbaar beheren, zodat we bedragen en betalingen beter inzichtelijk en navolgbaar maken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": null,
+            "parent": {
+                "code": "EPIC-041",
+                "description": "Onderdeel van de overkoepelende epic 'Berekeningen en betalingen: berekeningen stap voor stap toelichten'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Noord",
+                "Team Basis"
+            ],
+            "subjects": [
+                "Betalingen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "betalingen",
+                "data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Rekenregels configureerbaar beheren ondersteunen",
+                    "description": "Maak de kernstroom voor rekenregels configureerbaar beheren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor rekenregels configureerbaar beheren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-050",
+            "title": "Berekeningen en betalingen: afwijkende bedragen laten onderzoeken",
+            "description": "Deze epic richt zich op het afwijkende bedragen laten onderzoeken, zodat we bedragen en betalingen beter inzichtelijk en navolgbaar maken. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": null,
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-041",
+                "description": "Onderdeel van de overkoepelende epic 'Berekeningen en betalingen: berekeningen stap voor stap toelichten'."
+            },
+            "storyPoints": 55,
+            "owners": [
+                "Team Noord",
+                "Team Basis"
+            ],
+            "subjects": [
+                "Betalingen",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "betalingen",
+                "gebruikerswaarde"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Afwijkende bedragen laten onderzoeken ondersteunen",
+                    "description": "Maak de kernstroom voor afwijkende bedragen laten onderzoeken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor afwijkende bedragen laten onderzoeken.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-051",
+            "title": "Communicatie en notificaties: voorkeuren voor meldingen instellen",
+            "description": "Deze epic richt zich op het voorkeuren voor meldingen instellen, zodat we tijdige en begrijpelijke communicatie via passende kanalen faciliteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T3 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Kivu",
+            "parent": null,
+            "storyPoints": 8,
+            "owners": [
+                "Team Delta",
+                "Team Prisma"
+            ],
+            "subjects": [
+                "Communicatie",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "communicatie",
+                "procesverbetering",
+                "synth-data"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Voorkeuren voor meldingen instellen ondersteunen",
+                    "description": "Maak de kernstroom voor voorkeuren voor meldingen instellen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor voorkeuren voor meldingen instellen.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-052",
+            "title": "Communicatie en notificaties: berichten in een centrale inbox bundelen",
+            "description": "Deze epic richt zich op het berichten in een centrale inbox bundelen, zodat we tijdige en begrijpelijke communicatie via passende kanalen faciliteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-051",
+                "description": "Onderdeel van de overkoepelende epic 'Communicatie en notificaties: voorkeuren voor meldingen instellen'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Delta",
+                "Team Prisma"
+            ],
+            "subjects": [
+                "Communicatie",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "communicatie",
+                "platform"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Berichten in een centrale inbox bundelen ondersteunen",
+                    "description": "Maak de kernstroom voor berichten in een centrale inbox bundelen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor berichten in een centrale inbox bundelen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-053",
+            "title": "Communicatie en notificaties: herinneringen op relevante momenten sturen",
+            "description": "Deze epic richt zich op het herinneringen op relevante momenten sturen, zodat we tijdige en begrijpelijke communicatie via passende kanalen faciliteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-051",
+                "description": "Onderdeel van de overkoepelende epic 'Communicatie en notificaties: voorkeuren voor meldingen instellen'."
+            },
+            "storyPoints": 21,
+            "owners": [
+                "Team Delta",
+                "Team Prisma"
+            ],
+            "subjects": [
+                "Communicatie",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "communicatie",
+                "veiligheid"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Herinneringen op relevante momenten sturen ondersteunen",
+                    "description": "Maak de kernstroom voor herinneringen op relevante momenten sturen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor herinneringen op relevante momenten sturen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-054",
+            "title": "Communicatie en notificaties: brieven digitaal beschikbaar maken",
+            "description": "Deze epic richt zich op het brieven digitaal beschikbaar maken, zodat we tijdige en begrijpelijke communicatie via passende kanalen faciliteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": null,
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-051",
+                "description": "Onderdeel van de overkoepelende epic 'Communicatie en notificaties: voorkeuren voor meldingen instellen'."
+            },
+            "storyPoints": 34,
+            "owners": null,
+            "subjects": [
+                "Communicatie",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "communicatie",
+                "data",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Brieven digitaal beschikbaar maken ondersteunen",
+                    "description": "Maak de kernstroom voor brieven digitaal beschikbaar maken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor brieven digitaal beschikbaar maken.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-055",
+            "title": "Communicatie en notificaties: ontvangst van berichten bevestigen",
+            "description": "Deze epic richt zich op het ontvangst van berichten bevestigen, zodat we tijdige en begrijpelijke communicatie via passende kanalen faciliteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": null,
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-051",
+                "description": "Onderdeel van de overkoepelende epic 'Communicatie en notificaties: voorkeuren voor meldingen instellen'."
+            },
+            "storyPoints": 55,
+            "owners": [
+                "Team Delta",
+                "Team Prisma"
+            ],
+            "subjects": [
+                "Communicatie",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "communicatie",
+                "gebruikerswaarde"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Ontvangst van berichten bevestigen ondersteunen",
+                    "description": "Maak de kernstroom voor ontvangst van berichten bevestigen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor ontvangst van berichten bevestigen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-056",
+            "title": "Communicatie en notificaties: taalniveau van standaardberichten verbeteren",
+            "description": "Deze epic richt zich op het taalniveau van standaardberichten verbeteren, zodat we tijdige en begrijpelijke communicatie via passende kanalen faciliteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": null,
+            "parent": {
+                "code": "EPIC-051",
+                "description": "Onderdeel van de overkoepelende epic 'Communicatie en notificaties: voorkeuren voor meldingen instellen'."
+            },
+            "storyPoints": null,
+            "owners": [
+                "Team Delta",
+                "Team Prisma"
+            ],
+            "subjects": [
+                "Communicatie",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "communicatie",
+                "procesverbetering"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Taalniveau van standaardberichten verbeteren ondersteunen",
+                    "description": "Maak de kernstroom voor taalniveau van standaardberichten verbeteren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor taalniveau van standaardberichten verbeteren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-057",
+            "title": "Communicatie en notificaties: meldingen per kanaal beheren",
+            "description": "Deze epic richt zich op het meldingen per kanaal beheren, zodat we tijdige en begrijpelijke communicatie via passende kanalen faciliteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T3 2026"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-051",
+                "description": "Onderdeel van de overkoepelende epic 'Communicatie en notificaties: voorkeuren voor meldingen instellen'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Delta",
+                "Team Prisma"
+            ],
+            "subjects": [
+                "Communicatie",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "communicatie",
+                "platform",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Meldingen per kanaal beheren ondersteunen",
+                    "description": "Maak de kernstroom voor meldingen per kanaal beheren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor meldingen per kanaal beheren.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-058",
+            "title": "Communicatie en notificaties: belangrijke updates markeren",
+            "description": "Deze epic richt zich op het belangrijke updates markeren, zodat we tijdige en begrijpelijke communicatie via passende kanalen faciliteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-051",
+                "description": "Onderdeel van de overkoepelende epic 'Communicatie en notificaties: voorkeuren voor meldingen instellen'."
+            },
+            "storyPoints": 21,
+            "owners": [
+                "Team Delta",
+                "Team Prisma"
+            ],
+            "subjects": [
+                "Communicatie",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "communicatie",
+                "veiligheid"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Belangrijke updates markeren ondersteunen",
+                    "description": "Maak de kernstroom voor belangrijke updates markeren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor belangrijke updates markeren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-059",
+            "title": "Communicatie en notificaties: contactmomenten in een tijdlijn tonen",
+            "description": "Deze epic richt zich op het contactmomenten in een tijdlijn tonen, zodat we tijdige en begrijpelijke communicatie via passende kanalen faciliteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-051",
+                "description": "Onderdeel van de overkoepelende epic 'Communicatie en notificaties: voorkeuren voor meldingen instellen'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Delta",
+                "Team Prisma"
+            ],
+            "subjects": [
+                "Communicatie",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "communicatie",
+                "data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Contactmomenten in een tijdlijn tonen ondersteunen",
+                    "description": "Maak de kernstroom voor contactmomenten in een tijdlijn tonen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor contactmomenten in een tijdlijn tonen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-060",
+            "title": "Communicatie en notificaties: stille uren voor notificaties respecteren",
+            "description": "Deze epic richt zich op het stille uren voor notificaties respecteren, zodat we tijdige en begrijpelijke communicatie via passende kanalen faciliteren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T3 2027"
+            ],
+            "progression": null,
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-051",
+                "description": "Onderdeel van de overkoepelende epic 'Communicatie en notificaties: voorkeuren voor meldingen instellen'."
+            },
+            "storyPoints": 55,
+            "owners": null,
+            "subjects": [
+                "Communicatie",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "communicatie",
+                "gebruikerswaarde",
+                "synth-data"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Stille uren voor notificaties respecteren ondersteunen",
+                    "description": "Maak de kernstroom voor stille uren voor notificaties respecteren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor stille uren voor notificaties respecteren.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-061",
+            "title": "Samenwerking en kennis: interne kennisartikelen centraal beheren",
+            "description": "Deze epic richt zich op het interne kennisartikelen centraal beheren, zodat we teams helpen kennis te delen en werk consistent uit te voeren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Inari",
+            "parent": null,
+            "storyPoints": 8,
+            "owners": [
+                "Team Sprong",
+                "Team Samen"
+            ],
+            "subjects": [
+                "Samenwerking",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "samenwerking",
+                "procesverbetering"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Interne kennisartikelen centraal beheren ondersteunen",
+                    "description": "Maak de kernstroom voor interne kennisartikelen centraal beheren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor interne kennisartikelen centraal beheren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-062",
+            "title": "Samenwerking en kennis: samenwerkingsruimtes per team inrichten",
+            "description": "Deze epic richt zich op het samenwerkingsruimtes per team inrichten, zodat we teams helpen kennis te delen en werk consistent uit te voeren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-061",
+                "description": "Onderdeel van de overkoepelende epic 'Samenwerking en kennis: interne kennisartikelen centraal beheren'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Sprong",
+                "Team Samen"
+            ],
+            "subjects": [
+                "Samenwerking",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "samenwerking",
+                "platform"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Samenwerkingsruimtes per team inrichten ondersteunen",
+                    "description": "Maak de kernstroom voor samenwerkingsruimtes per team inrichten beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor samenwerkingsruimtes per team inrichten.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-063",
+            "title": "Samenwerking en kennis: beslisnotities delen met context",
+            "description": "Deze epic richt zich op het beslisnotities delen met context, zodat we teams helpen kennis te delen en werk consistent uit te voeren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": null,
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": null,
+            "parent": {
+                "code": "EPIC-061",
+                "description": "Onderdeel van de overkoepelende epic 'Samenwerking en kennis: interne kennisartikelen centraal beheren'."
+            },
+            "storyPoints": 21,
+            "owners": [
+                "Team Sprong",
+                "Team Samen"
+            ],
+            "subjects": [
+                "Samenwerking",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "samenwerking",
+                "veiligheid",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Beslisnotities delen met context ondersteunen",
+                    "description": "Maak de kernstroom voor beslisnotities delen met context beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor beslisnotities delen met context.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-064",
+            "title": "Samenwerking en kennis: eigenaarschap van kennisartikelen vastleggen",
+            "description": "Deze epic richt zich op het eigenaarschap van kennisartikelen vastleggen, zodat we teams helpen kennis te delen en werk consistent uit te voeren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-061",
+                "description": "Onderdeel van de overkoepelende epic 'Samenwerking en kennis: interne kennisartikelen centraal beheren'."
+            },
+            "storyPoints": null,
+            "owners": [
+                "Team Sprong",
+                "Team Samen"
+            ],
+            "subjects": [
+                "Samenwerking",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "samenwerking",
+                "data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Eigenaarschap van kennisartikelen vastleggen ondersteunen",
+                    "description": "Maak de kernstroom voor eigenaarschap van kennisartikelen vastleggen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor eigenaarschap van kennisartikelen vastleggen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-065",
+            "title": "Samenwerking en kennis: artikelen op actualiteit beoordelen",
+            "description": "Deze epic richt zich op het artikelen op actualiteit beoordelen, zodat we teams helpen kennis te delen en werk consistent uit te voeren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": null,
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-061",
+                "description": "Onderdeel van de overkoepelende epic 'Samenwerking en kennis: interne kennisartikelen centraal beheren'."
+            },
+            "storyPoints": 55,
+            "owners": [
+                "Team Sprong",
+                "Team Samen"
+            ],
+            "subjects": [
+                "Samenwerking",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "samenwerking",
+                "gebruikerswaarde"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Artikelen op actualiteit beoordelen ondersteunen",
+                    "description": "Maak de kernstroom voor artikelen op actualiteit beoordelen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor artikelen op actualiteit beoordelen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-066",
+            "title": "Samenwerking en kennis: feedback op kenniscontent verzamelen",
+            "description": "Deze epic richt zich op het feedback op kenniscontent verzamelen, zodat we teams helpen kennis te delen en werk consistent uit te voeren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T3 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-061",
+                "description": "Onderdeel van de overkoepelende epic 'Samenwerking en kennis: interne kennisartikelen centraal beheren'."
+            },
+            "storyPoints": 8,
+            "owners": null,
+            "subjects": [
+                "Samenwerking",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "samenwerking",
+                "procesverbetering",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Feedback op kenniscontent verzamelen ondersteunen",
+                    "description": "Maak de kernstroom voor feedback op kenniscontent verzamelen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor feedback op kenniscontent verzamelen.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-067",
+            "title": "Samenwerking en kennis: procesafspraken doorzoekbaar maken",
+            "description": "Deze epic richt zich op het procesafspraken doorzoekbaar maken, zodat we teams helpen kennis te delen en werk consistent uit te voeren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-061",
+                "description": "Onderdeel van de overkoepelende epic 'Samenwerking en kennis: interne kennisartikelen centraal beheren'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Sprong",
+                "Team Samen"
+            ],
+            "subjects": [
+                "Samenwerking",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "samenwerking",
+                "platform"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Procesafspraken doorzoekbaar maken ondersteunen",
+                    "description": "Maak de kernstroom voor procesafspraken doorzoekbaar maken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor procesafspraken doorzoekbaar maken.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-068",
+            "title": "Samenwerking en kennis: teamoverdracht ondersteunen",
+            "description": "Deze epic richt zich op het teamoverdracht ondersteunen, zodat we teams helpen kennis te delen en werk consistent uit te voeren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-061",
+                "description": "Onderdeel van de overkoepelende epic 'Samenwerking en kennis: interne kennisartikelen centraal beheren'."
+            },
+            "storyPoints": 21,
+            "owners": [
+                "Team Sprong",
+                "Team Samen"
+            ],
+            "subjects": [
+                "Samenwerking",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "samenwerking",
+                "veiligheid"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Teamoverdracht ondersteunen ondersteunen",
+                    "description": "Maak de kernstroom voor teamoverdracht ondersteunen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor teamoverdracht ondersteunen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-069",
+            "title": "Samenwerking en kennis: veelgestelde vragen herbruikbaar publiceren",
+            "description": "Deze epic richt zich op het veelgestelde vragen herbruikbaar publiceren, zodat we teams helpen kennis te delen en werk consistent uit te voeren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T3 2026"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-061",
+                "description": "Onderdeel van de overkoepelende epic 'Samenwerking en kennis: interne kennisartikelen centraal beheren'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Sprong",
+                "Team Samen"
+            ],
+            "subjects": [
+                "Samenwerking",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "samenwerking",
+                "data",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Veelgestelde vragen herbruikbaar publiceren ondersteunen",
+                    "description": "Maak de kernstroom voor veelgestelde vragen herbruikbaar publiceren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor veelgestelde vragen herbruikbaar publiceren.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-070",
+            "title": "Samenwerking en kennis: kennisupdates aan dossiers koppelen",
+            "description": "Deze epic richt zich op het kennisupdates aan dossiers koppelen, zodat we teams helpen kennis te delen en werk consistent uit te voeren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": null,
+            "release": null,
+            "parent": {
+                "code": "EPIC-061",
+                "description": "Onderdeel van de overkoepelende epic 'Samenwerking en kennis: interne kennisartikelen centraal beheren'."
+            },
+            "storyPoints": 55,
+            "owners": [
+                "Team Sprong",
+                "Team Samen"
+            ],
+            "subjects": [
+                "Samenwerking",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "samenwerking",
+                "gebruikerswaarde"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Kennisupdates aan dossiers koppelen ondersteunen",
+                    "description": "Maak de kernstroom voor kennisupdates aan dossiers koppelen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor kennisupdates aan dossiers koppelen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-071",
+            "title": "Inzichten en rapportage: doorlooptijden per proces meten",
+            "description": "Deze epic richt zich op het doorlooptijden per proces meten, zodat we betrouwbare inzichten bieden voor sturing en verbetering. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Junin",
+            "parent": null,
+            "storyPoints": 8,
+            "owners": [
+                "Team Basis",
+                "Team Atlas"
+            ],
+            "subjects": [
+                "Inzichten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inzichten",
+                "procesverbetering"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Doorlooptijden per proces meten ondersteunen",
+                    "description": "Maak de kernstroom voor doorlooptijden per proces meten beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor doorlooptijden per proces meten.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-072",
+            "title": "Inzichten en rapportage: werkvoorraad per team visualiseren",
+            "description": "Deze epic richt zich op het werkvoorraad per team visualiseren, zodat we betrouwbare inzichten bieden voor sturing en verbetering. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": null,
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-071",
+                "description": "Onderdeel van de overkoepelende epic 'Inzichten en rapportage: doorlooptijden per proces meten'."
+            },
+            "storyPoints": null,
+            "owners": null,
+            "subjects": [
+                "Inzichten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inzichten",
+                "platform",
+                "synth-data"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Werkvoorraad per team visualiseren ondersteunen",
+                    "description": "Maak de kernstroom voor werkvoorraad per team visualiseren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor werkvoorraad per team visualiseren.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-073",
+            "title": "Inzichten en rapportage: uitvalmomenten in formulieren analyseren",
+            "description": "Deze epic richt zich op het uitvalmomenten in formulieren analyseren, zodat we betrouwbare inzichten bieden voor sturing en verbetering. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-071",
+                "description": "Onderdeel van de overkoepelende epic 'Inzichten en rapportage: doorlooptijden per proces meten'."
+            },
+            "storyPoints": 21,
+            "owners": [
+                "Team Basis",
+                "Team Atlas"
+            ],
+            "subjects": [
+                "Inzichten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inzichten",
+                "veiligheid"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Uitvalmomenten in formulieren analyseren ondersteunen",
+                    "description": "Maak de kernstroom voor uitvalmomenten in formulieren analyseren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor uitvalmomenten in formulieren analyseren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-074",
+            "title": "Inzichten en rapportage: rapportages op rol afstemmen",
+            "description": "Deze epic richt zich op het rapportages op rol afstemmen, zodat we betrouwbare inzichten bieden voor sturing en verbetering. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-071",
+                "description": "Onderdeel van de overkoepelende epic 'Inzichten en rapportage: doorlooptijden per proces meten'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Basis",
+                "Team Atlas"
+            ],
+            "subjects": [
+                "Inzichten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inzichten",
+                "data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Rapportages op rol afstemmen ondersteunen",
+                    "description": "Maak de kernstroom voor rapportages op rol afstemmen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor rapportages op rol afstemmen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-075",
+            "title": "Inzichten en rapportage: indicatoren eenduidig definiëren",
+            "description": "Deze epic richt zich op het indicatoren eenduidig definiëren, zodat we betrouwbare inzichten bieden voor sturing en verbetering. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T3 2026"
+            ],
+            "progression": null,
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-071",
+                "description": "Onderdeel van de overkoepelende epic 'Inzichten en rapportage: doorlooptijden per proces meten'."
+            },
+            "storyPoints": 55,
+            "owners": [
+                "Team Basis",
+                "Team Atlas"
+            ],
+            "subjects": [
+                "Inzichten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inzichten",
+                "gebruikerswaarde",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Indicatoren eenduidig definiëren ondersteunen",
+                    "description": "Maak de kernstroom voor indicatoren eenduidig definiëren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor indicatoren eenduidig definiëren.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-076",
+            "title": "Inzichten en rapportage: export van managementinformatie beheersen",
+            "description": "Deze epic richt zich op het export van managementinformatie beheersen, zodat we betrouwbare inzichten bieden voor sturing en verbetering. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-071",
+                "description": "Onderdeel van de overkoepelende epic 'Inzichten en rapportage: doorlooptijden per proces meten'."
+            },
+            "storyPoints": 8,
+            "owners": [
+                "Team Basis",
+                "Team Atlas"
+            ],
+            "subjects": [
+                "Inzichten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inzichten",
+                "procesverbetering"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Export van managementinformatie beheersen ondersteunen",
+                    "description": "Maak de kernstroom voor export van managementinformatie beheersen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor export van managementinformatie beheersen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-077",
+            "title": "Inzichten en rapportage: trendvergelijkingen per periode tonen",
+            "description": "Deze epic richt zich op het trendvergelijkingen per periode tonen, zodat we betrouwbare inzichten bieden voor sturing en verbetering. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": null,
+            "parent": {
+                "code": "EPIC-071",
+                "description": "Onderdeel van de overkoepelende epic 'Inzichten en rapportage: doorlooptijden per proces meten'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Basis",
+                "Team Atlas"
+            ],
+            "subjects": [
+                "Inzichten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inzichten",
+                "platform"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Trendvergelijkingen per periode tonen ondersteunen",
+                    "description": "Maak de kernstroom voor trendvergelijkingen per periode tonen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor trendvergelijkingen per periode tonen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-078",
+            "title": "Inzichten en rapportage: datakwaliteit monitoren",
+            "description": "Deze epic richt zich op het datakwaliteit monitoren, zodat we betrouwbare inzichten bieden voor sturing en verbetering. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T3 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-071",
+                "description": "Onderdeel van de overkoepelende epic 'Inzichten en rapportage: doorlooptijden per proces meten'."
+            },
+            "storyPoints": 21,
+            "owners": null,
+            "subjects": [
+                "Inzichten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inzichten",
+                "veiligheid",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Datakwaliteit monitoren ondersteunen",
+                    "description": "Maak de kernstroom voor datakwaliteit monitoren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor datakwaliteit monitoren.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-079",
+            "title": "Inzichten en rapportage: gebruik van functies inzichtelijk maken",
+            "description": "Deze epic richt zich op het gebruik van functies inzichtelijk maken, zodat we betrouwbare inzichten bieden voor sturing en verbetering. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-071",
+                "description": "Onderdeel van de overkoepelende epic 'Inzichten en rapportage: doorlooptijden per proces meten'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Basis",
+                "Team Atlas"
+            ],
+            "subjects": [
+                "Inzichten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inzichten",
+                "data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Gebruik van functies inzichtelijk maken ondersteunen",
+                    "description": "Maak de kernstroom voor gebruik van functies inzichtelijk maken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor gebruik van functies inzichtelijk maken.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-080",
+            "title": "Inzichten en rapportage: rapportages toegankelijk presenteren",
+            "description": "Deze epic richt zich op het rapportages toegankelijk presenteren, zodat we betrouwbare inzichten bieden voor sturing en verbetering. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": null,
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-071",
+                "description": "Onderdeel van de overkoepelende epic 'Inzichten en rapportage: doorlooptijden per proces meten'."
+            },
+            "storyPoints": null,
+            "owners": [
+                "Team Basis",
+                "Team Atlas"
+            ],
+            "subjects": [
+                "Inzichten",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "inzichten",
+                "gebruikerswaarde"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Rapportages toegankelijk presenteren ondersteunen",
+                    "description": "Maak de kernstroom voor rapportages toegankelijk presenteren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor rapportages toegankelijk presenteren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-081",
+            "title": "Koppelingen en gegevensuitwisseling: gegevensbronnen gecontroleerd koppelen",
+            "description": "Deze epic richt zich op het gegevensbronnen gecontroleerd koppelen, zodat we gegevensuitwisseling veilig, betrouwbaar en uitlegbaar organiseren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": null,
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Kivu",
+            "parent": null,
+            "storyPoints": 8,
+            "owners": [
+                "Team Prisma",
+                "Team Kompas"
+            ],
+            "subjects": [
+                "Integraties",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "integraties",
+                "procesverbetering",
+                "synth-data"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Gegevensbronnen gecontroleerd koppelen ondersteunen",
+                    "description": "Maak de kernstroom voor gegevensbronnen gecontroleerd koppelen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor gegevensbronnen gecontroleerd koppelen.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-082",
+            "title": "Koppelingen en gegevensuitwisseling: uitwisselfouten automatisch signaleren",
+            "description": "Deze epic richt zich op het uitwisselfouten automatisch signaleren, zodat we gegevensuitwisseling veilig, betrouwbaar en uitlegbaar organiseren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-081",
+                "description": "Onderdeel van de overkoepelende epic 'Koppelingen en gegevensuitwisseling: gegevensbronnen gecontroleerd koppelen'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Prisma",
+                "Team Kompas"
+            ],
+            "subjects": [
+                "Integraties",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "integraties",
+                "platform"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Uitwisselfouten automatisch signaleren ondersteunen",
+                    "description": "Maak de kernstroom voor uitwisselfouten automatisch signaleren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor uitwisselfouten automatisch signaleren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-083",
+            "title": "Koppelingen en gegevensuitwisseling: synchronisatiestatus zichtbaar maken",
+            "description": "Deze epic richt zich op het synchronisatiestatus zichtbaar maken, zodat we gegevensuitwisseling veilig, betrouwbaar en uitlegbaar organiseren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-081",
+                "description": "Onderdeel van de overkoepelende epic 'Koppelingen en gegevensuitwisseling: gegevensbronnen gecontroleerd koppelen'."
+            },
+            "storyPoints": 21,
+            "owners": [
+                "Team Prisma",
+                "Team Kompas"
+            ],
+            "subjects": [
+                "Integraties",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "integraties",
+                "veiligheid"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Synchronisatiestatus zichtbaar maken ondersteunen",
+                    "description": "Maak de kernstroom voor synchronisatiestatus zichtbaar maken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor synchronisatiestatus zichtbaar maken.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-084",
+            "title": "Koppelingen en gegevensuitwisseling: API-toegang per systeem beheren",
+            "description": "Deze epic richt zich op het API-toegang per systeem beheren, zodat we gegevensuitwisseling veilig, betrouwbaar en uitlegbaar organiseren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T3 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": null,
+            "parent": {
+                "code": "EPIC-081",
+                "description": "Onderdeel van de overkoepelende epic 'Koppelingen en gegevensuitwisseling: gegevensbronnen gecontroleerd koppelen'."
+            },
+            "storyPoints": 34,
+            "owners": null,
+            "subjects": [
+                "Integraties",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "integraties",
+                "data",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "API-toegang per systeem beheren ondersteunen",
+                    "description": "Maak de kernstroom voor API-toegang per systeem beheren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor API-toegang per systeem beheren.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-085",
+            "title": "Koppelingen en gegevensuitwisseling: gegevensmapping versiebeheer geven",
+            "description": "Deze epic richt zich op het gegevensmapping versiebeheer geven, zodat we gegevensuitwisseling veilig, betrouwbaar en uitlegbaar organiseren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": null,
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-081",
+                "description": "Onderdeel van de overkoepelende epic 'Koppelingen en gegevensuitwisseling: gegevensbronnen gecontroleerd koppelen'."
+            },
+            "storyPoints": 55,
+            "owners": [
+                "Team Prisma",
+                "Team Kompas"
+            ],
+            "subjects": [
+                "Integraties",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "integraties",
+                "gebruikerswaarde"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Gegevensmapping versiebeheer geven ondersteunen",
+                    "description": "Maak de kernstroom voor gegevensmapping versiebeheer geven beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor gegevensmapping versiebeheer geven.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-086",
+            "title": "Koppelingen en gegevensuitwisseling: herhaalbare synchronisatie ondersteunen",
+            "description": "Deze epic richt zich op het herhaalbare synchronisatie ondersteunen, zodat we gegevensuitwisseling veilig, betrouwbaar en uitlegbaar organiseren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-081",
+                "description": "Onderdeel van de overkoepelende epic 'Koppelingen en gegevensuitwisseling: gegevensbronnen gecontroleerd koppelen'."
+            },
+            "storyPoints": 8,
+            "owners": [
+                "Team Prisma",
+                "Team Kompas"
+            ],
+            "subjects": [
+                "Integraties",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "integraties",
+                "procesverbetering"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Herhaalbare synchronisatie ondersteunen ondersteunen",
+                    "description": "Maak de kernstroom voor herhaalbare synchronisatie ondersteunen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor herhaalbare synchronisatie ondersteunen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-087",
+            "title": "Koppelingen en gegevensuitwisseling: bronherkomst bij gegevens tonen",
+            "description": "Deze epic richt zich op het bronherkomst bij gegevens tonen, zodat we gegevensuitwisseling veilig, betrouwbaar en uitlegbaar organiseren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T3 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-081",
+                "description": "Onderdeel van de overkoepelende epic 'Koppelingen en gegevensuitwisseling: gegevensbronnen gecontroleerd koppelen'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Prisma",
+                "Team Kompas"
+            ],
+            "subjects": [
+                "Integraties",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "integraties",
+                "platform",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Bronherkomst bij gegevens tonen ondersteunen",
+                    "description": "Maak de kernstroom voor bronherkomst bij gegevens tonen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor bronherkomst bij gegevens tonen.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-088",
+            "title": "Koppelingen en gegevensuitwisseling: integraties veilig configureren",
+            "description": "Deze epic richt zich op het integraties veilig configureren, zodat we gegevensuitwisseling veilig, betrouwbaar en uitlegbaar organiseren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-081",
+                "description": "Onderdeel van de overkoepelende epic 'Koppelingen en gegevensuitwisseling: gegevensbronnen gecontroleerd koppelen'."
+            },
+            "storyPoints": null,
+            "owners": [
+                "Team Prisma",
+                "Team Kompas"
+            ],
+            "subjects": [
+                "Integraties",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "integraties",
+                "veiligheid"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Integraties veilig configureren ondersteunen",
+                    "description": "Maak de kernstroom voor integraties veilig configureren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor integraties veilig configureren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-089",
+            "title": "Koppelingen en gegevensuitwisseling: terugval bij storingen voorbereiden",
+            "description": "Deze epic richt zich op het terugval bij storingen voorbereiden, zodat we gegevensuitwisseling veilig, betrouwbaar en uitlegbaar organiseren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-081",
+                "description": "Onderdeel van de overkoepelende epic 'Koppelingen en gegevensuitwisseling: gegevensbronnen gecontroleerd koppelen'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Prisma",
+                "Team Kompas"
+            ],
+            "subjects": [
+                "Integraties",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "integraties",
+                "data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Terugval bij storingen voorbereiden ondersteunen",
+                    "description": "Maak de kernstroom voor terugval bij storingen voorbereiden beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor terugval bij storingen voorbereiden.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-090",
+            "title": "Koppelingen en gegevensuitwisseling: gegevensuitwisseling controleerbaar loggen",
+            "description": "Deze epic richt zich op het gegevensuitwisseling controleerbaar loggen, zodat we gegevensuitwisseling veilig, betrouwbaar en uitlegbaar organiseren. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": null,
+            "progression": null,
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-081",
+                "description": "Onderdeel van de overkoepelende epic 'Koppelingen en gegevensuitwisseling: gegevensbronnen gecontroleerd koppelen'."
+            },
+            "storyPoints": 55,
+            "owners": null,
+            "subjects": [
+                "Integraties",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "integraties",
+                "gebruikerswaarde",
+                "synth-data"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Gegevensuitwisseling controleerbaar loggen ondersteunen",
+                    "description": "Maak de kernstroom voor gegevensuitwisseling controleerbaar loggen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor gegevensuitwisseling controleerbaar loggen.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-091",
+            "title": "Platformkwaliteit en toegankelijkheid: pagina's sneller laten laden",
+            "description": "Deze epic richt zich op het pagina's sneller laten laden, zodat we een betrouwbaar, toegankelijk en onderhoudbaar platform neerzetten. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": null,
+            "parent": null,
+            "storyPoints": 8,
+            "owners": [
+                "Team Samen",
+                "Team Horizon"
+            ],
+            "subjects": [
+                "Platform",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "platform",
+                "procesverbetering"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Pagina's sneller laten laden ondersteunen",
+                    "description": "Maak de kernstroom voor pagina's sneller laten laden beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor pagina's sneller laten laden.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-092",
+            "title": "Platformkwaliteit en toegankelijkheid: toegankelijkheidsproblemen systematisch oplossen",
+            "description": "Deze epic richt zich op het toegankelijkheidsproblemen systematisch oplossen, zodat we een betrouwbaar, toegankelijk en onderhoudbaar platform neerzetten. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-091",
+                "description": "Onderdeel van de overkoepelende epic 'Platformkwaliteit en toegankelijkheid: pagina's sneller laten laden'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Samen",
+                "Team Horizon"
+            ],
+            "subjects": [
+                "Platform",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "platform",
+                "platform"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Toegankelijkheidsproblemen systematisch oplossen ondersteunen",
+                    "description": "Maak de kernstroom voor toegankelijkheidsproblemen systematisch oplossen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor toegankelijkheidsproblemen systematisch oplossen.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-093",
+            "title": "Platformkwaliteit en toegankelijkheid: platformbeschikbaarheid monitoren",
+            "description": "Deze epic richt zich op het platformbeschikbaarheid monitoren, zodat we een betrouwbaar, toegankelijk en onderhoudbaar platform neerzetten. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T3 2026"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-091",
+                "description": "Onderdeel van de overkoepelende epic 'Platformkwaliteit en toegankelijkheid: pagina's sneller laten laden'."
+            },
+            "storyPoints": 21,
+            "owners": [
+                "Team Samen",
+                "Team Horizon"
+            ],
+            "subjects": [
+                "Platform",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "platform",
+                "veiligheid",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Platformbeschikbaarheid monitoren ondersteunen",
+                    "description": "Maak de kernstroom voor platformbeschikbaarheid monitoren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor platformbeschikbaarheid monitoren.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-094",
+            "title": "Platformkwaliteit en toegankelijkheid: foutmeldingen bruikbaarder maken",
+            "description": "Deze epic richt zich op het foutmeldingen bruikbaarder maken, zodat we een betrouwbaar, toegankelijk en onderhoudbaar platform neerzetten. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-091",
+                "description": "Onderdeel van de overkoepelende epic 'Platformkwaliteit en toegankelijkheid: pagina's sneller laten laden'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Samen",
+                "Team Horizon"
+            ],
+            "subjects": [
+                "Platform",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "platform",
+                "data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Foutmeldingen bruikbaarder maken ondersteunen",
+                    "description": "Maak de kernstroom voor foutmeldingen bruikbaarder maken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor foutmeldingen bruikbaarder maken.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-095",
+            "title": "Platformkwaliteit en toegankelijkheid: mobiele weergave verbeteren",
+            "description": "Deze epic richt zich op het mobiele weergave verbeteren, zodat we een betrouwbaar, toegankelijk en onderhoudbaar platform neerzetten. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": [
+                "T2 2027"
+            ],
+            "progression": null,
+            "release": "Junin",
+            "parent": {
+                "code": "EPIC-091",
+                "description": "Onderdeel van de overkoepelende epic 'Platformkwaliteit en toegankelijkheid: pagina's sneller laten laden'."
+            },
+            "storyPoints": 55,
+            "owners": [
+                "Team Samen",
+                "Team Horizon"
+            ],
+            "subjects": [
+                "Platform",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "platform",
+                "gebruikerswaarde"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Mobiele weergave verbeteren ondersteunen",
+                    "description": "Maak de kernstroom voor mobiele weergave verbeteren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor mobiele weergave verbeteren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-096",
+            "title": "Platformkwaliteit en toegankelijkheid: privacycontroles inbouwen",
+            "description": "Deze epic richt zich op het privacycontroles inbouwen, zodat we een betrouwbaar, toegankelijk en onderhoudbaar platform neerzetten. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T3 2027"
+            ],
+            "progression": {
+                "name": "AT_RISK_DANGEROUS",
+                "description": "Er is een kritisch risico dat scope of planning kan raken; escalatie is nodig."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-091",
+                "description": "Onderdeel van de overkoepelende epic 'Platformkwaliteit en toegankelijkheid: pagina's sneller laten laden'."
+            },
+            "storyPoints": null,
+            "owners": null,
+            "subjects": [
+                "Platform",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "platform",
+                "procesverbetering",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Privacycontroles inbouwen ondersteunen",
+                    "description": "Maak de kernstroom voor privacycontroles inbouwen beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor privacycontroles inbouwen.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-097",
+            "title": "Platformkwaliteit en toegankelijkheid: releasecontroles automatiseren",
+            "description": "Deze epic richt zich op het releasecontroles automatiseren, zodat we een betrouwbaar, toegankelijk en onderhoudbaar platform neerzetten. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "In Behandeling",
+            "periods": [
+                "T1 2026"
+            ],
+            "progression": {
+                "name": "ON_TRACK",
+                "description": "Werk en afhankelijkheden passen binnen de huidige planning."
+            },
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-091",
+                "description": "Onderdeel van de overkoepelende epic 'Platformkwaliteit en toegankelijkheid: pagina's sneller laten laden'."
+            },
+            "storyPoints": 13,
+            "owners": [
+                "Team Samen",
+                "Team Horizon"
+            ],
+            "subjects": [
+                "Platform",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "platform",
+                "platform"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Releasecontroles automatiseren ondersteunen",
+                    "description": "Maak de kernstroom voor releasecontroles automatiseren beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor releasecontroles automatiseren.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-098",
+            "title": "Platformkwaliteit en toegankelijkheid: kritieke onderdelen herstelbaar maken",
+            "description": "Deze epic richt zich op het kritieke onderdelen herstelbaar maken, zodat we een betrouwbaar, toegankelijk en onderhoudbaar platform neerzetten. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Trechter",
+            "periods": [
+                "T2 2026"
+            ],
+            "progression": {
+                "name": "AT_RISK_TAME",
+                "description": "Er is een beheersbaar risico; het team volgt dit op in de refinement."
+            },
+            "release": null,
+            "parent": {
+                "code": "EPIC-091",
+                "description": "Onderdeel van de overkoepelende epic 'Platformkwaliteit en toegankelijkheid: pagina's sneller laten laden'."
+            },
+            "storyPoints": 21,
+            "owners": [
+                "Team Samen",
+                "Team Horizon"
+            ],
+            "subjects": [
+                "Platform",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "platform",
+                "veiligheid"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Kritieke onderdelen herstelbaar maken ondersteunen",
+                    "description": "Maak de kernstroom voor kritieke onderdelen herstelbaar maken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor kritieke onderdelen herstelbaar maken.",
+                    "isOpen": true
+                }
+            ]
+        },
+        {
+            "code": "EPIC-099",
+            "title": "Platformkwaliteit en toegankelijkheid: gebruikersfeedback verwerken",
+            "description": "Deze epic richt zich op het gebruikersfeedback verwerken, zodat we een betrouwbaar, toegankelijk en onderhoudbaar platform neerzetten. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "Refinement",
+            "periods": null,
+            "progression": {
+                "name": "AT_RISK_DEPENDENCEIS",
+                "description": "Voortgang hangt af van afstemming met een ander team of een externe koppeling."
+            },
+            "release": "Kivu",
+            "parent": {
+                "code": "EPIC-091",
+                "description": "Onderdeel van de overkoepelende epic 'Platformkwaliteit en toegankelijkheid: pagina's sneller laten laden'."
+            },
+            "storyPoints": 34,
+            "owners": [
+                "Team Samen",
+                "Team Horizon"
+            ],
+            "subjects": [
+                "Platform",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "platform",
+                "data",
+                "synth-data"
+            ],
+            "isOpen": true,
+            "features": [
+                {
+                    "title": "Gebruikersfeedback verwerken ondersteunen",
+                    "description": "Maak de kernstroom voor gebruikersfeedback verwerken beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": true
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor gebruikersfeedback verwerken.",
+                    "isOpen": false
+                }
+            ]
+        },
+        {
+            "code": "EPIC-100",
+            "title": "Platformkwaliteit en toegankelijkheid: testdekking voor kernstromen uitbreiden",
+            "description": "Deze epic richt zich op het testdekking voor kernstromen uitbreiden, zodat we een betrouwbaar, toegankelijk en onderhoudbaar platform neerzetten. De oplossing wordt afgestemd op de behoeften van gebruikers en betrokken teams.",
+            "status": "PI Ready",
+            "periods": [
+                "T1 2027"
+            ],
+            "progression": null,
+            "release": "Inari",
+            "parent": {
+                "code": "EPIC-091",
+                "description": "Onderdeel van de overkoepelende epic 'Platformkwaliteit en toegankelijkheid: pagina's sneller laten laden'."
+            },
+            "storyPoints": 55,
+            "owners": [
+                "Team Samen",
+                "Team Horizon"
+            ],
+            "subjects": [
+                "Platform",
+                "MijnInkomen"
+            ],
+            "labels": [
+                "platform",
+                "gebruikerswaarde"
+            ],
+            "isOpen": false,
+            "features": [
+                {
+                    "title": "Testdekking voor kernstromen uitbreiden ondersteunen",
+                    "description": "Maak de kernstroom voor testdekking voor kernstromen uitbreiden beschikbaar met duidelijke stappen en feedback.",
+                    "isOpen": false
+                },
+                {
+                    "title": "Beheer en inzicht verbeteren",
+                    "description": "Bied betrokken gebruikers inzicht in de status, uitzonderingen en relevante vervolgstappen voor testdekking voor kernstromen uitbreiden.",
+                    "isOpen": true
+                }
+            ]
         }
-      ]
-    },
-    {
-      "title": "Melding bij wijziging van bijstandsbedrag",
-      "description": "Inwoners krijgen een bericht als hun bijstandsbedrag verandert, met uitleg waarom.",
-      "gebruikers": ["Den Haag"],
-      "status": "PI Ready",
-      "features": [
-        {
-            "title": "Test1",
-            "description": "Test description voor de eerste test",
-            "isOpen": true
-        },
-        {
-            "title": "Test2",
-            "description": "Test description voor de tweede test",
-            "isOpen": true
-        }
-      ]
-    },
-    {
-      "title": "Koppeling met eigen bankapp",
-      "description": "Inkomensgegevens direct tonen in de bankapp van de inwoner.",
-      "gebruikers": ["Amsterdam"],
-      "status": "Trechter",
-      "features": [
-        {
-            "title": "Test1",
-            "description": "Test description voor de eerste test",
-            "isOpen": false
-        }
-      ]
-    },
-    {
-      "title": "Eigen huisstijl per gebruikers in MijnInkomen",
-      "description": "Elke gebruikers kan kleuren en logo van MijnInkomen aanpassen.",
-      "gebruikers": ["'s-Hertogenbosch"],
-      "status": "Refinement",
-      "features": [
-        {
-            "title": "Test1",
-            "description": "Test description voor de eerste test",
-            "isOpen": false
-        },
-        {
-            "title": "Test2",
-            "description": "Test description voor de tweede test",
-            "isOpen": true
-        },
-        {
-            "title": "Test3",
-            "description": "Test description voor de derde test",
-            "isOpen": false
-        },
-        {
-            "title": "Test4",
-            "description": "Test description voor de vierde test",
-            "isOpen": false
-        },
-        {
-            "title": "Test5",
-            "description": "Test description voor de vijfde test",
-            "isOpen": true
-        }
-      ]
-    },
-    {
-      "title": "Rekenhulp: heb ik recht op bijzondere bijstand?",
-      "description": null,
-      "gebruikers": null,
-      "status": "Trechter",
-      "features": [
-        {
-            "title": "Test1",
-            "description": "Test description voor de eerste test",
-            "isOpen": false
-        },
-        {
-            "title": "Test2",
-            "description": "Test description voor de tweede test",
-            "isOpen": true
-        },
-        {
-            "title": "Test3",
-            "description": "Test description voor de derde test",
-            "isOpen": true
-        }
-      ]
-    }
-  ]
+    ]
 }

@@ -1,5 +1,5 @@
 import { FormField, FormLabel, Textbox, Select, SelectOption } from "@utrecht/component-library-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { STATUSSEN, type epicType } from "./RoadmapBacklog";
 
 export type filterPropType = {

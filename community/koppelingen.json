@@ -1,0 +1,28 @@
+{
+    "koppelingen": [
+        {
+            "source": "GitHub – roadmap",
+            "description": "Status van 12 epics en 31 features bijgewerkt",
+            "time": "3 november 2026, 08.00 uur",
+            "status": "GELUKT"
+        },
+        {
+            "source": "GitHub – website",
+            "description": "3 issues gevonden zonder epic",
+            "time": "3 november 2026, 08.00 uur",
+            "status": "WAARSCHUWING"
+        },
+        {
+            "source": "Jira",
+            "description": "38 epics en 104 features geëxporteerd",
+            "time": "2 november 2026, 09.14 uur",
+            "status": "GELUKT"
+        },
+        {
+            "source": "Jira",
+            "description": "Geen verbinding, automatisch opnieuw geprobeerd",
+            "time": "1 november 2026, 09.00 uur",
+            "status": "MISLUKT"
+        }
+    ]
+}
