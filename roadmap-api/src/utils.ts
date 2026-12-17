@@ -63,28 +63,20 @@ export function vertaalGitHubFeature(issue: githubFeatureType): featureType | nu
     description: issue.body,
     labels: issue.labels.nodes.map((label) => label.name),
     isOpen: issue.state === "OPEN",
-    status: null,
   };
-  feature.status = getStatus(feature.labels);
 
   return feature
 }
 
 export function vertaalGitHubEpic(issue: githubEpicType): epicType | null {
-  const epic: epicType = {
-    code: "",
+  const deelseEpicInfo = {
     title: issue.title,
-    description: undefined,
-    tertialen: undefined,
-    progressie: undefined,
-    release: undefined,
     labels: issue.labels.nodes.map((label) => label.name),
     isOpen: issue.state === "OPEN",
-    status: null,
     features: [] as featureType[],
   };
-  epic.status = getStatus(epic.labels);
-  if (!epic.status) {
+  const status = getStatus(deelseEpicInfo.labels);
+  if (!status) {
     return null;
   }
 
@@ -92,24 +84,31 @@ export function vertaalGitHubEpic(issue: githubEpicType): epicType | null {
     // Github Epics moeten in hun body toml gebruiken
     // Hierdoor kunnen beide de beschrijving en gebruikers opgehaald worden uit de bodies
     // Als de body geen description en gebuikers heeft in toml, is deze oncompleet / ongeformuleerd
-    const { code, beschrijving, tertialen, progressie, points, ouder, eigenaars } = toml.parse(issue.body);
+
+    type args = ["code", "tertialen", "progressie", "points", "ouder", "eigenaars"];
+    type tomlType = Partial<{
+      [key in args[number]]: epicType[key]
+    } & {"beschrijving": string}>;
+    const { code, beschrijving, tertialen, progressie, points, ouder, eigenaars }: tomlType = toml.parse(issue.body);
     if (typeof beschrijving !== "string" || typeof code !== "string") {
       return null;
     }
 
-    epic.code = code;
-    epic.description = beschrijving;
-    epic.tertialen = tertialen ?? [];
-    epic.progressie = progressie;
-    epic.points = points;
-    epic.ouder = ouder;
-    epic.eigenaars = eigenaars;
+    return {
+      ...deelseEpicInfo,
+      status,
+      code,
+      description: beschrijving,
+      tertialen,
+      progressie,
+      points,
+      ouder,
+      eigenaars,
+    };
   } catch(e) {
     console.error(e);
     return null;
   }
-
-  return epic;
 }
 
 function getStatus(labels: string[]): null | typeof EPIC_STATUSSEN[number] {

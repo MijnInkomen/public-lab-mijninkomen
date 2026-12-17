@@ -64,7 +64,7 @@ export async function verzoekGitHubData() {
             nodes {
               ...issueInfo
               subIssues(first: ${FEATURE_MAX_COUNT}) {
-                nodes {
+                nodes(labels: ["Feature"]) {
                   ...issueInfo
                 }
               }

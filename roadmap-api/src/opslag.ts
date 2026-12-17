@@ -2,10 +2,10 @@ import pg, { Client, Pool } from "pg";
 import { type publiekeEndpointType, type roadmapEndpointType } from "./server.ts";
 
 // De feature en epic structuur die de server creërt vanuit de github structuur
-export type epicType = Omit<featureType, "description"> & {
+export type epicType = featureType & {
   code: string,
-  description?: string,
   features: featureType[],
+  status: epicOpslag["status"],
   tertialen?: string[],
   progressie?: {
     naam: typeof EPIC_PROGRESSIE_TYPES[number],
@@ -22,38 +22,55 @@ export type epicType = Omit<featureType, "description"> & {
 export type featureType = {
   title: string,
   description: string,
-  status: issueOpslag["status"] | null,
   labels: string[],
   isOpen: boolean,
 };
 
-// De structuur van de opgeslagen features/epics
-export type issueOpslag = {
+type epicOpslag = {
   id: string,
-  parent_id: string | null,
-  issue_type: "feature" | "epic",
-  code: string | null,
+  parent_id: null,
+  issue_type: "epic",
+  code: string,
   title: string,
-  description: string | null,
-  period: string[] | null,
+  description: string,
+  periods: string[] | null,
   progression_name: string | null,
   progression_description: string | null,
   release: typeof EPIC_RELEASES[number] | null,
   jira_parent_code: string | null,
   jira_parent_description: string | null,
   story_points: number | null,
-  owner: string[]
+  owners: string[] | null,
   open: boolean,
   status: typeof EPIC_STATUSSEN[number],
 };
-
-export type roadmapEpicType = {
+type featureOpslag = {
+  id: string,
+  parent_id: string,
+  issue_type: "feature"
+  code: null,
   title: string,
-  description: null | string,
+  description: string,
+  periodes: null,
+  progression_name: null,
+  progression_description: null,
+  release: null,
+  jira_parent_code: null,
+  jira_parent_description: null,
+  story_points: null,
+  owners: null,
+  open: boolean,
+  status: null,
+};
+
+export type roadmapEpicType = Pick<
+  epicOpslag,
+  "code" | "title" | "description" | "periods" | "progression_name" | "progression_description" |
+    "release" | "jira_parent_code" | "jira_parent_description" | "story_points" | "owners"|
+    "status"
+> & {
+  isOpen: epicOpslag["open"],
   labels: string[],
-  gebruikers: null | string[],
-  status: typeof EPIC_STATUSSEN[number] | null,
-  isOpen: boolean,
   features: roadmapFeatureType[],
 };
 export type roadmapFeatureType = {
@@ -65,15 +82,11 @@ export type roadmapFeatureType = {
 // De structuur van de epics die naar de ontwikkeling pagina gaan
 export type publiekeEpicType = {
   title: string,
+  description: string | null,
   status: string,
   isOpen: boolean,
-} & ({
-  description: null,
-  gebruikers: null,
-} | {
-  description: string,
-  gebruikers: string[],
-});
+  owners: string[] | null,
+};
 
 export const EPIC_STATUSSEN = ["In Behandeling", "Trechter", "Refinement", "PI Ready"] as const;
 export const EPIC_RELEASES = ["Inari", "Junin", "Kivu"] as const;
@@ -88,7 +101,7 @@ const MAAK_TABLE = `
     code text,
     title text NOT NULL,
     description text,
-    period text[],
+    periods text[],
     progression_name text,
     progression_description text,
     release text
@@ -97,9 +110,9 @@ const MAAK_TABLE = `
     jira_parent_description text,
     story_points real,
     owners text[],
-    open boolean,
+    open boolean NOT NULL,
     status text
-      CHECK (status IN ('In Behandeling', 'Trechter', 'Refinement', 'PI Ready')),
+      CHECK (status IN ('In Behandeling', 'Trechter', 'Refinement', 'PI Ready', NULL)),
     CONSTRAINT fk_features_epics FOREIGN KEY (parent_id)
       REFERENCES issues(id)
   );
@@ -132,7 +145,7 @@ export function slaEpicOp(epic: epicType) {
 
   return {
     text: `
-      INSERT INTO issues (issue_type, code, title, description, period, progression_name, progression_description,
+      INSERT INTO issues (issue_type, code, title, description, periods, progression_name, progression_description,
       release, jira_parent_code, jira_parent_description, story_points, owners, open, status)
       VALUES ('epic', $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
       RETURNING id;
@@ -141,19 +154,19 @@ export function slaEpicOp(epic: epicType) {
       code, title, description, tertialen, progressie?.naam, progressie?.beschrijving, release,
       ouder?.code, ouder?.beschrijving, points, eigenaars, isOpen, status
     ]
-  }
+  };
 }
 
 export function slaFeatureOp(epicId: string, feature: featureType) {
-  const { title, description, isOpen, status } = feature;
+  const { title, description, isOpen } = feature;
   return {
     text: `
-      INSERT INTO issues (issue_type, parent_id, title, description, open, status)
+      INSERT INTO issues (issue_type, parent_id, title, description, open)
       VALUES ('feature', $1, $2, $3, $4, $5)
       RETURNING id;
     `,
-    values: [epicId, title, description, isOpen, status]
-  }
+    values: [epicId, title, description, isOpen]
+  };
 }
 
 export async function slaLabelsOp(client: Client, issueId: string, labels: string[]) {
@@ -220,7 +233,7 @@ export class Opslag {
     let result: publiekeEpicType[] = [];
     try {
       const response = await client.query<publiekeEpicType>(`
-        SELECT title, description, gebruikers, status, open as isOpen FROM issues
+        SELECT title, description, owners, status, open as isOpen FROM issues
         JOIN issue_labels ON issues.id = issue_labels.issue_id
         JOIN labels ON issue_labels.label = labels.name
         WHERE issue_type = 'epic' AND labels.name = 'publiek'
@@ -243,14 +256,15 @@ export class Opslag {
     let result = new Map<string, roadmapEpicType>();
     try {
       const epics = (await client.query<epicQueryType>(`
-        SELECT id, title, description, gebruikers, status, open as isOpen FROM issues
+        SELECT id, code, title, description, periods, progression_name, progression_description,
+          release, jira_parent_code, jira_parent_description, story_points, owners
+          open as isOpen, status FROM issues
         JOIN issue_labels ON issues.id = issue_labels.issue_id
         JOIN labels ON issue_labels.label = labels.name
         WHERE issue_type = 'epic' AND labels.name = $1;
       `, [type])).rows;
       epics.forEach((epic) => {
-        let epicData: Omit<epicQueryType, "id"> & {id?: string} = structuredClone(epic);
-        delete epicData.id;
+        const {id, ...epicData} = epic;
 
         result.set(epic.id, {
           ...epicData,
