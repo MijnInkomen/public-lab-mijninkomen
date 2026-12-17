@@ -100,7 +100,8 @@
 }
 
 .mijninkomen-backlog-item__description {
-  margin: 0;
+  margin: 0.5rem 0 0 0;
+  padding-top: 0.5rem;
   border-top: 1px solid var(--basis-color-accent-1-border-subtle);
 }
 
@@ -238,6 +239,15 @@
 
 .mijninkomen-tijdlijn-tabel__cell-current {
   background-color: var(--basis-color-accent-1-bg-subtle);
+}
+
+.mijninkomen-tijdlijn-tabel__cell-current .mijninkomen-badge {
+  --nl-data-badge-background-color: var(--basis-color-accent-1-bg-active);
+  --nl-data-badge-color: var(--basis-color-accent-1-color-active);
+}
+
+.mijninkomen-badge {
+  text-align: center;
 }
 
 .mijninkomen-tijdlijn-tabel__header-current .mijninkomen-badge {
