@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
 import type { AddressInfo } from 'node:net';
 import { AccountBestaatAl, EmailInGebruik, type Account, type Keycloak, type KeycloakLid } from '../src/keycloak.ts';
+import type { InitiatiefOpslag } from '../src/initiatieven-opslag.ts';
+import type { NieuwInitiatief } from '../src/initiatieven.ts';
 import type { Mail } from '../src/mail.ts';
 import type { OpgeslagenAanvraag, Opslag } from '../src/opslag.ts';
 import { maakServer } from '../src/server.ts';
@@ -107,7 +109,22 @@ const mail: Mail = {
   },
 };
 
-const server = maakServer(opslag, keycloak, mail);
+const initiatievenOpgeslagen: NieuwInitiatief[] = [];
+const initiatieven: InitiatiefOpslag = {
+  slaInitiatiefOp: async (initiatief) => {
+    initiatievenOpgeslagen.push(initiatief);
+  },
+  haalInitiatievenOp: async () =>
+    initiatievenOpgeslagen.map((initiatief, index) => ({
+      ...initiatief,
+      id: `00000000-0000-4000-8000-00000000000${index}`,
+      status: 'ingediend' as const,
+      aangemaaktOp: '2026-12-07T10:00:00Z',
+      bijgewerktOp: '2026-12-07T10:00:00Z',
+    })),
+};
+
+const server = maakServer(opslag, keycloak, mail, initiatieven);
 let adres: string;
 
 before(async () => {
@@ -128,6 +145,7 @@ beforeEach(() => {
   accountsInKeycloak = beginAccounts();
   aanvraagEmail = 'lid@test.nl';
   soorten.clear();
+  initiatievenOpgeslagen.length = 0;
 });
 
 const goedeAanvraag = {
@@ -436,4 +454,105 @@ test('een e-mailadres van een ander account wordt geweigerd', async () => {
 test('alleen GET en POST zijn toegestaan op de eigen gegevens', async () => {
   assert.equal((await accountApi('DELETE', LID_ID)).status, 405);
   assert.equal((await accountApi('POST', LID_ID, undefined)).status, 400);
+});
+
+// ---------- Initiatieven ----------
+
+const initiatiefApi = (pad: string, method = 'POST', headers: Record<string, string> = {}, body?: object | string) =>
+  fetch(adres.replace('/api/toegang-aanvragen', pad), {
+    method,
+    headers,
+    body: typeof body === 'string' ? body : body && JSON.stringify(body),
+  });
+
+const goedeMelding = {
+  naam: 'Noor Bakker',
+  organisatie: 'Gemeente Zwolle',
+  email: 'Noor@Zwolle.nl',
+  titel: 'Hulp bij het invullen van een aanvraag',
+  fase: 'idee',
+  omschrijving: 'Een stappenplan dat inwoners helpt bij het invullen.',
+  link: '',
+};
+
+test('niveau 1: een goede melding wordt opgeslagen als openbaar initiatief', async () => {
+  const antwoord = await initiatiefApi('/api/initiatieven', 'POST', {}, goedeMelding);
+
+  assert.equal(antwoord.status, 201);
+  assert.deepEqual(await antwoord.json(), { status: 'ingediend' });
+  assert.equal(initiatievenOpgeslagen.length, 1);
+  assert.equal(initiatievenOpgeslagen[0].bron, 'openbaar');
+  assert.equal(initiatievenOpgeslagen[0].indienerId, null);
+  assert.equal(initiatievenOpgeslagen[0].email, 'noor@zwolle.nl');
+  assert.equal(initiatievenOpgeslagen[0].link, null);
+});
+
+test('niveau 1: een foute melding geeft per veld een fout en wordt niet opgeslagen', async () => {
+  const antwoord = await initiatiefApi('/api/initiatieven', 'POST', {}, { ...goedeMelding, fase: 'misschien', email: '' });
+
+  assert.equal(antwoord.status, 422);
+  assert.deepEqual(Object.keys((await antwoord.json()).fouten).sort(), ['email', 'fase']);
+  assert.equal(initiatievenOpgeslagen.length, 0);
+});
+
+test('niveau 1: alleen POST met geldige JSON', async () => {
+  assert.equal((await initiatiefApi('/api/initiatieven', 'GET')).status, 405);
+  assert.equal((await initiatiefApi('/api/initiatieven', 'POST', {}, '{kapot')).status, 400);
+});
+
+const goedeIndiening = {
+  titel: 'Herinnering als een aanvraag bijna verloopt',
+  soort: 'functie',
+  omschrijving: 'Inwoners krijgen een bericht voordat hun aanvraag verloopt.',
+  link: 'https://github.com/voorbeeld/herinnering',
+};
+
+test('niveau 2: zonder login kun je geen initiatief indienen', async () => {
+  assert.equal((await initiatiefApi('/api/initiatieven/community', 'POST', {}, goedeIndiening)).status, 401);
+  assert.equal(initiatievenOpgeslagen.length, 0);
+});
+
+test('niveau 2: naam, e-mail en organisatie komen uit het account, niet uit het formulier', async () => {
+  const antwoord = await initiatiefApi(
+    '/api/initiatieven/community',
+    'POST',
+    { 'X-Auth-User-Id': LID_ID },
+    { ...goedeIndiening, naam: 'Iemand Anders', email: 'nep@test.nl' },
+  );
+
+  assert.equal(antwoord.status, 201);
+  assert.deepEqual(initiatievenOpgeslagen[0], {
+    bron: 'community',
+    indienerId: LID_ID,
+    naam: 'Sam Lid',
+    organisatie: 'Gemeente Utrecht',
+    email: 'lid@test.nl',
+    titel: goedeIndiening.titel,
+    fase: null,
+    soort: 'functie',
+    omschrijving: goedeIndiening.omschrijving,
+    link: goedeIndiening.link,
+  });
+});
+
+test('niveau 2: een foute indiening en een onbekend account worden niet opgeslagen', async () => {
+  const fout = await initiatiefApi('/api/initiatieven/community', 'POST', { 'X-Auth-User-Id': LID_ID }, { ...goedeIndiening, soort: '' });
+  assert.equal(fout.status, 422);
+  assert.ok((await fout.json()).fouten.soort);
+
+  const onbekend = await initiatiefApi('/api/initiatieven/community', 'POST', { 'X-Auth-User-Id': ID }, goedeIndiening);
+  assert.equal(onbekend.status, 404);
+  assert.equal(initiatievenOpgeslagen.length, 0);
+});
+
+test('beheer: alleen een admin ziet de ingediende initiatieven', async () => {
+  await initiatiefApi('/api/initiatieven', 'POST', {}, goedeMelding);
+
+  assert.equal((await roep('/api/beheer/initiatieven', '', 'GET', 'communitylid')).status, 403);
+  const antwoord = await roep('/api/beheer/initiatieven', '', 'GET', 'admin');
+  assert.equal(antwoord.status, 200);
+  const { initiatieven: lijst } = await antwoord.json();
+  assert.equal(lijst.length, 1);
+  assert.equal(lijst[0].titel, goedeMelding.titel);
+  assert.equal(lijst[0].status, 'ingediend');
 });

@@ -47,9 +47,15 @@ const sidebars: SidebarsConfig = {
       className: 'sidebar__icoon sidebar__icoon--roadmap',
     },
     {
-      type: 'doc',
-      id: 'communityomgeving/innovatie-backlog',
+      // Net als in het prototype: het overzicht en het formulier onder één kopje.
+      type: 'category',
+      label: 'Initiatieven',
+      link: { type: 'doc', id: 'communityomgeving/innovatie-backlog' },
       className: 'sidebar__icoon sidebar__icoon--initiatieven',
+      items: [
+        { type: 'doc', id: 'communityomgeving/innovatie-backlog', label: 'Ingediende initiatieven' },
+        { type: 'doc', id: 'communityomgeving/initiatief-melden' },
+      ],
     },
     {
       type: 'category',
