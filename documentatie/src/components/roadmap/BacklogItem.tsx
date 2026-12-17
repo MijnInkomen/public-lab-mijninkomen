@@ -31,7 +31,7 @@ export function BacklogItem({ epic }: {epic: epicType}) {
               <Heading level={4}>Features:</Heading>
               <ul>
                 {epic.features.map((feature) => (
-                  <li key={feature.title} className={feature.isOpen ? "mijninkomen-backlog-feature__completed" : ""}>
+                  <li key={feature.title} className={feature.isOpen ? "mijninkomen-roadmap-feature__completed" : ""}>
                     {feature.title} {feature.isOpen && " ✓"}
                   </li>
                 ))}

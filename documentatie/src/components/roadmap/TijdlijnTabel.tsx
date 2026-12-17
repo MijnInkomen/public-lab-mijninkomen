@@ -5,32 +5,39 @@ import { Table, TableHeader, TableHeaderCell, TableRow, Heading, TableBody, PreH
 import { TijdlijnTabelRij } from "./TijdlijnTabelRij";
 import { Badge } from "../home/Badge";
 import { TijdlijnEpicCard } from "./TijdlijnEpicCard";
+import { maandenVanTertiaal } from "./utils";
+
+const RELEASES = ["Inari", "Junin", "Kivu"] as const;
+const PROGRESSIE_TYPES = ["ON_TRACK", "AT_RISK_TAME", "AT_RISK_DEPENDENCEIS", "AT_RISK_DANGEROUS"] as const;
 
 export type epicType = {
   code: string,
-  tertialen: string[],
-  onderdelen: string[],
-  progressie?: {
-    type: "GOED" | "RISICO",
-    beschrijving: string,
-  },
   title: string,
-  status: statusTypes,
-  features: featureType[],
-} & ({
   description: string,
-  gebruikers: string[],
-} | {
-  description: null,
-  gebruikers: null,
-});
+  status: statusTypes;
+  periods: string[] | null,
+  progression:{
+    name: typeof PROGRESSIE_TYPES[number] | null,
+    description: string | null,
+  } | null,
+  release: typeof RELEASES[number] | null,
+  parent: {
+    code: string | null,
+    description: string | null,
+  } | null,
+  storyPoints: number | null,
+  owners: string[] | null,
+  subjects: string[] | null,
+  labels: string[],
+  isOpen: boolean,
+  features: featureType[];
+}
 
 type featureType = {
   title: string,
   description: string,
   isOpen: boolean
 };
-
 type APIresponseType = {
   roadmap: epicType[],
 };
@@ -40,7 +47,7 @@ function insertEpicsIntoTable(epics: epicType[], filter: filter | null, currYear
   let epicCount = 0;
 
   for (const epic of epics) {
-    console.log(epic.tertialen);
+    console.log(epic.periods);
     if (filter && !filter(epic)) {
       continue;
     }
@@ -51,17 +58,18 @@ function insertEpicsIntoTable(epics: epicType[], filter: filter | null, currYear
         isInserted = true;
         epicCount += 1;
       }
-      for (const onderdeel of epic.onderdelen) {
+
+      for (const onderdeel of epic.subjects || []) {
         filtered.getOrInsert(onderdeel, [[], [], [], [], []])[idx].push(epic);
       }
     }
 
-    if (epic.tertialen.length === 0) {
+    if (!epic.periods?.length) {
       insertEpicIntoIdx(4);
       continue;
     }
 
-    for (const tertiaal of epic.tertialen) {
+    for (const tertiaal of epic.periods) {
       const [periode, year] = tertiaal.split(" ");
       if (!(periode && year && !isNaN(parseInt(year)))) {
         insertEpicIntoIdx(4);
@@ -170,7 +178,7 @@ export function TijdlijnTabel({ input } : { input: input }) {
   }
 
   const epicWidget = useRef<HTMLElement | null>(null);
-  function handleClick(epic: epicType) {
+  function handleClick(epic: epicType): void {
     setSelectedEpic(epic);
     if (epicWidget.current) {
       epicWidget.current.scrollIntoView(true);
@@ -191,8 +199,7 @@ export function TijdlijnTabel({ input } : { input: input }) {
               </div>
               {[1, 2, 3].map((tertiaal) => {
                 const isCurrTertiaal = tertiaal === currTertiaalIdx + 1;
-                const start = new Temporal.PlainDate(2026, 1 + 4 * (tertiaal - 1), 1).toLocaleString("nl", {month: "long"});
-                const end = new Temporal.PlainDate(2026, 4 * tertiaal, 1).toLocaleString("nl", {month: "long"});
+                const [start, end] = maandenVanTertiaal(tertiaal);
                 return (
                   <div key={tertiaal} className={isCurrTertiaal ? "mijninkomen-tijdlijn-tabel__header-current" : ""}>
                     <Heading level={5}>T{tertiaal} {currYear}

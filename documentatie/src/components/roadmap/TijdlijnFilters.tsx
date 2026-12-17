@@ -15,7 +15,7 @@ export function BacklogFilters({ setFilter }: filterPropType) {
       return true;
     }
     
-    if (statusFilter && !epic.onderdelen.some((onderdeel) => onderdeel === statusFilter)) {
+    if (statusFilter && !epic.subjects?.some((onderdeel) => onderdeel === statusFilter)) {
       return false;
     }
 

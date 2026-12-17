@@ -95,7 +95,7 @@
   border-top: 1px solid var(--basis-color-accent-1-border-subtle);
 }
 
-.mijninkomen-backlog-feature__completed {
+.mijninkomen-roadmap-feature__completed {
   color: var(--basis-color-text-goed);
 }
 
