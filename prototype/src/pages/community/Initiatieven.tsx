@@ -12,6 +12,7 @@
  * - bij een afgewezen initiatief lees je met de knop "Lees waarom" (ook helemaal rechts) het hele bericht.
  * Beide openen onder de rij van het initiatief; de focus gaat erheen en na Sluiten terug naar de knop.
  */
+import { Link } from '@nl-design-system-candidate/link-react/css';
 import { Heading } from '@nl-design-system-candidate/heading-react/css';
 import { Button } from '@nl-design-system-candidate/button-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
@@ -113,6 +114,10 @@ export function InitiatievenOverzicht() {
 
   return (
     <CommunityPagina onderdeel={initiatieven.titel} titel={initiatieven.backlogTitel} tekst={initiatieven.tekst}>
+      {/* December (Isabella): het verschil met Vragen en ideeën bij de roadmap */}
+      <p className="mijninkomen-verschil">
+        {initiatieven.verschil} <Link href="/community/roadmap/vragen">{initiatieven.verschilLink}</Link>
+      </p>
       {/* Survey december (Paul): waarom staan initiatieven los van de backlog? Voorbeeldtekst. */}
       <details className="mijninkomen-uitklap mijninkomen-uitleg-klap">
         <summary>

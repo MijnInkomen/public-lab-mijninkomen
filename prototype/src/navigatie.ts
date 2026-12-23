@@ -44,7 +44,8 @@ export function useHuidigPad() {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = (e.target as HTMLElement).closest('a');
       const href = link?.getAttribute('href');
-      if (!link || !href || !href.startsWith('/') || link.target) return;
+      // Een download (bijv. een pdf) laten we aan de browser over
+      if (!link || !href || !href.startsWith('/') || link.target || link.hasAttribute('download')) return;
       e.preventDefault();
       navigeer(href);
     };

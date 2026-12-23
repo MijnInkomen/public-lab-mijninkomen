@@ -1,81 +1,221 @@
-/* Organisatieschema: blokken onder elkaar, verbonden met een lijntje. Rustig, in de groene huisstijl. */
+/* Organisatieschema (december, feedback Isabella: overzichtelijker).
+   Vier kaarten onder elkaar, van de stuurgroep tot de community, met een klein pijltje omlaag en omhoog ertussen. */
 .mi-org {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   margin: var(--mijninkomen-space-m) 0 0;
-  max-width: 44rem;
+  max-width: 46rem;
 }
 
-.mi-org__blok {
-  width: 100%;
-  max-width: 30rem;
-  padding: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
-  border: 1px solid var(--mijninkomen-color-grijs-lijn);
-  border-radius: var(--mijninkomen-radius-groot);
-  background: var(--mijninkomen-color-wit);
-  text-align: center;
-}
-
-.mi-org__blok p {
-  margin: 0.25rem 0 0;
+/* Wat de pijltjes betekenen, in woorden, boven het schema */
+.mi-org__legenda {
+  display: flex;
+  gap: var(--mijninkomen-space-xs);
+  align-items: flex-start;
+  margin: 0 0 var(--mijninkomen-space-m);
   color: var(--mijninkomen-text-subtle-color);
+  font-size: 0.9375rem;
+}
+.mi-org__legenda svg,
+.mi-org__tussen svg {
+  flex: none;
+  fill: none;
+  stroke: var(--mijninkomen-color-groen);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mi-org__legenda svg {
+  margin-top: 0.15rem;
 }
 
+.mi-org__lagen {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Het pijltje tussen twee lagen, onder het icoon */
+.mi-org__tussen {
+  display: flex;
+  justify-content: center;
+  inline-size: 3.25rem;
+  margin-inline-start: var(--mijninkomen-space-m);
+  padding-block: 0.35rem;
+}
+
+/* Elke laag een kaart: icoon links, tekst rechts */
+.mi-org__kaart {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: var(--mijninkomen-space-m);
+  align-items: start;
+  padding: var(--mijninkomen-space-m);
+  border: 1px solid var(--mijninkomen-color-grijs-lijn);
+  border-radius: 12px;
+  background: var(--mijninkomen-color-wit);
+}
+/* De stuurgroep bovenaan: alleen een groene rand, geen zwaar vlak */
+.mi-org__laag--0 .mi-org__kaart {
+  border-color: var(--mijninkomen-color-groen);
+  border-inline-start-width: 4px;
+}
+/* De community: een licht vlak, want die staat om de organisatie heen */
+.mi-org__laag--3 .mi-org__kaart {
+  background: var(--mijninkomen-color-groen-zeer-licht);
+  border-color: var(--mijninkomen-color-groen-licht);
+}
+
+.mi-org__icoon .mijninkomen-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: 0;
+}
+
+.mi-org__functie {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--mijninkomen-color-groen);
+}
 .mi-org__naam {
   margin: 0;
   font-size: 1.125rem;
   color: var(--mijninkomen-heading-color);
 }
-
-.mi-org__blok--stuur {
-  border-color: var(--mijninkomen-color-groen-donker);
-  background: var(--mijninkomen-color-groen-donker);
+.mi-org__tekst {
+  margin: 0.25rem 0 0;
+  color: var(--mijninkomen-text-subtle-color);
 }
 
-.mi-org__blok--stuur .mi-org__naam,
-.mi-org__blok--stuur p {
-  color: var(--mijninkomen-color-wit);
-}
-
-.mi-org__blok--community {
-  max-width: 44rem;
-  background: var(--mijninkomen-color-groen-zeer-licht);
-  border-color: var(--mijninkomen-color-groen-licht);
-}
-
-.mi-org__lijn {
-  width: 2px;
-  height: 1.25rem;
-  background: var(--mijninkomen-color-groen);
-}
-
-.mi-org__rollen {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+/* De drie teams naast elkaar */
+.mi-org__teams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   gap: var(--mijninkomen-space-xs);
   margin: var(--mijninkomen-space-s) 0 0;
   padding: 0;
   list-style: none;
 }
-
-.mi-org__rol {
-  display: flex;
-  flex-direction: column;
-  padding: 0.4rem 0.75rem;
-  border-radius: var(--mijninkomen-border-radius);
-  background: var(--mijninkomen-color-wit);
-  border: 1px solid var(--mijninkomen-color-grijs-lijn);
+.mi-org__teams li {
+  display: grid;
+  gap: 0.1rem;
+  padding: var(--mijninkomen-space-xs) var(--mijninkomen-space-s);
+  border-radius: 8px;
+  background: var(--mijninkomen-color-groen-zeer-licht);
   font-size: 0.9375rem;
 }
-
-.mi-org__rol span {
+.mi-org__teams strong {
+  color: var(--mijninkomen-heading-color);
+}
+.mi-org__teams span {
   color: var(--mijninkomen-text-subtle-color);
+}
+
+/* De rollen in de community als kleine labels */
+.mi-org__rollen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-xs);
+  margin: var(--mijninkomen-space-s) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mi-org__rol {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--mijninkomen-color-wit);
+  border: 1px solid var(--mijninkomen-color-groen-licht);
+  font-size: 0.9375rem;
+  color: var(--mijninkomen-text-subtle-color);
+}
+.mi-org__rol strong {
+  color: var(--mijninkomen-heading-color);
+  font-weight: 600;
 }
 
 .mi-org__uitleg {
-  margin-top: var(--mijninkomen-space-s);
+  margin-top: var(--mijninkomen-space-m);
   font-size: 0.9375rem;
   color: var(--mijninkomen-text-subtle-color);
+}
+
+/* Organogram (december) */
+.mi-org {
+  max-width: 52rem;
+}
+.mi-org__beeldvak {
+  overflow-x: auto;
+}
+.mi-org__beeld {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 36rem;
+  block-size: auto;
+  font-family: inherit;
+}
+.mi-org__sleutel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-xs) var(--mijninkomen-space-l);
+  margin: var(--mijninkomen-space-s) 0 var(--mijninkomen-space-m);
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  color: var(--mijninkomen-text-subtle-color);
+}
+.mi-org__sleutel li {
+  display: inline-flex;
+  gap: var(--mijninkomen-space-xs);
+  align-items: center;
+}
+.mi-org__sleutel-lijn {
+  inline-size: 2rem;
+  border-block-start: 2px solid var(--mijninkomen-color-groen);
+}
+.mi-org__sleutel-lijn--stip {
+  border-block-start-style: dashed;
+}
+.mi-org__meer > .mi-org__lagen {
+  padding: var(--mijninkomen-space-m);
+}
+
+/* December: "Wat doet elke laag?" als rustige lijst (geen kaarten) */
+.mi-org__uitleg-lijst {
+  margin: 0;
+  padding: 0 var(--mijninkomen-space-m) var(--mijninkomen-space-s);
+  list-style: none;
+}
+.mi-org__uitleg-lijst > li {
+  padding-block: var(--mijninkomen-space-m);
+  border-block-end: 1px solid var(--mijninkomen-border-color);
+}
+.mi-org__uitleg-lijst > li:last-child {
+  border-block-end: 0;
+}
+.mi-org__uitleg-lijst .mi-org__naam {
+  margin: 0 0 var(--mijninkomen-space-2xs, 0.25rem);
+  font-size: 1.0625rem;
+}
+.mi-org__uitleg-lijst .mi-org__functie {
+  display: inline-block;
+  margin: 0 0 0 0.5rem;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  background: var(--mijninkomen-color-groen-licht);
+  color: var(--mijninkomen-color-groen-donker);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  vertical-align: 0.1em;
+}
+.mi-org__uitleg-lijst .mi-org__tekst {
+  margin: 0;
+}
+.mi-org__opsom {
+  margin: 0.5rem 0 0;
+  padding-inline-start: 1.25rem;
+}
+.mi-org__opsom li + li {
+  margin-block-start: 0.25rem;
+}
+.mi-org__sleutel-icoon {
+  flex: none;
 }

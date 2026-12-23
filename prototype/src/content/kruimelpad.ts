@@ -20,6 +20,7 @@ const vasteKruimels: Record<string, Kruimel[]> = {
   '/meer-weten/kennismaking': [home, meerWeten, { label: 'Kennismakingsgesprek', href: '/meer-weten/kennismaking' }],
   '/meer-weten/communitylid': [home, meerWeten, { label: 'Communitylid worden', href: '/meer-weten/communitylid' }],
   '/initiatief-melden': [home, { label: 'Initiatief melden', href: '/initiatief-melden' }],
+  '/initiatief-melden/gemeld': [home, { label: 'Initiatief melden', href: '/initiatief-melden' }, { label: 'Al gemeld', href: '/initiatief-melden/gemeld' }],
   '/contact': [home, { label: 'Contact', href: '/contact' }],
   '/inloggen': [home, { label: 'Inloggen', href: '/inloggen' }],
   '/toegang-aanvragen': [home, { label: 'Toegang aanvragen', href: '/toegang-aanvragen' }],

@@ -251,17 +251,45 @@ Ik heb het hele prototype gecontroleerd op WCAG 2.2 AA, NL Design System en logi
 - Een adres dat niet bestaat, toont nu de pagina "Deze pagina bestaat niet" in plaats van stil de homepage.
 - De knoppen op de Backlog zijn minstens 24 pixels hoog.
 - Op Hulp past de knop "Start de rondleiding" ook bij 400% zoom.
+- Tien blokken op niveau 1 (Ontwikkelingen, Initiatief melden, Meer weten) hadden geen ruimte erboven; dat is nu op één plek opgelost.
+- Het organisatieschema (ook bij Rollen en contactpersonen) is rustiger: een lijst met een lijn en stippen in plaats van grote blokken met een donkergroen vlak. De inhoud komt nu uit het document Governance MijnInkomen (concept 0.9, april 2026): stuurgroep, programmateam, teams (analyse, ontwerp en realisatie, implementatie) en community.
+- Het organogram is daarna nog duidelijker gemaakt: de drie teams staan samen in een vak "Uitvoering" (één pijl omlaag, één stippellijn omhoog), groepen mensen hebben een icoon met mensen, en "Wat doet elke laag?" is een rustige lijst zonder kaarten.
 - De voorbeelddata klopt met het Jaarplan 2027: Utrecht live in juni, Amsterdam in de stuurgroep, Enschede en Lelystad oriënteren zich nog, epics en features in Jira.
+
+## Fase 14 – Consistentie: wit, zoeken en ruimte (16 december)
+
+- **Overal wit.** De lichtgrijze achtergrond achter de inhoud is weg; de hele site (niveau 1 en 2) is wit. Kaarten en tabellen hebben een rand.
+- **Eén zoekveld.** Besluitenlogboek, Actielijst, Tijdlijn en Backlog gebruiken nu hetzelfde zoekveld als niveau 1: het label "Zoeken" en een vergrootglas in het veld (`components/Zoekveld`). Het zoekveld is een zoek-gebied (`role="search"`), zodat een schermlezer er direct naartoe kan.
+- **Ruimte tussen blokken.** Ik heb alle pagina's van niveau 2 gemeten. Op "Zo beoordelen we" plakte "Waar letten we op?" tegen de stappen, en op Initiatieven plakte de knop tegen de filters. Nu staat een nieuw blok altijd los van wat erboven staat.
+
+**Tijdlijn rustiger bovenaan.** De bronregel onder de inleiding is weg (de bron, de roadmap-Excel van Vincent, staat in de code en in dit document), en "(een groot onderdeel)" achter "epic" ook: als je op het woord klikt, zie je de uitleg al.
+
+**MijnInkomen 0.7 en 1.0 uitgelegd (survey, Gert).** Gert vroeg waarom er lijnen "MijnInkomen 0.7" en "1.0" zijn. De namen komen uit de roadmap-Excel ("0.7 / 70% ALO") en blijven, zodat ze herkenbaar zijn (keuze Vincent). Onder de naam staat nu een korte uitleg: "Bijstandsaanvraag afmaken (nu 70% af)" en "De volledige versie". Ook staan beide in de woordenlijst, met een langere uitleg. Bron voor de 70%: Jaarplan 2027 ("circa 70% van de beoogde ALO-functionaliteit is gerealiseerd").
+
+**"Op hoofdlijnen" compacter.** De doelen voor 2027 (feedback 25 november, José) en de thema's (feedback 25 november: "highlevel de thema's zien") blijven, want daar is om gevraagd. Maar het waren twee rijen grote tegels boven een tijdlijn die al veel is. Nu zijn het twee regels met kleine labels; een thema is nog steeds een knop, met het aantal epics erbij. De bronregel is weg.
+
+**Thema's in de filters.** Eerst stonden de thema's als knoppen bovenaan, en de knop om weer alles te zien stond ergens anders. Dat was niet logisch. Nu kies je een thema bij Filteren, naast de fase. Direct onder de filters staat dan in woorden "Je ziet alleen het thema …", met de uitleg van het thema en een knop "Alles tonen". De tijdlijn toont alleen de ontwikkellijnen van dat thema, en het thema telt mee in het aantal filters op de knop. Bij "Op hoofdlijnen" staan nu alleen de doelen voor 2027.
+
+**Voorwaarden voor deelname: de eerste opzet als pdf.** Achter de uitklapper stonden uitgangspunten, rollen, zes onderwerpen met voorwaarden en een tabel. Dat was te veel om op een pagina te lezen. Nu staat er een kort blok met een knop "Download de eerste opzet (pdf, 3 pagina's)". De pdf is gemaakt uit dezelfde gegevens (`content/voorwaarden.ts`), in de huisstijl, met "Concept" bovenaan, en is toegankelijk opgemaakt (met koppen, zodat een schermlezer erdoorheen kan). De zeven stappen "Zo stap je in" blijven op de pagina. Die stonden eerst in een rij naast elkaar; stap 6 viel van het scherm en stap 7 stond los eronder. Nu staan ze onder elkaar, met het nummer links, de tekst rechts en een lijn ertussen, net als het organisatieschema.
+
+**Verschil tussen Vragen en ideeën en Initiatieven.** Op beide pagina's staat nu bovenaan in één zin wat het verschil is, met een link naar de andere pagina. Vragen en ideeën gaan over wat MijnInkomen al bouwt of plant (de roadmap). Een initiatief is een eigen project of nieuw idee, ook van buiten MijnInkomen.
 
 ## Eigen initiatief: nog te testen met de opdrachtgever
 
-In de laatste sprint heb ik een paar dingen uit eigen initiatief toegevoegd. Het doel: de opdrachtgever en de stakeholders laten zien hoe makkelijk de samenwerkomgeving kan worden, bovenop wat ze zelf vroegen. Het gaat om:
+In de laatste sprint heb ik een paar dingen uit eigen initiatief toegevoegd. Het doel: de opdrachtgever en de stakeholders laten zien hoe makkelijk de communityomgeving kan worden, bovenop wat ze zelf vroegen. Het gaat om:
 
 - Bij, de assistent (met een eigen grootte en de uitleg per pagina);
 - de rondleiding voor wie voor het eerst inlogt;
 - de pagina Hulp, met uitleg per onderdeel of per pagina.
 
 Dit is nog niet getest met de opdrachtgever. Vindt de opdrachtgever het niets, dan haal ik het simpelweg weg, of passen we het aan, bijvoorbeeld een ander figuurtje dan de bij. De rest van het prototype werkt ook zonder deze onderdelen.
+
+
+**"Zet in mijn agenda" werkend gemaakt (17 december).** Dit was een punt uit de survey (Gert: de agenda in je eigen Outlook zetten). De eerste versie werkte niet goed: Outlook opende het bestand niet, omdat er een tijdzone in stond zonder beschrijving van die tijdzone, en in sommige browsers gebeurde er niets. Nu staan de tijden in UTC (de agenda rekent zelf terug naar Nederlandse tijd, ook met zomertijd), worden komma's in de plaats goed weggeschreven, en start de download in elke browser. De knop staat nu ook in de agenda zelf (bij een gekozen overleg en in de dagweergave), ook bij een overleg dat je zelf hebt toegevoegd. Let op: in de artifact-link mag een pagina niets downloaden, dus daar werkt de knop niet; op localhost en in de gebouwde site wel.
+
+**Instellingen eigen onderdeel, en een betere donkere weergave (17 december).** Instellingen stond onder Account, maar het zijn geen accountgegevens. Nu is het een eigen onderdeel in het menu, tussen Account en Hulp, met een icoon van schuifjes; de pagina heet "Weergave en meldingen". Het oude adres blijft werken. De donkere weergave was "heel dark" en niet toegankelijk: het hele scherm werd omgedraaid. Nu heeft donker eigen, zachtere kleuren (donker groengrijs en gebroken wit), en alle contrasten voldoen aan WCAG 2.2 AA. Het grote welkomstvak op Home is in donker donkergroen in plaats van fel lichtgroen.
+
+**Taalniveau B1 gemeten, en één naam voor niveau 2 (21 december).** Ik heb alle tekst van niveau 1 en 2 gemeten met de formules Flesch-Douma en LIX (zie `onderzoek/wcag-nlds-evaluatie.md`, 6a). De zinnen zijn kort (gemiddeld 8 à 9 woorden). Niveau 2 had drie namen: communityomgeving, samenwerkomgeving en samenwerkplatform. Nu heet het overal "communityomgeving": zo heet het ook in de gebouwde website van het team, en het past bij "communitylid". De drie langste zinnen zijn gesplitst.
 
 ## Wat er nog komt
 
@@ -286,5 +314,5 @@ Dit is nog niet getest met de opdrachtgever. Vindt de opdrachtgever het niets, d
 | 10 Jaarplan 2027 | Document | Jaarplan MijnInkomen 2027 (versie 1.0), tijdlijn in het prototype |
 | 11 GBI-standaarden | Feedback en document | Mail van Hans Eggels (15 december), GDAI |
 | Ontwerpkeuzes | | onderzoek/design-decisions.md |
-| WCAG- en NLDS-evaluatie | 3 problemen opgelost, voorbeelddata gelijkgetrokken met het jaarplan | onderzoek/wcag-nlds-evaluatie.md |
+| WCAG- en NLDS-evaluatie | 4 problemen opgelost, voorbeelddata gelijkgetrokken met het jaarplan | onderzoek/wcag-nlds-evaluatie.md |
 | Alle fases | | AI-verantwoording.md, geschiedenis in GitLab |

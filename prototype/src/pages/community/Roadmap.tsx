@@ -25,6 +25,7 @@
  * Alleen zoeken staat altijd in beeld; de andere filters zitten achter Filteren. Eén knop met
  * pijltjes klapt alles uit of in.
  */
+import { Zoekveld } from '../../components/Zoekveld/Zoekveld';
 import { Button } from '@nl-design-system-candidate/button-react/css';
 import { Heading } from '@nl-design-system-candidate/heading-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
@@ -76,6 +77,12 @@ function FaseIcoon({ fase }: { fase: Fase }) {
     </svg>
   );
 }
+
+/** Korte uitleg bij ontwikkellijnen waarvan de naam alleen een versienummer is (survey december, Gert) */
+const lijnUitleg: Record<string, string> = {
+  'MijnInkomen 0.7': 'Bijstandsaanvraag afmaken (nu 70% af)',
+  'MijnInkomen 1.0': 'De volledige versie',
+};
 
 /** Klasse voor de kleur van een fase (dezelfde kleuren als de blokjes in de tijdlijn) */
 const faseKlasse = (fase: Fase) => `mijninkomen-fase--${fase.toLowerCase().replace(' ', '-')}`;
@@ -162,36 +169,31 @@ export function RoadmapTijdlijn() {
       (!zoek.trim() || tekstVan(e).includes(zoek.trim().toLowerCase())),
   );
   const filterAan = Boolean(fase || zoek.trim() || alleenPrio);
-  const lijnen = ontwikkellijnen.filter((l) => !filterAan || zichtbaar.some((e) => e.lijn === l));
+  const alleLijnen = ontwikkellijnen.filter((l) => !filterAan || zichtbaar.some((e) => e.lijn === l));
   const epic = epics.find((e) => e.id === gekozen);
   const [filtersOpen, setFiltersOpen] = useState(false);
   // Hoeveel filters aan staan (de zoekbalk telt niet mee), dit staat op de knop Filteren
-  const aantalFilters = [fase, alleenPrio, ookNietDoen].filter(Boolean).length;
-  const ietsOpen = lijnen.some((l) => !dicht.has(l));
 
   // Thema gekozen bij "Op hoofdlijnen": alleen die ontwikkellijnen open (nog een keer klikken = alles weer dicht)
   const [gekozenThema, setGekozenThema] = useState<string | null>(null);
+  // December (feedback Isabella): kies je een thema, dan zie je alleen de ontwikkellijnen van dat thema
+  const thema = themas.find((t) => t.thema === gekozenThema);
+  const lijnen = thema ? alleLijnen.filter((l) => thema.lijnen.includes(l)) : alleLijnen;
+  const ietsOpen = lijnen.some((l) => !dicht.has(l));
+  const aantalFilters = [fase, alleenPrio, ookNietDoen, gekozenThema].filter(Boolean).length;
   function kiesThema(thema: string, themaLijnen: string[]) {
-    if (gekozenThema === thema) {
-      setGekozenThema(null);
-      setDicht(new Set(ontwikkellijnen));
-      return;
-    }
     setGekozenThema(thema);
+    // Bij een thema gaan de ontwikkellijnen van dat thema open
     setDicht(new Set(ontwikkellijnen.filter((l) => !themaLijnen.includes(l))));
-    // Focus naar de eerste ontwikkellijn van het thema, zodat je meteen ziet wat er open is gegaan
-    const eerste = ontwikkellijnen.find((l) => themaLijnen.includes(l));
-    requestAnimationFrame(() => {
-      const knop = eerste ? document.getElementById(`rm-${ontwikkellijnen.indexOf(eerste)}`) : null;
-      knop?.focus();
-      knop?.scrollIntoView({ block: 'center' });
-    });
   }
+
 
   function wisFilters() {
     setFase('');
     setAlleenPrio(false);
     setOokNietDoen(false);
+    setGekozenThema(null);
+    setDicht(new Set(ontwikkellijnen));
   }
 
   // Na het kiezen van een epic: focus naar de details
@@ -214,56 +216,26 @@ export function RoadmapTijdlijn() {
 
   return (
     <CommunityPagina onderdeel={roadmap.titel} titel={roadmap.tijdlijnTitel} tekst={roadmap.tekst}>
-      <p className="mijninkomen-tabel__klein mijninkomen-rm2__bron">{roadmap.bron}</p>
+      {/* December (Isabella): de bronregel is weggehaald; de bron staat in de code (content/community.ts) en in de fasering */}
 
       {/* Feedback 25 november: de doelen van de jaarplanning en de thema's op hoofdlijnen.
           Keuze Isabella: één rustig blok "Op hoofdlijnen" met tegels (icoon + korte naam), geen lappen tekst. */}
       <section className="mijninkomen-c-sectie" aria-labelledby="c-hoofdlijnen">
-        <div className="mijninkomen-hoofdlijnen__kop">
-          <Heading level={2} id="c-hoofdlijnen" appearance="level-3">Op hoofdlijnen</Heading>
-          <span className="mijninkomen-tabel__klein">{roadmapHoofdlijnen.bron}</span>
+        {/* December (Isabella): compacter. Alleen de doelen voor 2027 als korte labels; het thema kies je bij Filteren. */}
+        <Heading level={2} id="c-hoofdlijnen" appearance="level-3">Op hoofdlijnen</Heading>
+
+        <div className="mijninkomen-hoofdlijnen__regel">
+          <Heading level={3} appearance="level-5" className="mijninkomen-hoofdlijnen__sub">{roadmapHoofdlijnen.doelenTitel}</Heading>
+          <ul className="mijninkomen-labels">
+            {jaardoelen.map((d) => (
+              <li key={d.doel} className="mijninkomen-label">
+                <HoofdIcoon naam={d.icoon} />
+                {d.doel}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <Heading level={3} appearance="level-5" className="mijninkomen-hoofdlijnen__sub">{roadmapHoofdlijnen.doelenTitel}</Heading>
-        <ul className="mijninkomen-tegels">
-          {jaardoelen.map((d) => (
-            <li key={d.doel} className="mijninkomen-tegel-klein">
-              <span className="mijninkomen-tegel-klein__icoon"><HoofdIcoon naam={d.icoon} /></span>
-              <span>{d.doel}</span>
-            </li>
-          ))}
-        </ul>
-
-        <Heading level={3} appearance="level-5" className="mijninkomen-hoofdlijnen__sub">
-          {roadmapHoofdlijnen.themasTitel}
-          <span className="mijninkomen-hoofdlijnen__tip"> · klik op een thema om het in de tijdlijn te openen</span>
-        </Heading>
-        <ul className="mijninkomen-tegels mijninkomen-tegels--vijf">
-          {themas.map((t) => {
-            const aantal = epics.filter((e) => t.lijnen.includes(e.lijn) && e.status !== 'Niet doen').length;
-            // Klik op een thema: in de tijdlijn gaan alleen de ontwikkellijnen van dat thema open
-            return (
-              <li key={t.thema}>
-                <button
-                  type="button"
-                  className="mijninkomen-tegel-klein mijninkomen-tegel-klein--knop"
-                  aria-pressed={gekozenThema === t.thema}
-                  aria-controls="rm-tijdlijn"
-                  onClick={() => kiesThema(t.thema, t.lijnen)}
-                >
-                  <span className="mijninkomen-tegel-klein__icoon"><HoofdIcoon naam={t.icoon} /></span>
-                  <span>
-                    {t.thema}
-                    <span className="mijninkomen-tegel-klein__extra">
-                      {aantal} epics
-                      <span className="mijninkomen-visually-hidden">, open in de tijdlijn</span>
-                    </span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
       </section>
 
       {/* Uitleg van de fasen: in- en uitklapbaar, zodat de pagina rustig blijft (review 9 december) */}
@@ -285,9 +257,8 @@ export function RoadmapTijdlijn() {
             Boven: zoeken en Filteren. Onder: het aantal en één knop om alles in of uit te klappen. */}
         <div className="mijninkomen-werkbalk">
           <div className="mijninkomen-werkbalk__boven">
-            <div className="mijninkomen-formulier__veld mijninkomen-werkbalk__zoek">
-              <label htmlFor="r-zoek" className="mijninkomen-formulier__label">Zoeken</label>
-              <input id="r-zoek" type="search" className="mijninkomen-formulier__invoer" value={zoek} onChange={(e) => setZoek(e.target.value)} />
+            <div className="mijninkomen-werkbalk__zoek">
+              <Zoekveld id="r-zoek" waarde={zoek} onWijzig={setZoek} gebied="Tijdlijn" />
             </div>
             <Button
               purpose="secondary"
@@ -319,6 +290,28 @@ export function RoadmapTijdlijn() {
                 ))}
               </select>
             </div>
+            {/* December (feedback Isabella): het thema kies je hier, naast de fase, in plaats van met knoppen bovenaan */}
+            <div className="mijninkomen-formulier__veld">
+              <label htmlFor="r-thema" className="mijninkomen-formulier__label">Thema</label>
+              <select
+                id="r-thema"
+                className="mijninkomen-formulier__invoer"
+                value={gekozenThema ?? ''}
+                onChange={(e) => {
+                  const t = themas.find((x) => x.thema === e.target.value);
+                  if (t) kiesThema(t.thema, t.lijnen);
+                  else {
+                    setGekozenThema(null);
+                    setDicht(new Set(ontwikkellijnen));
+                  }
+                }}
+              >
+                <option value="">Alle thema's</option>
+                {themas.map((t) => (
+                  <option key={t.thema} value={t.thema}>{t.thema}</option>
+                ))}
+              </select>
+            </div>
             <div className="mijninkomen-filters__vinkje">
               <input id="r-prio" type="checkbox" checked={alleenPrio} onChange={(e) => setAlleenPrio(e.target.checked)} />
               <label htmlFor="r-prio">Alleen prio 1</label>
@@ -334,9 +327,26 @@ export function RoadmapTijdlijn() {
             )}
           </div>
 
+          {/* Gekozen thema: in woorden wat je ziet, met direct eronder "Alles tonen" */}
+          {thema && (
+            <div className="mijninkomen-thema-keuze">
+              <p className="mijninkomen-thema-keuze__titel">
+                Je ziet alleen het thema "{thema.thema}"
+              </p>
+              <p className="mijninkomen-thema-keuze__tekst">{thema.uitleg}</p>
+              <Button purpose="subtle" onClick={() => { setGekozenThema(null); setDicht(new Set(ontwikkellijnen)); }}>
+                Alles tonen
+              </Button>
+            </div>
+          )}
+
           <div className="mijninkomen-werkbalk__onder">
             <p className="mijninkomen-filters__aantal" aria-live="polite">
-              {zichtbaar.length === 1 ? '1 epic' : `${zichtbaar.length} epics`} in {lijnen.length}{' '}
+              {(() => {
+                const n = zichtbaar.filter((e) => lijnen.includes(e.lijn)).length;
+                return n === 1 ? '1 epic' : `${n} epics`;
+              })()}{' '}
+              in {lijnen.length}{' '}
               {lijnen.length === 1 ? 'ontwikkellijn' : 'ontwikkellijnen'}
             </p>
             {/* Eén knop (keuze Isabella): staat er iets open, dan klap je alles in; anders klap je alles uit */}
@@ -390,6 +400,8 @@ export function RoadmapTijdlijn() {
                       <span className="mijninkomen-rm2__pijl" aria-hidden="true" />
                       <span>
                         {lijn}
+                        {/* Survey december (Gert): korte uitleg bij de lijnen met een versienummer */}
+                        {lijnUitleg[lijn] && <span className="mijninkomen-rm2__lijnuitleg">{lijnUitleg[lijn]}</span>}
                         <span className="mijninkomen-rm2__aantal">
                           {vanLijn.length} {vanLijn.length === 1 ? 'epic' : 'epics'}
                         </span>
@@ -602,9 +614,8 @@ export function RoadmapBacklog() {
       {/* Dezelfde werkbalk als op de Tijdlijn (review 9 december): alleen zoeken in beeld, de rest achter Filteren */}
       <div className="mijninkomen-werkbalk">
         <div className="mijninkomen-werkbalk__boven">
-          <div className="mijninkomen-formulier__veld mijninkomen-werkbalk__zoek">
-            <label htmlFor="b-zoek-jira" className="mijninkomen-formulier__label">Zoeken</label>
-            <input id="b-zoek-jira" type="search" className="mijninkomen-formulier__invoer" value={zoek} onChange={(e) => setZoek(e.target.value)} />
+          <div className="mijninkomen-werkbalk__zoek">
+            <Zoekveld id="b-zoek-jira" waarde={zoek} onWijzig={setZoek} gebied="Backlog" />
           </div>
           <Button
             purpose="secondary"

@@ -28,7 +28,7 @@ import { StedenRegelingen, StedenRollen, StedenVoorwaarden } from './pages/commu
 import { VergaderingenActies, VergaderingenAgendas, VergaderingenBesluiten } from './pages/community/Vergaderingen';
 import { Contact } from './pages/Contact';
 import { Home } from './pages/Home';
-import { InitiatiefMelden } from './pages/InitiatiefMelden';
+import { InitiatiefMelden, InitiatievenGemeld } from './pages/InitiatiefMelden';
 import { Inloggen } from './pages/Inloggen';
 import { Communitylid } from './pages/meer-weten/Communitylid';
 import { Kennismaking } from './pages/meer-weten/Kennismaking';
@@ -66,6 +66,7 @@ const paginas: Record<string, Pagina> = {
   '/meer-weten/communitylid': { titel: 'Communitylid worden – Meer weten – MijnInkomen', inhoud: Communitylid },
   // Losse pagina's
   '/initiatief-melden': { titel: 'Initiatief melden – MijnInkomen', inhoud: InitiatiefMelden },
+  '/initiatief-melden/gemeld': { titel: 'Al gemelde initiatieven – Initiatief melden – MijnInkomen', inhoud: InitiatievenGemeld },
   '/contact': { titel: 'Contact – MijnInkomen', inhoud: Contact },
   '/inloggen': { titel: 'Inloggen – MijnInkomen', inhoud: Inloggen },
   '/toegang-aanvragen': { titel: 'Toegang aanvragen – MijnInkomen', inhoud: ToegangAanvragen },
@@ -93,7 +94,9 @@ const paginas: Record<string, Pagina> = {
   '/community/account': { titel: 'Mijn gegevens – Account – Communityomgeving – MijnInkomen', inhoud: AccountGegevens },
   '/community/account/aanvragen': { titel: 'Wijziging aanvragen – Account – Communityomgeving – MijnInkomen', inhoud: AccountAanvragen },
   '/community/account/beveiliging': { titel: 'Inloggen en beveiliging – Account – Communityomgeving – MijnInkomen', inhoud: AccountBeveiliging },
-  '/community/account/instellingen': { titel: 'Instellingen – Account – Communityomgeving – MijnInkomen', inhoud: AccountInstellingen },
+  '/community/instellingen': { titel: 'Instellingen – Communityomgeving – MijnInkomen', inhoud: AccountInstellingen },
+  // Oud adres (tot 17 december onder Account): blijft werken
+  '/community/account/instellingen': { titel: 'Instellingen – Communityomgeving – MijnInkomen', inhoud: AccountInstellingen },
 };
 
 /** Zoek de pagina bij een adres. Projectpagina's hebben een adres met een "slug". */
@@ -127,7 +130,7 @@ export function App() {
   // Niveau 2 (de communityomgeving) heeft een eigen kop en voet
   const isCommunity = pad === '/community' || pad.startsWith('/community/');
   // Pagina's met een zijmenu tonen het kruimelpad zelf, naast het zijmenu
-  const metZijmenu = pad.startsWith('/ontwikkelingen') || pad.startsWith('/meer-weten');
+  const metZijmenu = pad.startsWith('/ontwikkelingen') || pad.startsWith('/meer-weten') || pad.startsWith('/initiatief-melden');
   const mainRef = useRef<HTMLElement>(null);
   const eersteKeer = useRef(true);
 

@@ -13,7 +13,9 @@ export const wat = {
   titel: 'Wat is MijnInkomen?',
   // Survey december: begin met wat het oplevert voor de inwoner en de consulent, daarna pas dat gemeenten samenwerken
   // December (Isabella): in de hero alleen de kern, in één zin. De rest staat in het blok "Nu en straks" eronder.
-  tekst: 'Met MijnInkomen vragen inwoners met een laag inkomen online hulp aan, zoals bijstand. Consulenten handelen de aanvraag snel af. Gemeenten maken en verbeteren het samen.',
+  // December (Isabella): duidelijker wat MijnInkomen ís, en voor wie. Bron: Jaarplan 2027 ("de gemeentelijke oplossing
+  // voor digitale klantinteractie en procesafhandeling binnen de inkomensdienstverlening"), in B1-taal.
+  tekst: 'MijnInkomen is de online dienst van gemeenten voor hulp bij een laag inkomen. Inwoners vragen er hulp aan, zoals bijstand, en volgen hoe het met hun aanvraag gaat. Consulenten handelen de aanvraag sneller af. En gemeenten bouwen MijnInkomen samen, zodat het voor iedereen steeds beter wordt.',
   // Survey december (Selmar, Hans, Gert, Carl): waar MijnInkomen op bouwt
   bouwtOp: 'MijnInkomen bouwt op de afspraken van GBI en werkt volgens Common Ground en open source.',
   bouwtOpLink: 'Lees waar MijnInkomen op bouwt',

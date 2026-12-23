@@ -584,3 +584,142 @@
   margin: 0 0 var(--mijninkomen-space-s);
   color: var(--mijninkomen-text-subtle-color);
 }
+
+/* Ruimte boven een nieuw blok op een pagina (check december: deze klasse werd gebruikt maar had nog geen stijl) */
+.mijninkomen-blok-ruimte {
+  margin-block-start: var(--mijninkomen-space-xl);
+}
+.mijninkomen-blok-ruimte:first-child {
+  margin-block-start: 0;
+}
+
+/* Wat is GBI? (december): drie stappen naast elkaar en de ontwerpen als labels, in plaats van een lap tekst */
+.mi-gbi__stappen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--mijninkomen-space-s);
+  margin: var(--mijninkomen-space-m) 0;
+  padding: 0;
+  list-style: none;
+}
+.mi-gbi__stap {
+  position: relative;
+  padding: var(--mijninkomen-space-m);
+  border: 1px solid var(--mijninkomen-color-grijs-lijn);
+  border-radius: 12px;
+  background: var(--mijninkomen-color-wit);
+}
+.mi-gbi__stap--mijninkomen {
+  border-color: var(--mijninkomen-color-groen);
+  background: var(--mijninkomen-color-groen-zeer-licht);
+}
+.mi-gbi__stap h3 {
+  margin: var(--mijninkomen-space-xs) 0 0.25rem;
+  font-size: 1.125rem;
+}
+.mi-gbi__stap p {
+  margin: 0;
+  color: var(--mijninkomen-text-subtle-color);
+}
+.mi-gbi__nummer {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: 50%;
+  background: var(--mijninkomen-color-groen);
+  color: var(--mijninkomen-color-wit);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+.mi-gbi__label {
+  margin: var(--mijninkomen-space-m) 0 var(--mijninkomen-space-xs);
+  font-weight: 600;
+  color: var(--mijninkomen-heading-color);
+}
+.mi-gbi__ontwerpen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-xs);
+  margin: 0 0 var(--mijninkomen-space-s);
+  padding: 0;
+  list-style: none;
+}
+.mi-gbi__ontwerp {
+  display: inline-flex;
+  gap: var(--mijninkomen-space-xs);
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--mijninkomen-color-grijs-lijn);
+  border-radius: 999px;
+  background: var(--mijninkomen-color-wit);
+}
+.mi-gbi__ontwerp--basis {
+  border-color: var(--mijninkomen-color-groen);
+}
+.mi-gbi__basis {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--mijninkomen-color-groen);
+  color: var(--mijninkomen-color-wit);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* Initiatief melden (december): de twee soorten als korte regels in de inleiding */
+.mijninkomen-init-soorten--kort {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--mijninkomen-space-xs);
+  margin: var(--mijninkomen-space-s) 0 0;
+}
+.mijninkomen-init-soorten--kort .mijninkomen-init-soort {
+  display: flex;
+  flex-direction: row;
+  gap: var(--mijninkomen-space-s);
+  align-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.mijninkomen-init-soorten--kort .mijninkomen-init-soort__icoon svg {
+  inline-size: 22px;
+  block-size: 22px;
+}
+/* Verwijzing tussen melden en al gemeld */
+.mijninkomen-init-verwijzing {
+  max-inline-size: 44rem;
+  margin: var(--mijninkomen-space-m) 0 var(--mijninkomen-space-l);
+  padding: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  border-radius: 12px;
+  background: var(--mijninkomen-color-groen-zeer-licht);
+}
+
+/* Zoeken in de al gemelde initiatieven (december) */
+.mijninkomen-init-zoek {
+  max-inline-size: 36rem;
+  margin: var(--mijninkomen-space-m) 0 0;
+}
+.mijninkomen-init-zoek__rij {
+  display: flex;
+  gap: var(--mijninkomen-space-xs);
+  align-items: stretch;
+}
+.mijninkomen-init-zoek__rij input {
+  flex: 1;
+}
+.mijninkomen-init-zoek__wis {
+  min-block-size: 44px;
+  padding: 0 var(--mijninkomen-space-m);
+  border: 1px solid var(--mijninkomen-color-groen);
+  border-radius: var(--mijninkomen-border-radius);
+  background: var(--mijninkomen-color-wit);
+  color: var(--mijninkomen-color-groen);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mijninkomen-init-zoek__aantal {
+  margin: var(--mijninkomen-space-s) 0;
+  color: var(--mijninkomen-text-subtle-color);
+}

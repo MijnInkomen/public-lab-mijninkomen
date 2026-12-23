@@ -14,6 +14,7 @@ import { Heading } from '@nl-design-system-candidate/heading-react/css';
 import { Link } from '@nl-design-system-candidate/link-react/css';
 import { useRef, useState } from 'react';
 import { vergaderingen, type OverlegMoment } from '../../content/community';
+import { zetInMijnAgenda } from './agendaBestand';
 import { AgendapuntFormulier } from './Agenda';
 import { useAgendapunten } from './agendapunten';
 import { CommunityPagina } from './CommunityPagina';
@@ -24,37 +25,6 @@ const naarIso = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const voluit = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-
-/**
- * "Zet in mijn agenda" (december, eigen initiatief): maakt een agendabestand (.ics) van het overleg.
- * Dat is een standaard die Outlook, Google Agenda en Apple Agenda allemaal kunnen openen.
- * De tijd staat als "14.00–15.00 uur"; daar halen we begin en eind uit.
- */
-function downloadAgenda(m: OverlegMoment) {
-  const [begin, eind] = (m.overleg.tijd.match(/\d{1,2}[.:]\d{2}/g) ?? ['09.00', '10.00']).map((t) => t.replace(/[.:]/, '').padStart(4, '0'));
-  const dag = m.datum.replace(/-/g, '');
-  const tekst = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//MijnInkomen//Prototype//NL',
-    'BEGIN:VEVENT',
-    `UID:${m.overleg.id}-${dag}@mijninkomen-prototype`,
-    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
-    `DTSTART;TZID=Europe/Amsterdam:${dag}T${begin}00`,
-    `DTEND;TZID=Europe/Amsterdam:${dag}T${eind ?? begin}00`,
-    `SUMMARY:${m.overleg.naam} (MijnInkomen)`,
-    `LOCATION:${m.overleg.waar}`,
-    `DESCRIPTION:Agenda en stukken: ${window.location.origin}${window.location.pathname}`,
-    'END:VEVENT',
-    'END:VCALENDAR',
-  ].join('\r\n');
-  const url = URL.createObjectURL(new Blob([tekst], { type: 'text/calendar' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `${m.overleg.id}-${m.datum}.ics`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
 
 type Stap = 'voor' | 'tijdens' | 'na';
 const stappen: { id: Stap; naam: string }[] = [
@@ -170,7 +140,7 @@ export function OverlegPagina({ m }: { m: OverlegMoment }) {
           <dd>{m.overleg.wie}</dd>
         </dl>
         {/* Zet in mijn agenda: een agendabestand (.ics) dat Outlook en andere agenda's kunnen openen */}
-        <Button purpose="secondary" onClick={() => downloadAgenda(m)}>
+        <Button purpose="secondary" onClick={() => zetInMijnAgenda(m, `${window.location.origin}${window.location.pathname}`)}>
           Zet in mijn agenda
         </Button>
         <p className="mijninkomen-home__sub">Je krijgt een agendabestand dat je opent in Outlook of een andere agenda.</p>

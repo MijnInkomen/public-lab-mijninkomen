@@ -7,6 +7,7 @@
  * Alleen openbare informatie; de uitgebreide afspraken staan achter de inlog (niveau 2).
  */
 import { Heading } from '@nl-design-system-candidate/heading-react/css';
+import { Link } from '@nl-design-system-candidate/link-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 import { Badge } from '../../components/Badge/Badge';
 import { KaartNederland } from '../../components/KaartNederland/KaartNederland';
@@ -22,23 +23,15 @@ export function Samenwerken() {
         <Heading level={2} id="sw-gemeenten">
           {samenwerken.gemeentenTitel}
         </Heading>
-        <KaartNederland titel={samenwerken.kaartTitel} />
+        {/* December (feedback Isabella): de uitleg van de rollen zit nu in de legenda en de tabel (klik op een rol),
+            in plaats van een apart blok "Wat betekenen de rollen?" eronder */}
+        <KaartNederland
+          titel={samenwerken.kaartTitel}
+          uitleg={Object.fromEntries(samenwerken.rollenUitleg.map((r) => [r.rol, r.uitleg]))}
+          onderLegenda={`Klik op een rol voor de uitleg. ${samenwerken.rollenCommunity}`}
+        />
       </section>
 
-      <section className="mijninkomen-blok-ruimte" aria-labelledby="sw-rollen">
-        <Heading level={2} id="sw-rollen">
-          {samenwerken.rollenTitel}
-        </Heading>
-        <dl className="mijninkomen-gegevens">
-          {samenwerken.rollenUitleg.map((r) => (
-            <div key={r.rol}>
-              <dt>{r.rol}</dt>
-              <dd>{r.uitleg}</dd>
-            </div>
-          ))}
-        </dl>
-        <Paragraph>{samenwerken.rollenCommunity}</Paragraph>
-      </section>
     </MeerWetenPagina>
   );
 }
@@ -49,7 +42,7 @@ export function SamenwerkenOrganisatie() {
     <MeerWetenPagina titel={samenwerken.organisatieTitel} tekst={samenwerken.organisatieTekst}>
       <section className="mijninkomen-blok-ruimte" aria-labelledby="sw-schema">
         <Heading level={2} id="sw-schema">
-          {samenwerken.schemaTitel} <Badge />
+          {samenwerken.schemaTitel}
         </Heading>
         <OrganisatieSchema />
       </section>
@@ -104,18 +97,32 @@ export function SamenwerkenBouwt() {
         <Heading level={2} id="sw-gbi">
           {samenwerken.gbi.titel}
         </Heading>
-        {samenwerken.gbi.tekst.map((t) => (
-          <Paragraph key={t}>{t}</Paragraph>
-        ))}
-        <ul className="mijninkomen-lijst">
+        <Paragraph>{samenwerken.gbi.intro}</Paragraph>
+        {/* Hoe het werkt, in drie stappen: een genummerde lijst, dus een schermlezer hoort de volgorde */}
+        <ol className="mi-gbi__stappen">
+          {samenwerken.gbi.stappen.map((st, i) => (
+            <li key={st.titel} className={i === samenwerken.gbi.stappen.length - 1 ? 'mi-gbi__stap mi-gbi__stap--mijninkomen' : 'mi-gbi__stap'}>
+              <span className="mi-gbi__nummer" aria-hidden="true">
+                {i + 1}
+              </span>
+              <Heading level={3} appearance="level-4">
+                {st.titel}
+              </Heading>
+              <p>{st.tekst}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mi-gbi__label">{samenwerken.gbi.ontwerpenTitel}</p>
+        <ul className="mi-gbi__ontwerpen">
           {samenwerken.gbi.ontwerpen.map((o) => (
-            <li key={o}>{o}</li>
+            <li key={o.naam} className={'basis' in o && o.basis ? 'mi-gbi__ontwerp mi-gbi__ontwerp--basis' : 'mi-gbi__ontwerp'}>
+              {o.naam}
+              {'basis' in o && o.basis && <span className="mi-gbi__basis">{samenwerken.gbi.basisLabel}</span>}
+            </li>
           ))}
         </ul>
-        <Paragraph>{samenwerken.gbi.onder}</Paragraph>
-        <Paragraph>
-          <a href={samenwerken.gbi.link.href}>{samenwerken.gbi.link.label}</a>
-        </Paragraph>
+        {/* December (keuze Isabella): geen link naar de ontologie op de openbare website. Die pagina is technisch en
+            voor de meeste bezoekers niet nuttig. Wie meer wil weten, vindt de links op niveau 2 (GBI-standaarden). */}
       </section>
 
       <Heading level={2}>{samenwerken.bouwtVerderTitel}</Heading>
@@ -128,7 +135,7 @@ export function SamenwerkenBouwt() {
         ))}
       </ul>
       <Paragraph>
-        <a href={samenwerken.bouwtLink.href}>{samenwerken.bouwtLink.label}</a>
+        <Link href={samenwerken.bouwtLink.href}>{samenwerken.bouwtLink.label}</Link>
       </Paragraph>
     </MeerWetenPagina>
   );

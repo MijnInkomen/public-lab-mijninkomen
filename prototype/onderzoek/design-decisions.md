@@ -137,6 +137,7 @@ Ik gebruik de nummers van de heuristieken van Nielsen (2024): H1 zichtbaarheid v
 - **Probleem:** gebruikers zien niet allemaal even goed, en werken in verschillende omstandigheden.
 - **Mijn keuze:** één pagina "Instellingen" met vijf tekstgroottes, een vinkje voor meer contrast, en licht, donker of "zoals op mijn computer". Het geldt voor de hele site.
 - **Onderbouwing:** H7: de gebruiker past de site aan zichzelf aan. WCAG 1.4.4: tekst moet tot 200% groter kunnen zonder dat er iets verloren gaat. WCAG 1.4.3: voldoende contrast. Donker is in het prototype een voorbeeld; bij de echte bouw komen er eigen donkere kleuren, die opnieuw op contrast worden getoetst.
+- **Verbetering 17 december:** de donkere weergave was eerst het hele scherm omgedraaid (filter). Dat gaf pikzwart met felwit, en het contrast van gekleurde tekst klopte niet meer, dus het voldeed niet aan WCAG. Nu heeft donker eigen kleuren: een zacht donker groengrijs in plaats van zwart, gebroken wit in plaats van wit, en een lichter groen voor links en knoppen. Alle teksten op 20 pagina's zijn nagemeten: niets komt onder 4,5:1. Instellingen is ook een eigen onderdeel in het menu geworden, tussen Account en Hulp, omdat het geen accountgegevens zijn maar hoe je de website wilt zien (H4: dingen staan waar je ze verwacht).
 - **Bewijs:** `fasering-niveau-2.md` fase 7, `toegankelijkheid.md`.
 
 ### 14. Vragen en ideeën met een vaste status
@@ -169,6 +170,30 @@ Ik gebruik de nummers van de heuristieken van Nielsen (2024): H1 zichtbaarheid v
 - **Mijn keuze:** rechts de tekening met gebouwen uit verschillende steden en een fietser op een brug, in de vier kleuren van het streepje onder het menu. De gebouwen staan op de onderrand van de banner.
 - **Onderbouwing:** de tekening laat zonder woorden zien waar het om gaat: verschillende gemeenten, één verbinding. Hij is rustig en vriendelijk, en de kleuren komen terug uit de bovenkant van de pagina (Nielsen 4 en 8: consistentie en een rustig, minimalistisch ontwerp). Het is versiering, dus een schermlezer slaat hem over (lege alt). Op een smal scherm staat hij onder de tekst.
 - **Bewijs:** `fasering.md` fase 14, `assets/skyline.png`.
+
+### 18. Het organisatieschema rustiger
+
+- **Probleem:** het schema "Van stuurgroep tot community" was dominant: grote blokken, een donkergroen vlak bovenaan en alle tekst gecentreerd. Het trok meer aandacht dan de rest van de pagina.
+- **Mijn keuze:** een lijst van boven naar beneden met links een lijn en stippen. De stuurgroep heeft een gevulde stip, de rest een open stip. Naam en uitleg staan links uitgelijnd. De rollen in de community zijn kleine labels.
+- **Onderbouwing:** Nielsen 8 (rustig en minimalistisch ontwerp): de volgorde van boven naar beneden zegt al wie boven wie staat, daar zijn geen zware blokken voor nodig. Links uitgelijnde tekst leest makkelijker dan gecentreerde. Het is een genummerde lijst, dus een schermlezer hoort de volgorde (WCAG 1.3.1). De rand van de stippen heeft genoeg contrast (WCAG 1.4.11).
+- **Daarna een organogram:** ook de rustige lijst bleek niet overzichtelijk genoeg; je zag niet in één keer wie boven wie staat en hoe de lijnen lopen. Nu is het een organogram met doorgetrokken pijlen (besluiten en opdrachten, omlaag) en stippellijnen (input en advies, omhoog), en de community met een gestippelde rand omdat die niet meebeslist. De lange teksten staan in een uitklapper. Het organogram is een afbeelding voor het oog; de volledige uitleg staat als tekst in de lijst (WCAG 1.1.1), en op een smal scherm kun je het opzij schuiven (een schema mag dat, WCAG 1.4.10).
+- **Laatste stap:** in het organogram gingen de lijnen naar de drie teams dubbel, en je zag niet meteen wie mensen zijn en wat uitvoering is. Nu staan de teams samen in een vak "Uitvoering" met één pijl omlaag en één stippellijn omhoog. Stuurgroep, programmateam en community hebben een icoon met mensen; de uitvoering een takenlijst. De uitleg per laag is een rustige lijst in plaats van kaarten. De inhoud bleef gelijk.
+- **Inhoud gecontroleerd:** eerst legde ik het schema naast het Jaarplan 2027 en maakte ik er een interpretatie van, met een label. Ik heb het aan Vincent voorgelegd; hij wees naar het document Governance MijnInkomen (concept 0.9, april 2026). Nu volgt het schema dat document: stuurgroep, programmateam, teams (analyse, ontwerp en realisatie, implementatie) en community, met een bronvermelding. Les: een interpretatie niet laten staan als er een bron is; navragen bij de opdrachtgever leverde de juiste bron op.
+- **Bewijs:** `fasering.md` fase 15, `components/OrganisatieSchema`, Governance MijnInkomen (concept 0.9, april 2026), Jaarplan MijnInkomen 2027.
+
+### 19. "Wat is GBI?" als stappen in plaats van tekst
+
+- **Probleem:** de uitleg over GBI was drie alinea's en een opsomming. Belangrijke informatie, maar niemand leest het.
+- **Mijn keuze:** één zin uitleg, daarna drie stappen naast elkaar (wie maakt wat, wie bouwt, waar MijnInkomen staat) en de vier ontwerpen als labels. Het ontwerp waar MijnInkomen op bouwt (ALO) heeft een eigen label.
+- **Onderbouwing:** Nielsen 8 (rustig en minimalistisch ontwerp) en 6 (herkennen in plaats van herinneren): in één oogopslag zie je hoe GBI en MijnInkomen samenhangen. De stappen zijn een genummerde lijst (WCAG 1.3.1). De link naar de ontologie heb ik weggehaald: de pagina is technisch en sluit niet aan bij bezoekers van de openbare website (Nielsen 2: aansluiten bij de wereld van de gebruiker). Wie er meer van wil weten, vindt de links op niveau 2.
+- **Bewijs:** `fasering.md` fase 15, `pages/meer-weten/Samenwerken.tsx`.
+
+### 20. "Initiatief melden" in twee pagina's
+
+- **Probleem:** de pagina deed te veel tegelijk: uitleggen wat je kunt melden, al gemelde initiatieven tonen, uitleggen wat er daarna gebeurt, en het formulier. De bovenkant had een bovenkop die hetzelfde zei als de titel.
+- **Mijn keuze:** de meldpagina doet één ding: melden. Wat je kunt melden staat in twee korte regels in de inleiding. De al gemelde initiatieven staan op een eigen pagina met een zoekveld. Een zijmenu (net als bij Ontwikkelingen en Meer weten) maakt wisselen makkelijk, met "Al gemelde initiatieven" bovenaan: eerst kijken, dan melden.
+- **Onderbouwing:** Nielsen 8 (rustig en minimalistisch ontwerp): wat niet nodig is om te melden, staat niet in de weg. Nielsen 6 (herkennen in plaats van herinneren): de verwijzing "Kijk eerst of jouw idee er al is" staat bovenaan, op het moment dat het nodig is. Het menu-item blijft actief op beide pagina's, en het kruimelpad laat zien waar je bent (WCAG 2.4.8). Zoeken in plaats van scrollen (Nielsen 7: flexibel en efficiënt), met hetzelfde zoekveld als op de rest van de site (Nielsen 4), het aantal resultaten dat wordt voorgelezen (WCAG 4.1.3) en een uitweg als er niets is gevonden (Nielsen 9). Dezelfde opbouw met zijmenu als de andere pagina's (Nielsen 4: consistentie).
+- **Bewijs:** `fasering.md` fase 15, `pages/InitiatiefMelden.tsx`.
 
 ## Wat ik hiervan leer
 

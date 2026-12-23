@@ -15,7 +15,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } f
 import { begrippen, type Begrip as BegripType } from '../../content/begrippen';
 import './Begrip.css';
 
-export function Begrip({ begrip, children }: { begrip: BegripType; children: ReactNode }) {
+export function Begrip({ begrip, children, zonderLijst = false }: { begrip: BegripType; children: ReactNode; zonderLijst?: boolean }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const uitlegRef = useRef<HTMLSpanElement>(null);
@@ -51,8 +51,14 @@ export function Begrip({ begrip, children }: { begrip: BegripType; children: Rea
         {children}
       </button>
       <span id={id} ref={uitlegRef} className="mijninkomen-begrip__uitleg" hidden={!open}>
-        <strong>{begrip.woord}:</strong> {begrip.uitleg}{' '}
-        <a href="/community/hulp#woordenlijst">Alle woorden</a>
+        <strong>{begrip.woord}:</strong> {begrip.uitleg}
+        {/* De woordenlijst staat op niveau 2; op de openbare website (niveau 1) geen link ernaartoe */}
+        {!zonderLijst && (
+          <>
+            {' '}
+            <a href="/community/hulp#woordenlijst">Alle woorden</a>
+          </>
+        )}
       </span>
     </span>
   );

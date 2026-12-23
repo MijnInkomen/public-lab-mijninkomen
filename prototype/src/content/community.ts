@@ -75,10 +75,11 @@ export const communityMenu = {
         { label: 'Mijn gegevens', href: '/community/account' },
         { label: 'Wijziging aanvragen', href: '/community/account/aanvragen' },
         { label: 'Inloggen en beveiliging', href: '/community/account/beveiliging' },
-        // Instellingen: tekstgrootte, contrast, licht/donker en meldingen (december)
-        { label: 'Instellingen', href: '/community/account/instellingen' },
       ],
     },
+    // Instellingen: een eigen onderdeel tussen Account en Hulp (17 december, keuze Isabella).
+    // Het zijn geen accountgegevens maar hoe je de website wilt zien en hoe vaak je mail krijgt.
+    { label: 'Instellingen', href: '/community/instellingen' },
     // Hulp: de handleiding per onderdeel, onderaan bij Account (review 10 december)
     { label: 'Hulp', href: '/community/hulp' },
   ],
@@ -219,12 +220,12 @@ export const account = {
   gegevensTitel: 'Mijn gegevens',
   gegevensTekst: 'Hier zie je je gegevens in de communityomgeving. Je naam, e-mailadres en telefoonnummer wijzig je zelf met de knop Wijzigen. Zo kloppen je gegevens altijd.',
   aanvragenTitel: 'Wijziging aanvragen',
-  aanvragenTekst: 'Hier vraag je een wijziging aan die je niet zelf kunt doen, zoals je functie, je gemeente of de app voor je inlogcode. Beheer controleert of de wijziging mag en laat het je per e-mail weten.',
+  aanvragenTekst: 'Sommige gegevens kun je niet zelf wijzigen, zoals je functie, je gemeente of de app voor je inlogcode. Die wijziging vraag je hier aan. Beheer controleert of de wijziging mag en laat het je per e-mail weten.',
   aanvragenKnop: 'Aanvraag versturen',
   aanvragenBevestiging:
     'Je aanvraag is verstuurd naar beheer. Je krijgt een e-mail als beheer je aanvraag heeft bekeken. Dit is een prototype: er is niets echt verstuurd.',
   beveiligingTitel: 'Inloggen en beveiliging',
-  beveiligingTekst: 'Zo log je in, en zo blijft de samenwerkomgeving veilig.',
+  beveiligingTekst: 'Zo log je in, en zo blijft de communityomgeving veilig.',
   // Review 10 december (vraag Isabella: waar is dit goed voor?): uitleggen waarom, en wat je doet als er iets verandert
   beveiligingStappenTitel: 'Zo log je in',
   beveiligingStappen: [
@@ -234,7 +235,7 @@ export const account = {
   ],
   beveiligingWaaromTitel: 'Waarom ook een code van je telefoon?',
   beveiligingWaarom:
-    'In de samenwerkomgeving staan gegevens die niet openbaar zijn, zoals besluiten en contactgegevens. Lekt je wachtwoord uit, dan kan iemand anders daar niet zomaar bij: hij heeft ook jouw telefoon nodig. Dit heet tweestapsverificatie.',
+    'In de communityomgeving staan gegevens die niet openbaar zijn, zoals besluiten en contactgegevens. Lekt je wachtwoord uit, dan kan iemand anders daar niet zomaar bij: hij heeft ook jouw telefoon nodig. Dit heet tweestapsverificatie.',
   beveiligingWatAlsTitel: 'Wat als …',
   beveiligingWatAls: [
     {
@@ -603,7 +604,8 @@ export const roadmap = {
   titel: 'Roadmap & backlog',
   // Feedback Vincent: alleen epics en features, de user stories blijven in Jira en GitHub
   // Feedback Vincent (24 november): alle epics uit de roadmap-Excel, per ontwikkellijn (herkenning)
-  tekst: 'Wat MijnInkomen gaat bouwen, en wanneer. Klik op een epic (een groot onderdeel) voor meer informatie.',
+  // December (Isabella): geen uitleg tussen haakjes; het woord "epic" heeft al een uitleg als je erop klikt (woordenlijst)
+  tekst: 'Wat MijnInkomen gaat bouwen, en wanneer. Klik op een epic voor meer informatie.',
   bron: 'Bron: roadmap MijnInkomen van Vincent van Beek (Excel, versie 15 mei 2026). De features en user stories staan in Jira en GitHub.',
   tijdlijnTitel: 'Tijdlijn',
   // Feedback Vincent (24 november): alle epics uit de Jira-export. Keuze Isabella: als eigen pagina
@@ -671,6 +673,9 @@ export const initiatieven = {
   titel: 'Initiatieven',
   // Keuze Isabella: kort en duidelijk, één intro in plaats van twee alinea's
   tekst: 'Nieuwe ideeën uit het land, en hoe ver de beoordeling is. Je eigen initiatief werk je hier bij.',
+  // December (Isabella): het verschil met Vragen en ideeën
+  verschil: 'Een initiatief is een eigen project of nieuw idee, ook van buiten MijnInkomen. Heb je een vraag of idee over iets op de roadmap?',
+  verschilLink: 'Ga naar Vragen en ideeën',
   backlogTitel: 'Ingediende initiatieven',
   procesTitel: 'Zo beoordelen we',
   procesTekst: 'Hier zie je welke stappen een initiatief doorloopt en waar we op letten. Zo weet je vooraf of je idee kans maakt.',
@@ -780,6 +785,9 @@ export const vragenPagina = {
   versturen: 'Insturen',
   wieAntwoordt: 'Alleen het programmateam beantwoordt vragen en zet de status. In het prototype kun je het zelf uitproberen.',
   epicLink: 'Vraag of idee bij deze epic',
+  // December (Isabella): het verschil met een initiatief
+  verschil: 'Gaat het over iets wat MijnInkomen al bouwt of plant? Stel dan hier je vraag of idee. Heb je zelf een project of een nieuw idee dat er nog niet is?',
+  verschilLink: 'Meld een initiatief',
 };
 
 // ── Home › Wat MijnInkomen al kan (survey december, José) ──

@@ -2,7 +2,8 @@
 .mi-kaart {
   display: grid;
   grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
-  gap: var(--mijninkomen-space-xl);
+  /* December (feedback Isabella): kaart en tabel iets verder uit elkaar */
+  gap: calc(var(--mijninkomen-space-xl) * 1.6);
   align-items: start;
   margin: var(--mijninkomen-space-l) 0;
 }
@@ -119,4 +120,15 @@
   .mi-kaart__figuur {
     max-width: 22rem;
   }
+}
+
+.mi-kaart__onder {
+  margin: var(--mijninkomen-space-s) 0 0;
+  font-size: 0.875rem;
+  color: var(--mijninkomen-text-subtle-color);
+}
+
+/* Een rol als klikbaar woord: tekst links uitgelijnd, net als gewone tekst */
+.mi-kaart .mijninkomen-begrip__woord {
+  text-align: start;
 }

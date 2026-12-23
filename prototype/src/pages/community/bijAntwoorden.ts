@@ -186,7 +186,7 @@ export function bijAntwoord(vraagRuw: string, g: Gebruiker, acties: Actie[], bes
   // Rondleiding (review 10 december)
   if (heeft(vraag, 'rondleiding', 'uitleg', 'hoe werkt', 'rondkijken', 'tour')) {
     return {
-      tekst: 'Ik leid je graag rond! In een paar stappen laat ik zien wat je waar vindt in de samenwerkomgeving.',
+      tekst: 'Ik leid je graag rond! In een paar stappen laat ik zien wat je waar vindt in de communityomgeving.',
       links: [{ tekst: 'Start de rondleiding', href: 'actie:rondleiding' }],
     };
   }

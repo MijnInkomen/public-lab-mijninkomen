@@ -97,7 +97,7 @@ export function Rondleiding() {
           <BijFiguur grootte={48} />
         </div>
         <h2 id="rl-kop" ref={kopRef} tabIndex={-1}>
-          Welkom in de samenwerkomgeving!
+          Welkom in de communityomgeving!
         </h2>
         <p>Je bent hier voor het eerst. Wil je een korte rondleiding? Ik laat je in een paar stappen zien wat je waar vindt.</p>
         <div className="mijninkomen-button-group">

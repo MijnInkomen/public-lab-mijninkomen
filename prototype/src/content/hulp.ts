@@ -73,7 +73,7 @@ export const uitlegPerPagina: Record<string, UitlegStap[]> = {
   '/community/account': [{ tekst: 'Je naam, e-mailadres en telefoonnummer wijzig je zelf met Wijzigen. Zo blijft het overzicht van contactpersonen kloppen.' }],
   '/community/account/aanvragen': [{ tekst: 'Wil je je functie of gemeente veranderen? Vraag het hier aan, dan past het programmateam het aan.' }],
   '/community/account/beveiliging': [{ tekst: 'Hoe je inlogt, en hoe je account beveiligd is.' }],
-  '/community/account/instellingen': [{ tekst: 'Kies hier je tekstgrootte, meer contrast, licht of donker, en hoe vaak je een samenvatting per e-mail krijgt. Het geldt meteen voor de hele website.' }],
+  '/community/instellingen': [{ tekst: 'Kies hier je tekstgrootte, meer contrast, licht of donker, en hoe vaak je een samenvatting per e-mail krijgt. Het geldt meteen voor de hele website.' }],
 };
 
 /** Eén zin per onderdeel uit het menu */
@@ -130,9 +130,9 @@ export const hulpWoorden: [string, string][] = [
   ['initiatie', '/community/initiatieven'],
   ['beveilig', '/community/account/beveiliging'],
   ['wijziging', '/community/account/aanvragen'],
-  ['instelling', '/community/account/instellingen'],
-  ['tekstgrootte', '/community/account/instellingen'],
-  ['donker', '/community/account/instellingen'],
+  ['instelling', '/community/instellingen'],
+  ['tekstgrootte', '/community/instellingen'],
+  ['donker', '/community/instellingen'],
   ['account', '/community/account'],
   ['gegevens', '/community/account'],
   ['home', '/community'],

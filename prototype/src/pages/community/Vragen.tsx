@@ -9,6 +9,7 @@
  * Toegankelijkheid: het formulier heeft labels, verplichte velden met * en foutmeldingen bij het veld;
  * na opslaan staat er een melding in een role="status". De status staat altijd in woorden.
  */
+import { Link } from '@nl-design-system-candidate/link-react/css';
 import { Button } from '@nl-design-system-candidate/button-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -164,6 +165,10 @@ export function RoadmapVragen() {
 
   return (
     <CommunityPagina onderdeel="Roadmap & backlog" titel={vragenPagina.titel} tekst={vragenPagina.tekst}>
+      {/* December (Isabella): het verschil tussen een vraag of idee bij de roadmap en een initiatief */}
+      <p className="mijninkomen-verschil">
+        {vragenPagina.verschil} <Link href="/community/initiatieven/melden">{vragenPagina.verschilLink}</Link>
+      </p>
       <section className="mijninkomen-c-sectie" aria-labelledby="vr-hoe">
         <h2 id="vr-hoe" className="mijninkomen-visually-hidden">Zo werkt het</h2>
         <ol className="mijninkomen-vragen__stroom" aria-label="De stappen van een vraag of idee">

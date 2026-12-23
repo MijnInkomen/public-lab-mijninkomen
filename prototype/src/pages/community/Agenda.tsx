@@ -34,6 +34,7 @@ import { Heading } from '@nl-design-system-candidate/heading-react/css';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import '../../components/Formulier/Formulier.css';
 import { isLosOverleg, overlegMomenten, overleggen, voegOverlegToe, type OverlegMoment } from '../../content/community';
+import { zetInMijnAgenda } from './agendaBestand';
 import { Badge } from '../../components/Badge/Badge';
 import { voegAgendapuntToe, useAgendapunten, type Doel } from './agendapunten';
 import { TabelVak } from './CommunityPagina';
@@ -610,6 +611,11 @@ export function AgendaKalender() {
                 <Heading level={3}>{m.overleg.naam}</Heading>
                 <OverlegGegevens m={m} />
                 <OverlegVerslag m={m} />
+                <div className="mijninkomen-button-group">
+                  <Button purpose="secondary" onClick={() => zetInMijnAgenda(m)}>
+                    Zet in mijn agenda<span className="mijninkomen-visually-hidden">: {m.overleg.naam}</span>
+                  </Button>
+                </div>
                 {!isLosOverleg(m.overleg.id) && <a href={overlegLink(m.overleg.id, m.datum)}>Alles van dit overleg</a>}
               </li>
             ))}
@@ -737,6 +743,10 @@ export function AgendaKalender() {
                   Agendapunt aandragen<span className="mijninkomen-visually-hidden"> voor dit overleg</span>
                 </Button>
               )}
+              {/* Zet in mijn agenda (survey december, Gert): een agendabestand voor Outlook of een andere agenda */}
+              <Button purpose="secondary" onClick={() => zetInMijnAgenda(gekozen)}>
+                Zet in mijn agenda<span className="mijninkomen-visually-hidden">: {gekozen.overleg.naam}</span>
+              </Button>
               <Button purpose="subtle" onClick={() => setGekozen(null)}>
                 Sluiten
               </Button>

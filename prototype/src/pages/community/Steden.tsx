@@ -20,6 +20,7 @@ import { emailVan } from '../../content/contactgegevens';
 import { Heading } from '@nl-design-system-candidate/heading-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 import { Badge } from '../../components/Badge/Badge';
+import { KnopLink } from '../../components/KnopLink/KnopLink';
 import {
   alleGemeenten,
   deelnameUitleg,
@@ -32,7 +33,7 @@ import {
   regelingenPerGemeente,
   steden,
 } from '../../content/community';
-import { bron, categorieen, oplevertVraagt, toetreding, uitgangspunten, vormen } from '../../content/voorwaarden';
+import { bron, toetreding } from '../../content/voorwaarden';
 import { OrganisatieSchema } from '../../components/OrganisatieSchema/OrganisatieSchema';
 import { RegelingLabel } from '../../components/RegelingLabel/RegelingLabel';
 import { CommunityPagina, Datum, TabelVak } from './CommunityPagina';
@@ -189,120 +190,20 @@ export function StedenVoorwaarden() {
         </ol>
       </section>
       {/* Survey december (José en Selmar): nog niet uitgekristalliseerd en soms te dwingend.
-          Daarom staan de zeven stappen bovenaan, en de rest als eerste opzet achter een uitklapper. */}
-      <details className="mijninkomen-uitklap mijninkomen-c-sectie">
-        <summary>Eerste opzet: uitgangspunten, rollen en voorwaarden</summary>
-        <p className="mijninkomen-home__sub">Dit is een eerste opzet om het gesprek te starten. José en Selmar werken het nog uit.</p>
-      <section className="mijninkomen-c-sectie" aria-labelledby="v-uitgangspunten">
-        <Heading level={2} id="v-uitgangspunten" appearance="level-3">Uitgangspunten</Heading>
-        <ol className="mijninkomen-uitgangspunten">
-          {uitgangspunten.map((u) => (
-            <li key={u.titel}>
-              <strong>{u.titel}</strong>
-              <span>{u.tekst}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="mijninkomen-c-sectie" aria-labelledby="v-vormen">
-        <Heading level={2} id="v-vormen" appearance="level-3">Zo kun je meedoen</Heading>
-        <Paragraph>Hoe zwaarder de rol, hoe meer voorwaarden er gelden.</Paragraph>
-        <TabelVak label="Vormen van deelname">
-          <table className="mijninkomen-tabel">
-            <thead>
-              <tr>
-                <th scope="col">Rol</th>
-                <th scope="col">Wat houdt het in</th>
-                <th scope="col">Invloed</th>
-              </tr>
-            </thead>
-            <tbody>
-              {vormen.map((v) => (
-                <tr key={v.rol}>
-                  <th scope="row">{v.rol}</th>
-                  <td>{v.wat}</td>
-                  <td>{v.invloed}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </TabelVak>
-      </section>
-
-      <section className="mijninkomen-c-sectie" aria-labelledby="v-voorwaarden">
-        <Heading level={2} id="v-voorwaarden" appearance="level-3">Mogelijke voorwaarden</Heading>
-        <Paragraph>De voorwaarden zijn verdeeld over zes onderwerpen. Open een onderwerp om de voorwaarden te zien.</Paragraph>
-        <div className="mijninkomen-uitklap-lijst">
-          {categorieen.map((c) => (
-            <details key={c.titel} className="mijninkomen-uitklap">
-              <summary>
-                {c.titel} <span className="mijninkomen-uitklap__aantal">({c.voorwaarden.length})</span>
-              </summary>
-              <TabelVak label={`Voorwaarden ${c.titel}`}>
-                <table className="mijninkomen-tabel">
-                  <thead>
-                    <tr>
-                      <th scope="col">Voorwaarde</th>
-                      <th scope="col">Geldt voor</th>
-                      <th scope="col">Bron</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {c.voorwaarden.map((v) => (
-                      <tr key={v.voorwaarde}>
-                        <td>
-                          {v.voorwaarde}
-                          {v.teBevestigen && (
-                            <>
-                              {' '}
-                              <TeBevestigen />
-                            </>
-                          )}
-                        </td>
-                        <td>{v.geldtVoor}</td>
-                        <td>{v.bron}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </TabelVak>
-            </details>
-          ))}
+          December (Isabella): de eerste opzet was te veel om op de pagina te lezen (uitgangspunten, rollen,
+          zes onderwerpen met voorwaarden). Nu staat hij in een pdf om te downloaden. Gemaakt uit content/voorwaarden.ts. */}
+      <section className="mijninkomen-c-sectie mijninkomen-download" aria-labelledby="v-opzet">
+        <div>
+          <Heading level={2} id="v-opzet" appearance="level-4">Eerste opzet: uitgangspunten, rollen en voorwaarden</Heading>
+          <Paragraph>
+            Hoe meedoen werkt, welke rollen er zijn en welke voorwaarden er mogelijk gelden. Dit is een eerste opzet om
+            het gesprek te starten; José en Selmar werken het nog uit.
+          </Paragraph>
         </div>
+        <KnopLink href="/voorwaarden-deelname-eerste-opzet.pdf" purpose="secondary" download>
+          Download de eerste opzet (pdf, 3 pagina's)
+        </KnopLink>
       </section>
-
-      <section className="mijninkomen-c-sectie" aria-labelledby="v-oplevert">
-        <Heading level={2} id="v-oplevert" appearance="level-3">Wat het oplevert en wat het vraagt</Heading>
-        <TabelVak label="Wat het oplevert en wat het vraagt">
-          <table className="mijninkomen-tabel">
-            <thead>
-              <tr>
-                <th scope="col">Wat het oplevert</th>
-                <th scope="col">Wat het vraagt</th>
-              </tr>
-            </thead>
-            <tbody>
-              {oplevertVraagt.map((o) => (
-                <tr key={o.oplevert}>
-                  <td>{o.oplevert}</td>
-                  <td>
-                    {o.vraagt}
-                    {o.teBevestigen && (
-                      <>
-                        {' '}
-                        <TeBevestigen />
-                      </>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </TabelVak>
-      </section>
-
-      </details>
     </CommunityPagina>
   );
 }

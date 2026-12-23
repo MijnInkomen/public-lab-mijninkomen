@@ -230,7 +230,7 @@ export function AccountInstellingen() {
     </div>
   );
   return (
-    <CommunityPagina onderdeel={account.titel} titel="Instellingen" tekst="Maak de website zoals jij hem prettig vindt. Je keuzes gelden meteen en worden onthouden op deze computer.">
+    <CommunityPagina onderdeel="Instellingen" titel="Weergave en meldingen" tekst="Maak de website zoals jij hem prettig vindt. Je keuzes gelden meteen en worden onthouden op deze computer.">
       <div className="mijninkomen-instellingen">
         <fieldset className="mijninkomen-home__vak">
           <legend>Tekstgrootte</legend>
@@ -252,7 +252,7 @@ export function AccountInstellingen() {
         <fieldset className="mijninkomen-home__vak">
           <legend>Weergave</legend>
           {keuze('thema', 'licht', 'Licht', v.thema, (w) => wijzigVoorkeur({ thema: w }))}
-          {keuze('thema', 'donker', 'Donker', v.thema, (w) => wijzigVoorkeur({ thema: w }), '(voorbeeld)')}
+          {keuze('thema', 'donker', 'Donker', v.thema, (w) => wijzigVoorkeur({ thema: w }))}
           {keuze('thema', 'systeem', 'Zoals op mijn computer', v.thema, (w) => wijzigVoorkeur({ thema: w }))}
           <div className="mijninkomen-filters__vinkje mijninkomen-instelling__los">
             <input id="vk-contrast" type="checkbox" checked={v.hoogContrast} onChange={(e) => wijzigVoorkeur({ hoogContrast: e.target.checked })} />
@@ -279,7 +279,7 @@ export function AccountInstellingen() {
                 <li>Je volgende overleg: het Product Owner-overleg.</li>
                 <li>Er is 1 nieuw besluit genomen, en er is 1 nieuw initiatief gemeld.</li>
               </ul>
-              <p>Bekijk alles in de samenwerkomgeving.</p>
+              <p>Bekijk alles in de communityomgeving.</p>
               <p className="mijninkomen-mailvoorbeeld__voet">Je krijgt deze mail omdat je hem hebt aangezet bij Instellingen. Uitzetten kan daar ook.</p>
             </div>
           </details>

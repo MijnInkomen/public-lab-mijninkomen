@@ -163,7 +163,7 @@ Toegankelijk: het plaatje en de iconen zijn versiering (aria-hidden), de tekst s
 
 Uit de bespreking met Vincent kwamen vier punten voor de website, die ik in het prototype heb gebouwd:
 
-- **Ontwikkelingen › Wat MijnInkomen al kan:** een tabel "Welke gemeente gebruikt welke regeling?", met dezelfde labels (kleur, icoon en woord) als op het samenwerkplatform. (P10)
+- **Ontwikkelingen › Wat MijnInkomen al kan:** een tabel "Welke gemeente gebruikt welke regeling?", met dezelfde labels (kleur, icoon en woord) als in de communityomgeving. (P10)
 - **Ontwikkelingen › Waar we nu aan werken:** je kiest bovenaan wat je wilt zien: alles, nieuwe functies of nieuwe gemeenten. Een schermlezer hoort hoeveel onderwerpen er dan staan. (W14)
 - **Initiatief melden:** een blok "Al gemelde initiatieven" met twee voorbeelden, duidelijk gemarkeerd als voorbeelddata, zodat je ziet wat er al is en dubbel werk voorkomt. (W17)
 - **Zo is het georganiseerd:** wat gemeenten samen doen via MijnInkomen en wat ze zelf regelen, naast elkaar. Bron: het Jaarplan 2027. (W9)
@@ -171,6 +171,34 @@ Uit de bespreking met Vincent kwamen vier punten voor de website, die ik in het 
 ## Fase 14 – Nieuwe banner op de homepage (15 december)
 
 De foto met het logo erop sprak me niet aan. De tekst bleef hetzelfde, maar rechts staat nu een tekening met gebouwen uit verschillende steden, verbonden door een brug met een fietser. De gebouwen staan op de onderrand van de banner. Een doorlopende lijn over de hele breedte heb ik geprobeerd, maar die oogde zwaar, dus die is weg. De kleuren komen uit het streepje onder het menu (groen, rood, geel en blauw), zodat de bovenkant van de pagina terugkomt. Eerst probeerde ik een kaart van Nederland met de gemeenten; die maakte de banner te vol, dus die heb ik weer weggehaald. Waarom ik dit koos: zie `onderzoek/design-decisions.md`, keuze 17.
+
+## Fase 15 – Ruimte tussen de blokken (15 december)
+
+Bij het nalopen zag ik dat het kopje "Welke gemeente gebruikt welke regeling?" tegen de kaartjes erboven plakte. De oorzaak: tien blokken op de website gebruikten een klasse voor ruimte erboven, maar die klasse had nog geen opmaak. Nu heeft hij één vaste ruimte, en staan alle tien blokken (bij Ontwikkelingen, Initiatief melden en Meer weten) in één keer goed los van wat erboven staat. Zie ook `onderzoek/wcag-nlds-evaluatie.md`, probleem 4.
+
+**Het organisatieschema was te dominant.** Grote blokken, een donkergroen vlak bovenaan en alle tekst in het midden. Nu is het een rustige lijst van boven naar beneden: links een lijn met stippen (de stuurgroep een gevulde stip), rechts de naam en één zin, links uitgelijnd zodat het makkelijk leest. De rollen in de community zijn kleine labels. Het blijft een genummerde lijst, dus een schermlezer hoort de volgorde. Het schema staat ook bij Rollen en contactpersonen op niveau 2, en is daar dus ook rustiger.
+
+**De inhoud van het schema komt nu uit de bron.** Eerst had ik het schema zelf afgeleid uit het jaarplan, met het label "interpretatie". Vincent wees ons op een document van Selmar en José: **Governance MijnInkomen** (concept 0.9, 2 april 2026). Volgens dat document zijn de lagen: de **stuurgroep** (neemt de besluiten, stelt de roadmap vast; met de business owners en informatiemanagers van de steden en het programmateam), het **programmateam** (de regie: programmamanager, product owner, implementatiemanager en domeinarchitect), de **teams** (Analyse: wat en waarom; Ontwerp en realisatie: hoe; Implementatie: in gebruik nemen bij gemeenten) en de **community** (gemeenten, leveranciers en landelijke partijen: geven input, maar beslissen niet mee). Onder de lijst staat: besluiten gaan van boven naar beneden, input gaat van onder naar boven. Het label "Voorbeeld" en de zin over de interpretatie zijn weg; er staat nu een bronvermelding.
+
+**"Wat is GBI?" was een lap tekst.** Nu staat er één zin uitleg, daarna drie stappen naast elkaar (GBI maakt de afspraken, gemeenten en leveranciers bouwen, MijnInkomen is zo'n oplossing) en de vier ontwerpen van GBI als labels. Het ontwerp voor ALO heeft een label "basis van MijnInkomen". De link naar de ontologie is weg van de openbare website: die pagina is technisch en voor de meeste bezoekers niet nuttig. De links staan wel op niveau 2, bij GBI-standaarden. De stappen zijn een genummerde lijst, dus een schermlezer hoort de volgorde.
+
+Ook de ruimte boven blokken is iets kleiner gemaakt (2,5rem in plaats van 4rem): de klasse had al ruimte eronder, dus samen werd het te veel.
+
+**"Initiatief melden" in twee pagina's.** De bovenkant was druk en deels dubbel. De bovenkop "Initiatief melden" zei hetzelfde als de titel, dus die is weg. "Wat kun je melden?" was een eigen blok met twee kaarten; nu zijn het twee korte regels met een icoon in de inleiding. De al gemelde initiatieven staan op een eigen pagina (`/initiatief-melden/gemeld`). Net als bij Ontwikkelingen en Meer weten staat er nu een zijmenu, zodat je makkelijk wisselt. "Al gemelde initiatieven" staat bovenaan in het menu: eerst kijken, dan melden. Beide pagina's verwijzen ook naar elkaar in een licht vakje ("Kijk eerst of jouw idee er al is" en "Staat jouw idee er niet tussen? Meld je initiatief"). Op de pagina met al gemelde initiatieven staat een zoekveld: je zoekt op woorden, een gemeente of een organisatie, zonder op hoofdletters of accenten te letten. Je ziet meteen hoeveel initiatieven er gevonden zijn, en als er niets is, een link om je idee te melden. Er staan nu vier voorbeelden, zodat het zoeken iets laat zien.
+
+**Overal een witte achtergrond.** Op de pagina's met een zijmenu (Ontwikkelingen, Meer weten) was de achtergrond lichtgrijs-groen, terwijl Home en Contact wit waren. Dat kwam door een stijl die voor niveau 2 bedoeld was, maar ook op niveau 1 werkte. Daarna heb ik de lichte achtergrond ook op niveau 2 weggehaald: de hele site is nu wit. Kaarten en tabellen hebben een rand, dus ze staan nog steeds los van de pagina.
+
+**Eén zoekveld voor de hele site.** Op niveau 1 had het zoekveld een lang label en uitleg, op niveau 2 alleen "Zoeken". Nu is er één onderdeel (`components/Zoekveld`): het korte label "Zoeken" en een vergrootglas in het veld. Het wordt gebruikt bij Al gemelde initiatieven (niveau 1) en bij het Besluitenlogboek, de Actielijst, de Tijdlijn en de Backlog (niveau 2). Waar filters bij horen, staat de knop Filteren ernaast. "Heb je een vraag? Neem contact op" staat nu onder het formulier. Alle links op deze pagina's gebruiken het NLDS-linkcomponent.
+
+**De titel van de homepage is groter** ("Wat is MijnInkomen?"), omdat het de eerste indruk van de site is. Hij schaalt mee met het scherm en staat op een laptop op één regel; de tekstkolom is daarvoor iets breder gemaakt. Andere pagina's houden de gewone grootte.
+
+**De tekst onder de titel is duidelijker.** Er stond niet wat MijnInkomen ís, en "gemeenten maken en verbeteren het samen" was vaag. Nu: MijnInkomen is de online dienst van gemeenten voor hulp bij een laag inkomen. Inwoners vragen er hulp aan en volgen hun aanvraag, consulenten handelen de aanvraag sneller af, en gemeenten bouwen MijnInkomen samen, zodat het steeds beter wordt. De omschrijving komt uit het Jaarplan 2027, in B1-taal.
+
+**Hoe werken we samen? compacter.** Het blok "Wat betekenen de rollen?" onder de kaart is weg. De rollen in de legenda en in de tabel hebben nu een stippellijn: klik erop en je ziet wat de rol betekent (net als de woordenlijst op niveau 2, maar zonder link naar die lijst). Onder de legenda staat: "Klik op een rol voor de uitleg. Alle gemeenten in deze rollen zijn lid van de community." De kaart en de tabel staan iets verder uit elkaar.
+
+**Het organisatieschema als organogram.** De inhoud is niet veranderd, maar de lijst was nog niet overzichtelijk genoeg. Nu is het een organogram: de stuurgroep (donkergroen) en de community (gestippelde rand, want die beslist niet mee) bovenaan, het programmateam in het midden, en de drie teams naast elkaar eronder. Doorgetrokken pijlen zijn besluiten en opdrachten (omlaag), stippellijnen zijn input en advies (omhoog); elke lijn heeft een klein label. Onder het organogram staat wat de lijnen betekenen, en de uitgebreide tekst per laag staat in een uitklapper "Wat doet elke laag?".
+
+**Organogram: uitvoering en mensen duidelijker.** De drie teams staan nu samen in één vak "Uitvoering" met een icoon van een takenlijst. Van het programmateam gaat één pijl omlaag naar dat vak, en één stippellijn omhoog (input). Zo zijn er geen dubbele lijnen meer bij "Ontwerp en realisatie". De stuurgroep, het programmateam en de community hebben een icoon met mensen, zodat je ziet dat dat groepen mensen zijn. De uitklapper "Wat doet elke laag?" is een rustige lijst geworden: per laag de naam, wat de laag doet en één uitleg, zonder kaarten. De inhoud is niet veranderd.
 
 ## Hoe ik werk
 
@@ -210,5 +238,5 @@ De volgende stappen zijn:
 | 12 Jaarplan  | Jaarplan MijnInkomen 2027, kaart met provincies, opgesplitste pagina's | Jaarplan (versie 1.0, 10 december 2026), prototype                                  |
 | Ontwerpkeuzes | Waarom ik de belangrijkste keuzes maakte                   | onderzoek/design-decisions.md                                                                  |
 | WCAG- en NLDS-evaluatie | Alle pagina's gecontroleerd op toegankelijkheid, NLDS en logica | onderzoek/wcag-nlds-evaluatie.md |
-| Advies       | Prototype vergeleken met Alkemio                            | Adviesrapport (PDF, versie 1)                                                                  |
+| Advies       | Prototype vergeleken met Alkemio                            | Adviesrapport (PDF, versie 1.0, 21 december 2026), door de opdrachtgever gebruikt in een mail aan Selmar                                                                |
 | Alle fases   | Wat ik deed en wat AI deed                                  | AI-verantwoording.md                                                                           |

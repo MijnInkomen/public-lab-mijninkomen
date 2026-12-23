@@ -124,19 +124,62 @@ html[data-contrast='hoog'] a {
 }
 
 /*
- * Donkere weergave (voorbeeld in het prototype).
- * Het hele scherm wordt omgekeerd: licht wordt donker, en de kleuren draaien terug naar hun eigen tint
- * (groen blijft groen). Foto's, logo's en de bij draaien we nog een keer om, zodat ze er gewoon uitzien.
- * Contrast blijft daardoor ongeveer gelijk. Bij de echte bouw maak je hiervoor beter aparte donkere tokens.
+ * Donkere weergave (17 december, feedback Isabella: de eerste versie was "heel dark" en niet toegankelijk).
+ * Eerst draaiden we het hele scherm om (filter: invert). Dat gaf pikzwart met felwit, en het contrast
+ * van gekleurde tekst klopte niet meer. Nu heeft donker eigen kleuren, net als licht:
+ * - geen zwart maar een zacht donker groengrijs (#1a211e), en geen wit maar gebroken wit (#e4ebe7);
+ * - groen wordt een lichter groen, zodat links en knoppen goed leesbaar blijven.
+ * We draaien de licht-donker-reeks van de merk-tokens om. Daardoor werkt alles wat de tokens
+ * gebruikt meteen mee: lichte vlakken worden donkere vlakken, donkergroene balken worden lichtgroen
+ * met donkere tekst. Alle contrasten zijn nagerekend (WCAG 1.4.3 en 1.4.11):
+ *   tekst 13,5:1 · minder belangrijke tekst 8,6:1 · links 8,9:1 · koppen 11,3:1
+ *   tekst op een knop 8,9:1 · rand van een invoerveld 4,7:1 · foutmelding 7,8:1
  */
 html[data-thema='donker'] {
-  background-color: #fff;
-  filter: invert(1) hue-rotate(180deg);
+  color-scheme: dark;
+  --mijninkomen-color-wit: #1a211e;               /* pagina-achtergrond (en tekst op lichtgroen) */
+  --mijninkomen-color-app-achtergrond: #161c19;
+  --mijninkomen-color-grijs-donker: #e4ebe7;      /* lopende tekst – 13,5:1 */
+  --mijninkomen-color-grijs: #b2bfb8;             /* minder belangrijke tekst – 8,6:1 */
+  --mijninkomen-color-grijs-lijn: #3c4843;        /* randen van kaarten (versiering) */
+  --mijninkomen-color-grijs-vlak: #26302b;
+  --mijninkomen-color-groen: #7fcfab;             /* links en knoppen – 8,9:1 */
+  --mijninkomen-color-groen-donker: #a9e2c8;      /* koppen en hover – 11,3:1 */
+  --mijninkomen-color-groen-licht: #1f3a2f;       /* vlakjes met groene tekst – 6,7:1 */
+  --mijninkomen-color-groen-zeer-licht: #1c2b24;
+  --mijninkomen-color-geel-licht: #3b3220;
+  --mijninkomen-color-geel-donker: #e3c06a;
+  --mijninkomen-color-blauw-licht: #1e2b3b;
+  --mijninkomen-color-rood-licht: #3a2327;
+  --mijninkomen-color-blauw: #a8c8f0;              /* blauwe statustekst op donkerblauw – 8:1 */
+  --mijninkomen-color-rood: #f29aa3;              /* foutmelding – 7,8:1 */
+  --mijninkomen-form-border-color: #7f8c86;       /* rand van een veld – 4,7:1 */
+  --mijninkomen-form-placeholder-color: #a3afa9;
+  --mijninkomen-schaduw-zacht: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 12px rgb(0 0 0 / 25%);
+  /* Tekst op een groene knop: donker in plaats van wit (8,9:1) */
+  --nl-button-primary-color: #10231a;
+  --nl-button-primary-hover-color: #10231a;
+  --nl-button-primary-active-color: #10231a;
+  /* De skiplink is geel; de tekst daarop blijft donker (8,7:1) */
+  --nl-skip-link-color: #1a211e;
 }
 
-html[data-thema='donker'] img,
-html[data-thema='donker'] video,
-html[data-thema='donker'] picture,
-html[data-thema='donker'] .mijninkomen-foto {
-  filter: invert(1) hue-rotate(180deg);
+/* Het logo is donkergroen; in donker maken we het lichtgroen, zodat het zichtbaar blijft */
+html[data-thema='donker'] .mijninkomen-logo {
+  filter: invert(1) hue-rotate(180deg) brightness(1.05);
+}
+
+/* Het organogram heeft vaste kleuren; in donker staat het op een licht vlak (blijft goed leesbaar) */
+html[data-thema='donker'] .mi-org__beeldvak {
+  background-color: #f2f7f4;
+  border-radius: var(--mijninkomen-radius-groot);
+  padding: var(--mijninkomen-space-s);
+}
+
+/* Het grote welkomstvak op Home: in donker geen fel lichtgroen vlak, maar donkergroen met lichte tekst */
+html[data-thema='donker'] .mijninkomen-held {
+  --mijninkomen-color-wit: #e4ebe7; /* binnen dit vak is "wit" weer de lichte tekstkleur – 10,4:1 */
+  background-color: #1f3a2f;
+  background-image: linear-gradient(135deg, #24473a 0%, #1c2b24 100%);
+  border: 1px solid #2f5244;
 }

@@ -14,7 +14,7 @@ De heuristieken zeggen alleen weinig over toegankelijkheid en niets over welke c
 Het onderzoek gaat over beide niveaus van de MijnInkomen-website:
 
 - **Niveau 1** is het openbare, informatieve deel. Bezoekers zijn medewerkers van gemeenten, zoals beleidsadviseurs en managers. Zij willen weten wat MijnInkomen is, wat het al kan en hoe ze kunnen meedoen. Ze moeten die informatie snel kunnen vinden en begrijpen, ook als ze een beperking hebben.
-- **Niveau 2** is de samenwerkomgeving achter de inlog. Gebruikers zijn communityleden, zoals product owners, informatieanalisten en leden van de stuurgroep. Zij gebruiken het platform steeds opnieuw om te werken: ze bekijken de agenda, zoeken besluiten op, werken hun acties bij en dienen initiatieven in.
+- **Niveau 2** is de communityomgeving achter de inlog. Gebruikers zijn communityleden, zoals product owners, informatieanalisten en leden van de stuurgroep. Zij gebruiken het platform steeds opnieuw om te werken: ze bekijken de agenda, zoeken besluiten op, werken hun acties bij en dienen initiatieven in.
 
 **Waarom ik het onderzoek heb uitgebreid naar niveau 2.** Ik begon met niveau 1. Aan het eind van het project ligt de focus meer op niveau 2: daar zit de meeste feedback van de opdrachtgever, en daar ontstaan de meeste nieuwe onderdelen. Beide niveaus zijn belangrijk, en ze moeten op elkaar aansluiten. Daarom pas ik dezelfde aanpak toe op allebei.
 

@@ -22,6 +22,9 @@ export const watMelden = {
     { titel: 'Een idee', tekst: 'Iets wat beter of handiger kan.' },
     { titel: 'Een uitgewerkt idee', tekst: 'Een ontwerp, of iets wat jullie al hebben gebouwd.' },
   ],
+  // December: de twee pagina's (melden en al gemeld) verwijzen naar elkaar
+  naarGemeld: 'Kijk eerst of jouw idee er al is.',
+  naarGemeldLink: 'Bekijk de al gemelde initiatieven',
   vraag: 'Heb je een vraag?',
   vraagLink: 'Neem contact op',
   onder: 'Het gaat altijd om inkomensondersteuning. We kijken bij elk idee naar wat het oplevert voor de inwoner en de consulent. Ook een klein idee kan veel waard zijn.',
@@ -68,8 +71,22 @@ export const initiatiefDaarna = {
 // Survey december (Paul; must have volgens Vincent, 15 december): de initiatieven die al gemeld zijn,
 // zodat niemand hetzelfde twee keer meldt. We hebben nog geen echte initiatieven van buiten MijnInkomen,
 // dus dit is VOORBEELDDATA met alle velden van het formulier ingevuld (geen e-mailadressen op de openbare site).
+// December (feedback Isabella): een zijmenu, zodat je makkelijk wisselt tussen kijken en melden.
+// "Al gemeld" staat bovenaan: eerst kijken of je idee er al is.
+export const initiatiefMenu = {
+  titel: 'Initiatieven',
+  items: [
+    { label: 'Al gemelde initiatieven', href: '/initiatief-melden/gemeld' },
+    { label: 'Initiatief melden', href: '/initiatief-melden' },
+  ],
+};
+
 export const alGemeld = {
   titel: 'Al gemelde initiatieven',
+  // December (feedback Isabella): zoeken in plaats van scrollen, met hetzelfde zoekveld als op niveau 2
+  geenResultaat: 'Geen initiatieven gevonden. Probeer een ander woord, of meld je idee.',
+  naarMelden: 'Staat jouw idee er niet tussen?',
+  naarMeldenLink: 'Meld je initiatief',
   tekst: 'Kijk eerst of jouw idee er al tussen staat. Dan kun je contact opnemen en samen verder.',
   voorbeeld: 'Voorbeelddata: dit zijn geen echte initiatieven.',
   lijst: [
@@ -92,6 +109,26 @@ export const alGemeld = {
       link: '',
       status: 'Gemeld',
       gemeld: '2026-12-02',
+    },
+    {
+      naam: 'Voorbeeldinitiatief 3: uitleg in eenvoudige taal',
+      organisatie: 'Gemeente Voorbeelddorp',
+      contact: 'M. Jansen',
+      fase: 'Het werkt al',
+      omschrijving: 'Korte filmpjes en teksten op taalniveau B1 die uitleggen wat bijzondere bijstand is en hoe je het aanvraagt.',
+      link: '',
+      status: 'Opgepakt',
+      gemeld: '2026-10-07',
+    },
+    {
+      naam: 'Voorbeeldinitiatief 4: samen aanvragen met een hulpverlener',
+      organisatie: 'Voorbeeld Schuldhulp',
+      contact: 'S. Öztürk',
+      fase: 'We zijn ermee bezig',
+      omschrijving: 'Een inwoner kan een hulpverlener toegang geven om samen een aanvraag in te vullen, bijvoorbeeld bij schulden.',
+      link: '',
+      status: 'In beoordeling',
+      gemeld: '2026-11-25',
     },
   ],
 };

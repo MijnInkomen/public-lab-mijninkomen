@@ -1907,9 +1907,48 @@
   margin: 0 var(--mijninkomen-space-m) var(--mijninkomen-space-m);
 }
 
-/* Toetreding: zeven stappen, vier per rij */
+/* Toetreding: zeven stappen onder elkaar (december, feedback Isabella: in een rij paste het niet,
+   stap 6 viel van het scherm en stap 7 stond los eronder). Nummer links, tekst rechts, met een lijn ertussen,
+   net als het organisatieschema. */
 .mijninkomen-stappen--lijst {
-  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  grid-template-columns: 1fr;
+  gap: 0;
+  max-inline-size: 44rem;
+}
+.mijninkomen-stappen--lijst .mijninkomen-stappen__stap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: var(--mijninkomen-space-m);
+  padding-block-end: var(--mijninkomen-space-m);
+}
+.mijninkomen-stappen--lijst .mijninkomen-stappen__stap::before {
+  grid-row: 1 / span 2;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  font-size: 1rem;
+  position: relative;
+  z-index: 1;
+}
+/* De lijn tussen de nummers (versiering) */
+.mijninkomen-stappen--lijst .mijninkomen-stappen__stap::after {
+  content: '';
+  position: absolute;
+  inset-block: 2.25rem 0;
+  inset-inline-start: calc(1.125rem - 1px);
+  width: 2px;
+  background: var(--mijninkomen-color-groen-licht);
+}
+.mijninkomen-stappen--lijst .mijninkomen-stappen__stap:last-child::after {
+  display: none;
+}
+.mijninkomen-stappen--lijst .mijninkomen-stappen__stap > * {
+  grid-column: 2;
+  margin: 0;
+}
+.mijninkomen-stappen--lijst .mijninkomen-stappen__stap .nl-heading {
+  margin-block-start: 0.35rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2727,9 +2766,8 @@
    Kleuren blijven de groene huisstijl; contrast blijft boven 4,5:1 (WCAG 1.4.3).
    Alleen voor niveau 2: alles staat onder .mijninkomen-zijmenu-app__inhoud.
    ══════════════════════════════════════════════════════════════════════════ */
-.mijninkomen-zijmenu-app {
-  background-color: var(--mijninkomen-color-app-achtergrond);
-}
+/* December (feedback Isabella): overal een witte achtergrond, op niveau 1 én 2. De lichtgrijze achtergrond
+   achter de inhoud is weg; de kaarten en tabellen hebben een rand, zodat ze nog steeds los van de pagina staan. */
 
 .mijninkomen-zijmenu-app__inhoud {
   padding-top: var(--mijninkomen-space-xl);
@@ -2773,7 +2811,7 @@
 .mijninkomen-zijmenu-app__inhoud .mijninkomen-tabel th,
 .mijninkomen-zijmenu-app__inhoud .mijninkomen-tabel td {
   padding: 0.85rem var(--mijninkomen-space-m);
-  border-bottom-color: #e8ece8;
+  border-bottom-color: var(--mijninkomen-border-color);
 }
 
 .mijninkomen-zijmenu-app__inhoud .mijninkomen-tabel thead th {
@@ -2796,6 +2834,18 @@
 /* Secties: wat meer lucht ertussen */
 .mijninkomen-zijmenu-app__inhoud .mijninkomen-c-sectie {
   margin-bottom: calc(var(--mijninkomen-space-xl) * 1.25);
+}
+
+/* December (check spacing niveau 2): een nieuw blok staat altijd los van wat erboven staat,
+   ook als het element erboven zelf geen ruimte eronder heeft (bijv. de stappen bij Zo beoordelen we) */
+.mijninkomen-zijmenu-app__inhoud * + .mijninkomen-c-sectie {
+  margin-top: var(--mijninkomen-space-xl);
+}
+/* Na een blok met ruimte eronder geen dubbele ruimte: marges vallen samen, dus dit blijft 2,5rem à 3rem */
+
+/* Initiatieven: het aantal en de knop "Initiatief melden" niet tegen de filters aan */
+.mijninkomen-zijmenu-app__inhoud .mijninkomen-filters + .mijninkomen-toevoegen__rij {
+  margin-top: var(--mijninkomen-space-m);
 }
 
 /* Backlog-bord: witte kolommen, de kaartjes erin licht */
@@ -4290,4 +4340,123 @@
 .mijninkomen-gemeente__mensen a[href^="mailto:"] {
   display: block;
   overflow-wrap: anywhere;
+}
+
+/* Tijdlijn, "Op hoofdlijnen" compact (december, feedback Isabella: de tijdlijn is al veel) */
+.mijninkomen-hoofdlijnen__regel {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: var(--mijninkomen-space-xs) var(--mijninkomen-space-s);
+  align-items: baseline;
+  margin-top: var(--mijninkomen-space-s);
+}
+@media (max-width: 40rem) {
+  .mijninkomen-hoofdlijnen__regel {
+    grid-template-columns: 1fr;
+  }
+}
+.mijninkomen-hoofdlijnen__regel .mijninkomen-hoofdlijnen__sub {
+  margin: 0;
+  min-inline-size: 8.5rem;
+}
+.mijninkomen-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mijninkomen-label {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--mijninkomen-color-grijs-lijn);
+  border-radius: 999px;
+  background: var(--mijninkomen-color-wit);
+  color: var(--mijninkomen-document-color);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+.mijninkomen-label svg {
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--mijninkomen-color-groen);
+}
+.mijninkomen-label--knop {
+  min-block-size: 36px;
+  cursor: pointer;
+}
+.mijninkomen-label--knop:hover {
+  border-color: var(--mijninkomen-color-groen);
+}
+.mijninkomen-label--knop[aria-pressed='true'] {
+  border-color: var(--mijninkomen-color-groen);
+  background: var(--mijninkomen-color-groen-licht);
+  font-weight: 600;
+}
+.mijninkomen-label__aantal {
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--mijninkomen-color-groen-zeer-licht);
+  color: var(--mijninkomen-text-subtle-color);
+  font-size: 0.8125rem;
+}
+/* Korte uitleg onder de naam van een ontwikkellijn */
+.mijninkomen-rm2__lijnuitleg {
+  display: block;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  color: var(--mijninkomen-text-subtle-color);
+}
+
+/* Gekozen thema in de werkbalk (december) */
+.mijninkomen-thema-keuze {
+  display: grid;
+  gap: 0.15rem;
+  justify-items: start;
+  margin: var(--mijninkomen-space-s) 0 0;
+  padding: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  border-inline-start: 4px solid var(--mijninkomen-color-groen);
+  border-radius: var(--mijninkomen-border-radius);
+  background: var(--mijninkomen-color-groen-zeer-licht);
+}
+.mijninkomen-thema-keuze__titel {
+  margin: 0;
+  font-weight: 700;
+  color: var(--mijninkomen-heading-color);
+}
+.mijninkomen-thema-keuze__tekst {
+  margin: 0 0 var(--mijninkomen-space-xs);
+  color: var(--mijninkomen-text-subtle-color);
+}
+
+/* Download-blok (voorwaarden, december) */
+.mijninkomen-download {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-m);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--mijninkomen-space-m) var(--mijninkomen-space-l);
+  border: 1px solid var(--mijninkomen-color-grijs-lijn);
+  border-radius: 12px;
+}
+.mijninkomen-download > div {
+  flex: 1 1 24rem;
+}
+.mijninkomen-download .nl-paragraph {
+  margin: 0.25rem 0 0;
+  color: var(--mijninkomen-text-subtle-color);
+}
+
+/* Verschil tussen Vragen en ideeën en Initiatieven (december) */
+.mijninkomen-verschil {
+  max-inline-size: 48rem;
+  margin: 0 0 var(--mijninkomen-space-m);
+  padding: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  border-inline-start: 4px solid var(--mijninkomen-color-groen);
+  border-radius: var(--mijninkomen-border-radius);
+  background: var(--mijninkomen-color-groen-zeer-licht);
 }

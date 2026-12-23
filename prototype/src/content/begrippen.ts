@@ -18,6 +18,9 @@ export const begrippen: Begrip[] = [
   { woord: 'Initiatief', vormen: ['initiatieven', 'initiatief'], uitleg: 'Een idee of project van een gemeente of organisatie dat kan helpen bij inkomensondersteuning.' },
   { woord: 'Jira', vormen: ['jira'], uitleg: 'Een programma waarin het bouwteam de planning en de taken bijhoudt.' },
   { woord: 'Leverancier', vormen: ['leveranciers', 'leverancier'], uitleg: 'Het bedrijf dat een deel van MijnInkomen bouwt.' },
+  // December (survey, Gert: "waarom MijnInkomen 0.7 en 1.0?"). Bron: Roadmap-Excel ("0.7 / 70% ALO") en Jaarplan 2027
+  { woord: 'MijnInkomen 0.7', vormen: ['mijninkomen 0.7'], uitleg: 'De huidige versie van de bijstandsaanvraag (ALO). Die is voor ongeveer 70% af. De epics in deze lijn maken hem af.' },
+  { woord: 'MijnInkomen 1.0', vormen: ['mijninkomen 1.0'], uitleg: 'De volledige versie van MijnInkomen, met grotere verbeteringen, zoals een eenvoudigere aanvraag en een besluit dat direct definitief is.' },
   { woord: 'Ontwikkellijn', vormen: ['ontwikkellijnen', 'ontwikkellijn'], uitleg: 'Een groep epics die bij elkaar horen, bijvoorbeeld alles over één regeling.' },
   { woord: 'Product owner', vormen: ['product owners', 'product owner', 'po-overleg'], uitleg: 'Iemand die bepaalt wat er gebouwd wordt, en in welke volgorde. In het PO-overleg stemmen de product owners dat af.' },
   { woord: 'Regeling', vormen: ['regelingen', 'regeling'], uitleg: 'Een vorm van inkomensondersteuning van de gemeente, zoals bijzondere bijstand.' },

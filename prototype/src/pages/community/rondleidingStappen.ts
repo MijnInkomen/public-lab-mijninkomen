@@ -19,7 +19,7 @@ export type RondleidingStap = { href: string; titel: string; tekst: string; doel
 export const stappen: RondleidingStap[] = [
   { href: '/community', titel: 'Welkom op Home', tekst: 'Bovenaan zie je hoeveel acties je open hebt en wanneer je volgende overleg is. Klik op een blokje om ernaartoe te gaan.', doel: '.mijninkomen-held' },
   { href: '/community', titel: 'Jouw planning', tekst: 'Alles wat jij moet doen of bijwonen, op datum. Wat te laat is, staat bovenaan in rood.', doel: '#c-planning' },
-  { href: '/community', titel: 'Het menu', tekst: 'Hier vind je alle onderdelen van de samenwerkomgeving. Met "Menu inklappen" maak je meer ruimte.', doel: '.mijninkomen-zijmenu-app__zijkant' },
+  { href: '/community', titel: 'Het menu', tekst: 'Hier vind je alle onderdelen van de communityomgeving. Met "Menu inklappen" maak je meer ruimte.', doel: '.mijninkomen-zijmenu-app__zijkant' },
   { href: '/community/vergaderingen', titel: "Agenda's", tekst: 'De vaste overleggen. Klik op een overleg voor de agenda, het verslag, de besluiten en de acties. Wil je iets bespreken? Draag een agendapunt aan.', doel: '.mijninkomen-agenda__balk' },
   { href: '/community/vergaderingen/actielijst', titel: 'Actielijst', tekst: 'Wie wat doet na de overleggen, en wanneer het klaar moet zijn. Zoeken, filteren en een actie toevoegen doe je in deze balk. Je eigen acties werk je bij met het potlood.', doel: '.mijninkomen-werkbalk' },
   { href: '/community/vergaderingen/besluitenlogboek', titel: 'Besluitenlogboek', tekst: 'Alle besluiten uit de overleggen op één plek. Zoek op een woord, of filter op gemeente of datum.', doel: '.mijninkomen-werkbalk' },

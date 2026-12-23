@@ -71,14 +71,14 @@ export const categorieen: { titel: string; voorwaarden: Voorwaarde[] }[] = [
     voorwaarden: [
       { voorwaarde: 'Voldoen aan de AVG en de BIO bij het delen van gegevens', geldtVoor: 'Alle deelnemers', bron: 'Interview Gert, roadmap (BIO/ENSIA)' },
       { voorwaarde: 'Afspraken over welke informatie wel en niet gedeeld mag worden', geldtVoor: 'Alle deelnemers', bron: 'Interview Gert' },
-      { voorwaarde: 'Inloggen op het besloten samenwerkplatform met tweestapsverificatie', geldtVoor: 'Gebruikende gemeente, stuurgroep', bron: 'Interview Carl' },
+      { voorwaarde: 'Inloggen op de besloten communityomgeving met tweestapsverificatie', geldtVoor: 'Gebruikende gemeente, stuurgroep', bron: 'Interview Carl' },
     ],
   },
   {
     titel: 'Samenwerkingsafspraken',
     voorwaarden: [
       { voorwaarde: 'Belangrijke wijzigingen worden vooraf aangekondigd, ongeveer drie weken (afhankelijk van de impact)', geldtVoor: 'Programmateam naar de deelnemers', bron: 'Interview Carl' },
-      { voorwaarde: 'Kennis, documentatie en ervaringen deel je via het samenwerkplatform', geldtVoor: 'Gebruikende gemeente, stuurgroep', bron: 'Sprintplanning' },
+      { voorwaarde: 'Kennis, documentatie en ervaringen deel je via de communityomgeving', geldtVoor: 'Gebruikende gemeente, stuurgroep', bron: 'Sprintplanning' },
       { voorwaarde: 'Opzegtermijn en voorwaarden om te stoppen', geldtVoor: 'Vult José nog aan', bron: '—', teBevestigen: true },
     ],
   },

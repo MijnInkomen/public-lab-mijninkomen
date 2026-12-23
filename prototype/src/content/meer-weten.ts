@@ -6,7 +6,7 @@
  *
  * Gedetailleerde afspraken en vertrouwelijke informatie horen in de besloten
  * communityomgeving (niveau 2), niet hier.
- * LET OP: rollen, werkgroepen, termijnen en tijden zijn VOORBEELDEN.
+ * LET OP: termijnen en tijden zijn VOORBEELDEN. Het organisatieschema is een interpretatie op basis van het Jaarplan 2027.
  */
 
 export const meerWetenMenu = {
@@ -41,6 +41,7 @@ export const samenwerken = {
     { rol: 'Meefinancierende stad', uitleg: 'Betaalt mee aan de ontwikkeling en zit in de stuurgroep. Dat zijn Den Haag, Utrecht en Amsterdam. Beslist mee over wat er gebouwd wordt, het geld en de planning.' },
     { rol: 'Gebruikende gemeente', uitleg: 'Gebruikt MijnInkomen en betaalt mee, maar zit niet zelf in de stuurgroep.' },
     { rol: 'Kandidaat-lid', uitleg: 'Wil MijnInkomen gaan gebruiken en draagt er al aan bij, bijvoorbeeld met een pilot.' },
+    { rol: 'In aantocht', uitleg: 'Oriënteert zich op deelname en is nog geen lid.' },
   ],
   rollenCommunity: 'Alle gemeenten in deze rollen zijn lid van de community.',
   inAantocht: 'Ook Enschede en Lelystad oriënteren zich op deelname.',
@@ -48,19 +49,27 @@ export const samenwerken = {
   organisatieTitel: 'Zo is het georganiseerd',
   organisatieTekst: 'Wie beslist er, wie voert het uit, en wat spreken de gemeenten met elkaar af?',
   schemaTitel: 'Van stuurgroep tot community',
+  // December: volgens het document "Governance MijnInkomen" (concept 0.9, 2 april 2026, Selmar van Egmond),
+  // aangewezen door Vincent. Amsterdam zit sinds augustus 2026 in de stuurgroep (Jaarplan 2027).
   organisatie: [
-    { naam: 'Stuurgroep', icoon: 'tandwiel', tekst: 'Neemt de besluiten. Hierin zitten Den Haag, Utrecht en Amsterdam (de G3). Later kan er één vertegenwoordiger van de kleinere gemeenten bij komen.' },
-    { naam: 'Programmateam', icoon: 'grafiek', tekst: 'Voert de besluiten uit en houdt het overzicht. Het eerste aanspreekpunt.' },
-    { naam: 'Werkgroepen', icoon: 'lamp', tekst: 'Werken een onderwerp uit, bijvoorbeeld een nieuwe regeling.' },
-    { naam: 'Community', icoon: 'mensen', tekst: 'Alle gemeenten en organisaties die meedoen. Ze denken mee en delen kennis.' },
-  ] as const,
+    { naam: 'Stuurgroep', functie: 'Beslist', icoon: 'tandwiel', tekst: 'Neemt de besluiten. Stelt de roadmap vast en zorgt voor geld, mensen en middelen. Hierin zitten de business owners en informatiemanagers van Den Haag, Utrecht en Amsterdam, en het programmateam.' },
+    { naam: 'Programmateam', functie: 'Regie', icoon: 'grafiek', tekst: 'De regie: zorgt dat de roadmap klopt en dat alles samenhangt. Bestaat uit de programmamanager, de product owner, de implementatiemanager en de domeinarchitect.' },
+    { naam: 'Teams', functie: 'Voert uit', icoon: 'lamp', tekst: 'Doen het werk, elk met een eigen taak:', teams: [
+      { naam: 'Analyse', tekst: 'wat er nodig is, en waarom' },
+      { naam: 'Ontwerp en realisatie', tekst: 'hoe het gebouwd wordt' },
+      { naam: 'Implementatie', tekst: 'het in gebruik nemen bij gemeenten' },
+    ] },
+    { naam: 'Community', functie: 'Geeft input', icoon: 'mensen', tekst: 'Gemeenten, leveranciers en landelijke partijen. Geven input op de roadmap, maar beslissen niet mee: ze hebben invloed via het programmateam en de stuurgroep.' },
+  ],
+  schemaRichting: 'Besluiten gaan van boven naar beneden. Input gaat van onder naar boven: van het team naar het programmateam, en zo nodig naar de stuurgroep.',
+  schemaBron: 'Bron: Governance MijnInkomen (concept 0.9, april 2026) en het Jaarplan MijnInkomen 2027.',
   // Survey december (Selmar, Carl, Hans, Gert): waar MijnInkomen op bouwt, in gewone taal
   bouwtTitel: 'Waar MijnInkomen op bouwt',
-  bouwtTekst: 'MijnInkomen staat niet op zichzelf. Het bouwt op de ontwerpen van GBI en op landelijke afspraken, en werkt samen met de systemen die gemeenten al hebben.',
+  bouwtTekst: 'MijnInkomen staat niet op zichzelf. Het bouwt op de ontwerpen van GBI en op landelijke afspraken. En het werkt samen met de systemen die gemeenten al hebben.',
   bouwtVerderTitel: 'En verder',
   bouwt: [
     { titel: 'Common Ground en open source', tekst: 'Gemeenten delen de software met elkaar. Gegevens blijven bij de bron en worden niet steeds gekopieerd.' },
-    { titel: 'Aansluiten op wat er al is', tekst: 'MijnInkomen werkt samen met de systemen voor inkomen van de gemeente, zoals CiVision of Socrates, en met zaaksystemen zoals GZAC en Open Zaak.' },
+    { titel: 'Aansluiten op wat er al is', tekst: 'MijnInkomen werkt samen met de systemen voor inkomen van de gemeente, zoals CiVision of Socrates. Ook werkt het samen met zaaksystemen, zoals GZAC en Open Zaak.' },
     { titel: 'Eén beeld van de inwoner', tekst: 'MijnInkomen hoort bij het sociaal domein. Via het integraal klantbeeld zien consulenten alles wat ze nodig hebben op één plek.' },
   ],
   bouwtLink: { label: 'Meer over Common Ground', href: 'https://commonground.nl' },
@@ -68,13 +77,21 @@ export const samenwerken = {
   // Bron: zijn mail en "Gemeentelijke domeinarchitectuur Inkomen (GDAI)".
   gbi: {
     titel: 'Wat is GBI?',
-    tekst: [
-      'GBI (Gemeentelijke Basisprocessen Inkomen) is een samenwerking van gemeenten, met het motto "Samen beter". Samen verbeteren ze de dienstverlening rond inkomen.',
-      'GBI bestaat al ongeveer tien jaar. Al zeven jaar maakt GBI vaste afspraken over de woorden en gegevens rond inkomen (de ontologie), en bouwbare ontwerpen. Die zijn er voor:',
+    // December (keuze Isabella): minder lap tekst. Eén zin uitleg, dan drie stappen en de ontwerpen als labels.
+    intro: 'GBI (Gemeentelijke Basisprocessen Inkomen) is een samenwerking van gemeenten, met het motto "Samen beter". Al ongeveer tien jaar verbeteren ze samen de dienstverlening rond inkomen.',
+    stappen: [
+      { titel: 'GBI maakt de afspraken', tekst: 'Vaste woorden en gegevens rond inkomen (de ontologie) en bouwbare ontwerpen, gebaseerd op de Participatiewet.' },
+      { titel: 'Gemeenten en leveranciers bouwen', tekst: 'Zij maken de software, op basis van die ontwerpen.' },
+      { titel: 'MijnInkomen is zo\'n oplossing', tekst: 'Den Haag bouwde MijnInkomen op het ontwerp voor ALO.' },
     ],
-    ontwerpen: ['Aanvraag levensonderhoud (ALO)', 'Individuele inkomenstoeslag (IIT)', 'Bijzondere bijstand', 'Terugvorderen en invorderen'],
-    onder: 'Alles is gebaseerd op de Participatiewet. GBI maakt de ontwerpen; gemeenten en leveranciers bouwen de software. MijnInkomen is zo\'n oplossing: Den Haag bouwde MijnInkomen op het ontwerp voor ALO.',
-    link: { label: 'Bekijk de ontologie van Inkomen', href: 'https://vng-realisatie.github.io/Ontologie-Inkomen/' },
+    ontwerpenTitel: 'Ontwerpen van GBI',
+    ontwerpen: [
+      { naam: 'Aanvraag levensonderhoud (ALO)', basis: true },
+      { naam: 'Individuele inkomenstoeslag (IIT)' },
+      { naam: 'Bijzondere bijstand' },
+      { naam: 'Terugvorderen en invorderen' },
+    ],
+    basisLabel: 'basis van MijnInkomen',
   },
   // Survey december (Paul; Vincent: "gebruik het jaarplan"): wat gemeenten samen doen en wat ze zelf regelen.
   // Bron: Jaarplan MijnInkomen 2027, paragraaf 3.2 en 5.2 (G1-beheer en implementatie).

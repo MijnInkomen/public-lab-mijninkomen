@@ -12,6 +12,7 @@
  */
 import { kaartGemeenten, type KaartRol } from '../../content/gemeenten';
 import { provincies } from '../../content/provincies';
+import { Begrip } from '../Begrip/Begrip';
 import './KaartNederland.css';
 
 // Omrekenen van lengte- en breedtegraad naar een plek op de kaart (eenvoudige projectie)
@@ -47,7 +48,19 @@ export function Merkje({ rol, cx, cy, r = 7 }: { rol: KaartRol; cx: number; cy: 
   return <circle className={`${klasse}${vorm === 'open' ? ' mi-kaart--open' : ''}`} cx={cx} cy={cy} r={r} />;
 }
 
-export function KaartNederland({ titel }: { titel: string }) {
+/** Uitleg per rol: klik op een rol in de legenda of de tabel (december, feedback Isabella: ruimte-efficiënt) */
+type RolUitleg = Partial<Record<KaartRol, string>>;
+function Rol({ rol, uitleg }: { rol: KaartRol; uitleg?: RolUitleg }) {
+  const tekst = uitleg?.[rol];
+  if (!tekst) return <>{rol}</>;
+  return (
+    <Begrip begrip={{ woord: rol, vormen: [], uitleg: tekst }} zonderLijst>
+      {rol}
+    </Begrip>
+  );
+}
+
+export function KaartNederland({ titel, uitleg, onderLegenda }: { titel: string; uitleg?: RolUitleg; onderLegenda?: string }) {
   const beschrijving = `Kaart van Nederland met ${kaartGemeenten.length} gemeenten: ${kaartGemeenten
     .map((g) => `${g.naam} (${g.rol.toLowerCase()})`)
     .join(', ')}. De kaart toont de twaalf provincies. Dezelfde gegevens staan in de tabel.`;
@@ -85,10 +98,11 @@ export function KaartNederland({ titel }: { titel: string }) {
                 <svg viewBox="-9 -9 18 18" width="18" height="18" aria-hidden="true">
                   <Merkje rol={r} cx={0} cy={0} r={6} />
                 </svg>
-                {r}
+                <Rol rol={r} uitleg={uitleg} />
               </li>
             ))}
           </ul>
+          {onderLegenda && <p className="mi-kaart__onder">{onderLegenda}</p>}
         </figcaption>
       </figure>
 
@@ -112,7 +126,7 @@ export function KaartNederland({ titel }: { titel: string }) {
                     <svg viewBox="-9 -9 18 18" width="16" height="16" aria-hidden="true">
                       <Merkje rol={g.rol} cx={0} cy={0} r={6} />
                     </svg>
-                    {g.rol}
+                    <Rol rol={g.rol} uitleg={uitleg} />
                   </span>
                 </td>
                 <td>{g.wat}</td>

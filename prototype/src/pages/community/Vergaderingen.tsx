@@ -19,6 +19,7 @@
  * - "De actielijst moet echt gericht zijn op de community": de tekst bovenaan zegt dat het de
  *   acties van de hele MijnInkomen-community zijn, en je ziet bij elke actie uit welk overleg hij komt.
  */
+import { Zoekveld } from '../../components/Zoekveld/Zoekveld';
 import { Button } from '@nl-design-system-candidate/button-react/css';
 import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Badge } from '../../components/Badge/Badge';
@@ -391,9 +392,8 @@ function BesluitenLogboek() {
       {/* Werkbalk (review 9 december): zoeken, filters en toevoegen in één vak, zoals op de Tijdlijn en de Backlog */}
       <div className="mijninkomen-werkbalk">
       <div className="mijninkomen-werkbalk__boven">
-        <div className="mijninkomen-formulier__veld mijninkomen-werkbalk__zoek">
-          <label htmlFor="b-zoek" className="mijninkomen-formulier__label">Zoeken</label>
-          <input id="b-zoek" type="search" className="mijninkomen-formulier__invoer" value={zoek} onChange={(e) => setZoek(e.target.value)} />
+        <div className="mijninkomen-werkbalk__zoek">
+          <Zoekveld id="b-zoek" waarde={zoek} onWijzig={setZoek} gebied="Besluiten" />
         </div>
         {/* Knop met tekst én icoon: alleen een icoon is niet voor iedereen duidelijk */}
         <Button
@@ -623,9 +623,8 @@ function Actielijst() {
       {/* Werkbalk zoals bij het Besluitenlogboek: zoeken, status en "alleen mijn acties" op één lijn */}
       <div className="mijninkomen-werkbalk">
       <div className="mijninkomen-werkbalk__boven">
-        <div className="mijninkomen-formulier__veld mijninkomen-werkbalk__zoek">
-          <label htmlFor="a-zoek" className="mijninkomen-formulier__label">Zoeken</label>
-          <input id="a-zoek" type="search" className="mijninkomen-formulier__invoer" value={zoek} onChange={(e) => setZoek(e.target.value)} />
+        <div className="mijninkomen-werkbalk__zoek">
+          <Zoekveld id="a-zoek" waarde={zoek} onWijzig={setZoek} gebied="Acties" />
         </div>
         <div className="mijninkomen-formulier__veld">
           <label htmlFor="a-status" className="mijninkomen-formulier__label">Status</label>
