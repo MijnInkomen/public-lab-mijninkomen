@@ -1,6 +1,6 @@
 # GitHub Issues
 
-Binnen dit document staat verdere uitleg over de structuur van de issues. Momenteel haalt de Roadmap-API niet alle issues op, maar alleen specifieke issues binnen de issues die bestaan op de repo. Daarnaast, als je een verzoek doet naar een endpoint voor specifieke issues, worden de issues die je terug krijgt gebaseerd attributen binnen de issues. Welke dit zijn en hoe je issues moet opstellen staat hier.
+Binnen dit document staat verdere uitleg over de structuur van de issues. Momenteel haalt de Roadmap-API niet alle issues op, maar alleen specifieke issues binnen de issues die bestaan op de repo. Daarnaast, als je een verzoek doet naar een endpoint voor specifieke issues, worden de issues die je terug krijgt gebaseerd op attributen binnen, of labels op, de issues. Welke dit zijn en hoe je issues moet opstellen staat hier.
 
 ## Inleiding
 
@@ -89,17 +89,18 @@ Attributen worden, momenteel, alleen gebruikt om Epics.
 
 Het grootste verschil tussen labels en attributen ligt in de eigenschap en sterkte van de informatie. Een groot probleem met de informatie die nodig is voor de website, is dat niet alles kan door middel van labels. Informatie zoals welk tertiaal de epic plaats vindt of de status van een epic, kan makkelijk vermeld worden met een kleine groep, al voor besliste termen; T1 of Trechter. Maar niet alle informatie heeft die eigenschap. Als je beschikking wilt tot de eigenaar van een specifieke epic dan bestaat zo'n lijst niet. De naam kan in principe alles zijn aangezien het draait om de naam van een persoon, hierdoor kunnen labels niet gebruikt worden voor deze informatie. Daarnaast, het hebben van labels dient ook structuur binnen GitHub. Het liefst wil je labels bewaren voor belangrijke informatie die in één oogopslag te zien moet zijn, zoals de tertiaal, en vermijdt je labels voor informatie die handig is om te weten maar niet zo belangrijk, denk aan de id van de issue binnen Jira.
 
-Om die problemen tegen te gaan is ervoor gekozen om structuur te brengen in de body van de epics. Binnen dit systeem bevat de body van een epic niet gewoon de beschrijving van de epic, de body wordt binnen de Roadmap API gezien als een [toml-string](https://toml.io/en/). Het voordeel hiervan is dat meer informatie kan bestaan binnen de issues. Daarnaast wordt toml niet tegengehouden door de zwaktes die labels hebben. Ook is toml een simpele taal om te leren en gemaakt om makkelijk lees- en schrijfbaar te zijn voor mensen. Het enige nadeel is dat dit wel betekent dat epics hun bodies goed geformuleerd moeten worden, voordat de Roadmap API de juiste informatie kan opslaan in de database. Als de body niet goed geformuleerd is behandelt de Roadmap API het als een missende verplichte veld; de issue wordt genegeerd.
+Om die problemen tegen te gaan is ervoor gekozen om structuur te brengen in de body van de epics. Binnen dit systeem bevat de body van een epic niet gewoon de beschrijving van de epic, de body wordt binnen de Roadmap API gezien als een [toml-string](#toml). Het voordeel hiervan is dat meer informatie kan bestaan binnen de issues. Daarnaast wordt toml niet tegengehouden door de zwaktes die labels hebben. Ook is toml een simpele taal om te leren en gemaakt om makkelijk lees- en schrijfbaar te zijn voor mensen. Het enige nadeel is dat dit wel betekent dat epics hun bodies goed geformuleerd moeten worden, voordat de Roadmap API de juiste informatie kan opslaan in de database. Als de body niet goed geformuleerd is behandelt de Roadmap API het als een missende verplichte veld; de issue wordt genegeerd.
 
 Als een niet technische developer hoef je niet al te veel te letten op de types. De grootste waarde van informatie zal liggen bij de description, syntax en toml-example velden. De type is bedoelt zodat mensen die weten wat het betekent meer gemakkelijk kunnen zien wat de structuur is. Met dat gezegd te hebben, zit hier een kleine uitleg van de mogelijke waardes:
 
 string
 : Een stuk tekst tussen twee aanhalingstekens: `"voorbeeld tekst"`
+
 float
-: Een nummer met een komma getal: `10.30`
+: Een kommagetal: `10.30`
 
 int
-: Een nummer zonder een komma getal: `10`
+: Een nummer zonder komma: `10`
 
 bool
 : Een waar of onwaar waarde: `true` of `false`
@@ -111,7 +112,7 @@ x[]
 
 - Description
 
-    Alle Epics en Features horen vanuit Jira te komen. In dit veld hoort de issuecode van de issue binnen Jira te staan. Als de issue op een of andere manier niet uit Jira komt, en dus geen issuecode heeft, moet je zelf een code creëren. Deze is nodig voor het correct key'en van de elementen binnen docusaurus / react. Een goede strategie is om te beginnen met `MI-1` en zo stapsgewijs door gaan met elke nieuwe die je moet toevoegen. Hierdoor verminder je de kans op botsingen aangezien dat vermeden moet worden.
+    Alle Epics en Features horen vanuit Jira te komen. In dit veld hoort de issuecode van de issue binnen Jira te staan. Als de issue op een of andere manier niet uit Jira komt, en dus geen issuecode heeft, moet je zelf een code creëren. Deze is nodig voor het correct key'en van de elementen binnen docusaurus / react. Een goede strategie is om te beginnen met `MI-` en daarna het nummer van de issue eraan toe te voegen. Hierdoor verminder je de kans op botsingen aangezien dat vermeden moet worden.
 
 - Type
 
@@ -349,5 +350,26 @@ Aanvragen en dossiers: afgeronde dossiers archiveren
 
 ## Termen
 
-Fruits
-: apple
+Roadmap-API
+: De server die dient als "tussenpersoon" tussen de gebruiker die informatie uit GitHub wil, en GitHub's server
+
+Endpoint
+: Een adres op de server waar verzoeken naar toe kunnen gaan.
+
+GitHub
+: Het samenwerkingsplatform dat de developers gebruiken voor het schrijven en de versiebeheer van hun code
+
+Jira
+: Het samenwerkingsplatform dat momenteel al wordt gebruikt binnen de samenwerking en de bron van alle issues
+
+Repo
+: De folder, binnen GitHub, waar alle code van de developers is opgeslagen
+
+Issue
+: Een werkitem binnen Jira of GitHub; een Feature of Epic
+
+Sub-Issue
+: Een issue die onderdeel is van een grotere issue; meestal alleen een Feature
+
+TOML
+: Een taal voor het opslaan van informatie. Meer over de taal op [de officiële website](https://toml.io/en/) en meer over de regels in [hun documentatie](https://toml.io/en/v1.1.0)
