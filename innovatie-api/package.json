@@ -8,6 +8,11 @@
   },
   "scripts": {
     "start": "node src/index.ts",
-    "test": "node --test"
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.9",
+    "typescript": "5.9.3"
   }
 }
