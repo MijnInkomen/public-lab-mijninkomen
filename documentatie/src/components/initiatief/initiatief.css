@@ -1,0 +1,21 @@
+/* Het tekstvak voor de omschrijving krijgt dezelfde stijl als de andere velden (zie toegang.css). */
+.mijninkomen-initiatief {
+  --utrecht-textarea-background-color: #fff;
+  --utrecht-textarea-border-color: #8a948f;
+  --utrecht-textarea-border-radius: 8px;
+  --utrecht-textarea-border-width: 1px;
+  --utrecht-select-background-color: #fff;
+  --utrecht-select-border-color: #8a948f;
+  --utrecht-select-border-radius: 8px;
+  --utrecht-select-border-width: 1px;
+  --utrecht-textbox-background-color: #fff;
+  --utrecht-textbox-border-color: #8a948f;
+  --utrecht-textbox-border-radius: 8px;
+  --utrecht-textbox-border-width: 1px;
+
+  max-inline-size: 46rem;
+}
+
+.mijninkomen-initiatief .utrecht-textarea {
+  min-block-size: 8rem;
+}

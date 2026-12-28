@@ -1,0 +1,34 @@
+---
+title: Initiatief melden
+hide_title: true
+hide_table_of_contents: true
+sidebar_label: Initiatief melden
+pagination_label: Initiatief melden
+description: Meld als communitylid een nieuw initiatief
+slug: /initiatieven/melden
+---
+
+{/* <!-- @license CC0-1.0 --> */}
+
+import { InitiatiefFormulier } from '@site/src/components/initiatief/InitiatiefFormulier';
+import { communityVelden, community } from '@site/src/components/initiatief/content';
+import '@site/src/components/home/home.css';
+
+<head>
+  <meta name="robots" content="noindex" />
+</head>
+
+# Initiatief melden
+
+Hier meld je een nieuw idee. Het programmateam bekijkt het en je hoort wat ermee gebeurt. Een nieuw initiatief komt eerst op de [innovatie-backlog](/innovatie-backlog).
+
+<div className="mijninkomen-smal">
+  <InitiatiefFormulier
+    adres="/api/initiatieven/community"
+    velden={communityVelden}
+    knop={community.knop}
+    bevestiging={community.bevestiging}
+    idVoorvoegsel="community"
+    ingelogd
+  />
+</div>
