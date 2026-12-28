@@ -9,7 +9,10 @@ import type { AgendaItem, Soort } from './types';
  * De enige weergave van een agenda-item. De agenda en het formulier gebruiken allebei dit component,
  * zodat een aangemeld item er precies zo uitziet als een item dat al in de agenda staat.
  */
-export const AgendaItemWeergave = ({
+ 
+// ▎ "Dit component tekent één bijeenkomst op het scherm: het haalt de velden uit het JSON-item en zet ze neer als kop, badge, omschrijving en het rijtje Waar, Voor wie en Organisator."
+
+ export const AgendaItemWeergave = ({
   item,
   soorten,
   niveau = 3,

@@ -20,6 +20,7 @@ services:
       - oauth2-proxy
       - toegang-api
       - roadmap-api
+      - innovatie-api
 
   # Keycloak regelt accounts, wachtwoorden, de code uit de app (tweestapsverificatie) en rollen.
   keycloak:
@@ -155,6 +156,14 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  # Backend van de innovatie-backlog: leest community/innovatie-backlog.json (alleen lezen).
+  innovatie-api:
+    build: ./innovatie-api
+    environment:
+      BACKLOG_BESTAND: /data/innovatie-backlog.json
+    volumes:
+      - ./community:/data:ro
 
   # API van de roadmap (gebouwd door een teamgenoot).
   roadmap-api:

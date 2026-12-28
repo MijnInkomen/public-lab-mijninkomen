@@ -1,5 +1,6 @@
 export type Oordeel = 'voldoet' | 'deels' | 'voldoet-niet' | 'nog-niet-beoordeeld';
 
+// Beschrijft hoe community/innovatie-backlog.json eruit moet zien.
 export interface Criterium {
   id: string;
   naam: string;

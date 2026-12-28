@@ -6,6 +6,8 @@ export const formulier = {
   opnieuw: 'Nog een bijeenkomst aanmelden',
 };
 
+
+// Alle teksten en velden van het formulier op één plek.
 export type VeldNaam =
   | 'titel'
   | 'soort'

@@ -11,11 +11,13 @@ const haalAgendaOp = async (): Promise<Agenda> => {
 };
 
 export const useAgenda = () => {
-  const [agenda, setAgenda] = useState<Agenda>();
+  const [agenda, setAgenda] = useState<Agenda>(); // Maakt een plek om de agenda te bewaren, die begint leeg.
 
   useEffect(() => {
-    haalAgendaOp().then(setAgenda, () => window.location.assign('/inloggen/'));
+    haalAgendaOp().then(setAgenda, () => window.location.assign('/inloggen/'));  // Haalt de agenda op; gelukt: in de state, mislukt: door naar de inlogpagina.
   }, []);
 
-  return agenda;
+  return agenda; // geeft agenda terug
+
 };
+// useAgenda.ts — haalt de agenda op achter de inlogcontrole van nginx, en stuurt je naar de inlogpagina als dat niet lukt.

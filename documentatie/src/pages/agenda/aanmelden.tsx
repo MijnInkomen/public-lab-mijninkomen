@@ -7,6 +7,7 @@ import { Link } from '../../components/Link';
 import '../../components/home/home.css';
 import '../../components/toegang/toegang.css';
 
+//  Dezepagina is weer het zelfde gw een kader met format die op het scherm gezet word eigenlijk
 export default function AgendaAanmeldenPagina() {
   return (
     <>
