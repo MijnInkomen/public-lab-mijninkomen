@@ -239,4 +239,5 @@ De volgende stappen zijn:
 | Ontwerpkeuzes | Waarom ik de belangrijkste keuzes maakte                   | onderzoek/design-decisions.md                                                                  |
 | WCAG- en NLDS-evaluatie | Alle pagina's gecontroleerd op toegankelijkheid, NLDS en logica | onderzoek/wcag-nlds-evaluatie.md |
 | Advies       | Prototype vergeleken met Alkemio                            | Adviesrapport (PDF, versie 1.0, 21 december 2026), door de opdrachtgever gebruikt in een mail aan Selmar                                                                |
+| Laatste versie | Vaste link van het hele prototype (niveau 1 en 2) | [Vaste versie 28 december](https://claude.ai/artifact/PvoTZkQVKLsaGXnTcKiYuc) |
 | Alle fases   | Wat ik deed en wat AI deed                                  | AI-verantwoording.md                                                                           |

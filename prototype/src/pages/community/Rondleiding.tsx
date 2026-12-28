@@ -15,7 +15,7 @@
  */
 import { Button } from '@nl-design-system-candidate/button-react/css';
 import { useEffect, useRef } from 'react';
-import { navigeer, useHuidigPad } from '../../navigatie';
+import { navigeer, useHuidigPad, zoekParams } from '../../navigatie';
 import { BijFiguur } from './Bij';
 import { doorgaan, naarStap, startRondleiding, stopRondleiding, useRondleiding, vraagRondleiding, vraagStoppen } from './rondleidingStappen';
 
@@ -38,11 +38,11 @@ export function Rondleiding() {
 
   // Starten via het adres: ?eerste=ja (voor het eerst ingelogd) of ?rondleiding=start (via Bij)
   useEffect(() => {
-    const zoek = new URLSearchParams(window.location.search);
+    const zoek = zoekParams();
     if (zoek.get('eerste') === 'ja') vraagRondleiding();
     else if (zoek.get('rondleiding') === 'start') startRondleiding();
     else return;
-    window.history.replaceState({}, '', window.location.pathname);
+    if (window.location.search) window.history.replaceState({}, '', window.location.pathname);
   }, [pad]);
 
   // Naar de pagina van de stap, het onderdeel in beeld en met een rand, en de focus op de titel

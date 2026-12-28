@@ -4,7 +4,7 @@
 
 Dit is een stap van mijn leerdoel "Onderbouwd en toegankelijk UX/UI-design met de heuristieken van Nielsen". Eerst heb ik het prototype zelf beoordeeld: met de heuristieken van Nielsen (`heuristische-evaluatie.md`) en met WCAG en NLDS (`wcag-nlds-evaluatie.md`). In dit verslag laat ik zien wat de mensen die het straks gebruiken ervan vinden, en wat ik met hun feedback heb gedaan.
 
-**In het kort:** zeven stakeholders vulden de survey in en gaven het project gemiddeld 4,6 van de 5 sterren. Uit hun antwoorden kwamen 43 verbeterpunten. Daarvan zijn er 34 verwerkt, met 5 ben ik nog bezig, en 4 gaan in overleg met de opdrachtgever niet door.
+**In het kort:** zeven stakeholders vulden de survey in en gaven het project gemiddeld 4,6 van de 5 sterren. Uit hun antwoorden kwamen 43 verbeterpunten. Daarvan zijn er 37 verwerkt, met 3 ben ik nog bezig, en 3 gaan in overleg met de opdrachtgever niet door.
 
 ---
 
@@ -75,9 +75,9 @@ Dit bevestigt de keuze voor "Jouw planning" bovenaan de startpagina, met je acti
 
 | Status | Aantal | Website (niveau 1) | Communityomgeving (niveau 2) |
 | --- | --- | --- | --- |
-| Verwerkt | 34 | 14 | 20 |
-| Bezig | 5 | 2 | 3 |
-| Niet nu (won't have of geen informatie) | 4 | 1 | 3 |
+| Verwerkt | 37 | 14 | 23 |
+| Bezig | 3 | 2 | 1 |
+| Niet nu (won't have of geen informatie) | 3 | 1 | 2 |
 | **Totaal** | **43** | **17** | **26** |
 
 **Zo heb ik gekozen wat eerst ging:**
@@ -103,24 +103,23 @@ Alles wat verwerkt is, staat per stap in `../fasering.md` (niveau 1) en `../fase
 
 ## 5. Wat is (nog) niet verwerkt, en waarom?
 
-**Nog bezig (5):**
+**Nog bezig (3):**
 
 | Punt | Waarom nog niet af |
 | --- | --- |
-| Ontwikkelingen schrijven vanuit wat het oplevert (W7) | Ik wacht op voorbeelden die José controleert. |
+| Ontwikkelingen schrijven vanuit wat het oplevert (W7) | Volgens José kloppen de voorbeelden nog niet helemaal. Zij is met verlof; daarna kijkt ze ernaar. Tot die tijd staan ze er als voorbeelddata. |
 | Een filmpje over MijnInkomen (W10) | Het organogram is af; een filmpje maken is niet aan ons. |
-| Joris Pekel toevoegen bij de contactpersonen (P9) | Ik wacht op zijn rol en organisatie. |
-| Een link naar de aparte website voor gebruikers (P21) | Die website bestaat nog niet; ik heb gevraagd of er een link is. |
 | De agenda in je eigen Outlook zetten (P3) | De knop werkt nu in het prototype, maar moet nog getest worden in Outlook. |
 
-**Niet nu (4):**
+**Niet nu (3):**
 
 | Punt | Reden |
 | --- | --- |
 | Plannen voor later, zoals de Participatiewet (W15) | Die informatie hebben we niet. MijnInkomen vult dit later zelf. |
-| Lokale en landelijke regelingen apart (P11) | We hebben de juiste tekst niet; gevraagd aan Selmar en José. |
 | Een andere hoofdindeling van de tijdlijn (P16) | Die volgt de roadmap van MijnInkomen, en blijft zo. |
 | Een document toevoegen aan een agendapunt (P20) | Dat is echt bouwwerk (bestanden uploaden) en voegt voor de oplevering niets toe. |
+
+**Na de laatste vragen (28 december).** José beantwoordde mijn laatste vragen. Joris Pekel staat er nu bij als productmanager van Amsterdam, nog zonder e-mailadres (P9). Alle regelingen in MijnInkomen zijn landelijk; dat staat nu bij Status per regeling (P11). De aparte website voor gebruikers bestaat nog niet; dat staat nu bij de agenda (P21). En José zelf is geen product owner bij Utrecht, maar implementatiemanager MijnInkomen, intergemeentelijk; dat heb ik aangepast bij de contactpersonen.
 
 Alle punten die niet verwerkt zijn, gaan mee in de overdracht, zodat MijnInkomen er later mee verder kan.
 
@@ -137,7 +136,7 @@ Alle punten die niet verwerkt zijn, gaan mee in de overdracht, zodat MijnInkomen
 
 ## 7. Conclusie
 
-Het prototype sluit goed aan bij wat de stakeholders nodig hebben: gemiddeld 4,6 van de 5 sterren, en de onderdelen die zij het belangrijkst vinden (je acties en je volgende overleg) staan bovenaan. De feedback ging vooral over de inhoud. Van de 43 verbeterpunten zijn er 34 verwerkt; de rest is besproken en heeft een reden.
+Het prototype sluit goed aan bij wat de stakeholders nodig hebben: gemiddeld 4,6 van de 5 sterren, en de onderdelen die zij het belangrijkst vinden (je acties en je volgende overleg) staan bovenaan. De feedback ging vooral over de inhoud. Van de 43 verbeterpunten zijn er 37 verwerkt; de rest is besproken en heeft een reden.
 
 Wat ik nog niet heb gedaan: een test waarin iemand zelf taken uitvoert terwijl ik meekijk, en een test met een schermlezer. Dat zijn de volgende stappen voor wie het prototype verder bouwt.
 

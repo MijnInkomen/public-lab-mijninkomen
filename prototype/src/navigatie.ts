@@ -32,6 +32,11 @@ export function navigeer(adres: string) {
   }, 0);
 }
 
+/** De zoekvraag in het adres (bijv. ?epic=...), zodat pagina's die kunnen lezen */
+export function zoekParams() {
+  return new URLSearchParams(window.location.search);
+}
+
 /** Geeft het huidige pad terug (bijv. "/" of "/over-mijninkomen") en ververst bij wisselen */
 export function useHuidigPad() {
   const [pad, setPad] = useState(window.location.pathname);

@@ -45,7 +45,7 @@ Veel keuzes waren mijn eigen initiatief: de afbeeldingen, de kleuren, en de assi
 
 - Uit de heuristische evaluatie kwamen 32 problemen: 30 opgelost, 2 bewust niet, met een reden.
 - Uit de WCAG- en NLDS-controle kwamen 4 problemen: alle 4 opgelost. Geen enkele tekst haalt het contrast niet, ook niet in de donkere weergave.
-- Uit de survey kwamen 43 verbeterpunten: 34 verwerkt, 5 bezig, 4 niet nu.
+- Uit de survey kwamen 43 verbeterpunten: 37 verwerkt, 3 bezig, 3 niet nu.
 - De stakeholders gaven het project 4,6 van de 5 sterren; vijf van de zeven gaven er 5.
 
 **Waar ik het meest trots op ben:** dat ik nu kan zeggen dat ik echt ervaring heb in UX en UI. Niet alleen op gevoel, maar onderbouwd. Daardoor ben ik zelfverzekerder geworden. Zegt iemand "dit is niet mooi", dan kan ik uitleggen waarom het zo moet, bijvoorbeeld omdat een andere kleur het contrast niet haalt. Of we zoeken samen naar een alternatief dat wel voldoet. Met wat extra cursussen zou ik dit als werk kunnen doen; de basis zit er goed in.

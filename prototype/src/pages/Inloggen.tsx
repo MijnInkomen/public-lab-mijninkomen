@@ -14,19 +14,31 @@ import { Link } from '@nl-design-system-candidate/link-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
 import { Badge } from '../components/Badge/Badge';
 import { Button } from '@nl-design-system-candidate/button-react/css';
-import type { FormEvent } from 'react';
+import { useRef, type FormEvent } from 'react';
 import '../components/Formulier/Formulier.css';
 import { Icon } from '../components/Icon/Icon';
 import { KnopLink } from '../components/KnopLink/KnopLink';
 import { geenLid, inlogFormulier, inloggenIntro } from '../content/inloggen';
 import { navigeer } from '../navigatie';
+import { startRondleiding } from './community/rondleidingStappen';
 import './Inloggen.css';
 
 export function Inloggen() {
-  // Prototype: niets controleren, meteen door naar de communityomgeving
+  // Prototype: niets controleren. Na Inloggen komt een pop-up: direct verder, of eerst een rondleiding.
+  // Een echt <dialog> (showModal): de focus blijft erin, Esc sluit hem, en een schermlezer leest de titel voor.
+  const keuze = useRef<HTMLDialogElement>(null);
   function inloggen(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    keuze.current?.showModal();
+  }
+  function direct() {
+    keuze.current?.close();
     navigeer('/community');
+  }
+  function metRondleiding() {
+    keuze.current?.close();
+    navigeer('/community');
+    startRondleiding();
   }
 
   return (
@@ -60,12 +72,21 @@ export function Inloggen() {
                 <Button type="submit" purpose="primary" iconEnd={<span aria-hidden="true">→</span>}>
                   {inlogFormulier.knop}
                 </Button>
-                {/* Voor het eerst? Dan krijg je op Home de vraag of je een rondleiding wilt (review 10 december) */}
-                <Button type="button" purpose="secondary" onClick={() => navigeer('/community?eerste=ja')}>
-                  {inlogFormulier.eersteKeer}
-                </Button>
               </div>
             </form>
+            {/* De keuze na Inloggen (28 december): de grote knop gaat direct naar de communityomgeving */}
+            <dialog ref={keuze} className="mijninkomen-inlogkeuze" aria-labelledby="inlogkeuze-titel" aria-describedby="inlogkeuze-tekst">
+              <Heading level={2} appearance="level-3" id="inlogkeuze-titel">{inlogFormulier.keuzeTitel}</Heading>
+              <Paragraph id="inlogkeuze-tekst">{inlogFormulier.keuzeTekst}</Paragraph>
+              <div className="mijninkomen-inlogkeuze__knoppen">
+                <Button type="button" purpose="primary" onClick={direct} iconEnd={<span aria-hidden="true">→</span>}>
+                  {inlogFormulier.keuzeDirect}
+                </Button>
+                <Button type="button" purpose="secondary" onClick={metRondleiding}>
+                  {inlogFormulier.keuzeRondleiding}
+                </Button>
+              </div>
+            </dialog>
             {/* Tweestapsverificatie: werkt nog niet in het prototype */}
             <p className="mijninkomen-kaart__extra mijninkomen-inloggen__tweestaps">
               {inlogFormulier.tweestaps} <Badge />

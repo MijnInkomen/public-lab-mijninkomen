@@ -99,3 +99,5 @@ Automatische tests vinden ongeveer een derde van de toegankelijkheidsproblemen. 
 - [ ] Test met alleen het toetsenbord voordat je iets oplevert.
 
 **Donkere weergave (17 december).** Eerst werd het hele scherm omgedraaid; dat gaf pikzwart met felwit en klopte niet met WCAG 1.4.3. Nu heeft donker eigen kleuren (zie `styles/base.css`). Gemeten op 20 pagina's van niveau 1 en 2: geen enkele tekst onder 4,5:1. Lopende tekst 13,5:1, minder belangrijke tekst 8,6:1, links 8,9:1, koppen 11,3:1, tekst op knoppen 8,9:1, rand van invoervelden 4,7:1 (WCAG 1.4.11).
+
+**Pop-up na Inloggen (28 december).** Een native `<dialog>` met `showModal()`: de focus gaat naar de eerste knop en blijft in de pop-up, Esc sluit hem, en de titel en uitleg zijn gekoppeld met `aria-labelledby` en `aria-describedby`. Beide knoppen zijn minstens 44 pixels hoog (WCAG 2.5.8).

@@ -158,7 +158,7 @@ Ik gebruik de nummers van de heuristieken van Nielsen (2024): H1 zichtbaarheid v
 ### 16. Werkwijze: eerst de punten van Selmar en José
 
 - **Probleem:** de survey leverde ongeveer 40 verbeterpunten op van zeven stakeholders. Niet alles kan, en niet alles weegt even zwaar.
-- **Mijn keuze:** de punten van Selmar en José (de product owners) verwerk ik meteen. Kleine punten zonder nieuwe inhoud bouw ik ook alvast. De rest leg ik voor in een keuzelijst met MoSCoW, met per punt van wie het komt en of we de informatie al hebben.
+- **Mijn keuze:** de punten van Selmar en José (de belangrijkste stakeholders) verwerk ik meteen. Kleine punten zonder nieuwe inhoud bouw ik ook alvast. De rest leg ik voor in een keuzelijst met MoSCoW, met per punt van wie het komt en of we de informatie al hebben.
 - **Onderbouwing:** zo bouw ik eerst wat de belangrijkste gebruikers nodig hebben, en beslist de opdrachtgever over de rest. Elke keuze is na te lezen.
 - **Bewijs:** keuzelijst "Resultaten survey MijnInkomen", `fasering-niveau-2.md` fase 8 en 9.
 

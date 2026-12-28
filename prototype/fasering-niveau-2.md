@@ -88,7 +88,7 @@ Vincent bekeek het prototype en was positief. Hij noemde het een showcase voor s
 Eigen keuzes in deze fase:
 
 - In het prototype staan geen e-mailadressen of telefoonnummers van echte mensen (privacy).
-- Sanne de Vries blijft de verzonnen gebruiker uit Utrecht, maar is nu informatieanalist. De echte product owner van Utrecht is José Korwa.
+- Sanne de Vries blijft de verzonnen gebruiker uit Utrecht, maar is nu informatieanalist. De echte product owner van Utrecht is José Korwa. (Later bleek: José is implementatiemanager MijnInkomen, intergemeentelijk.)
 - Op Status per regeling staan nu de echte regelingen en gemeenten uit de roadmap van Vincent.
 - Op Home staat "Verder waar je was": je laatst bekeken pagina's, in plaats van pagina's die bij je functie horen.
 
@@ -291,6 +291,10 @@ Dit is nog niet getest met de opdrachtgever. Vindt de opdrachtgever het niets, d
 
 **Taalniveau B1 gemeten, en één naam voor niveau 2 (21 december).** Ik heb alle tekst van niveau 1 en 2 gemeten met de formules Flesch-Douma en LIX (zie `onderzoek/wcag-nlds-evaluatie.md`, 6a). De zinnen zijn kort (gemiddeld 8 à 9 woorden). Niveau 2 had drie namen: communityomgeving, samenwerkomgeving en samenwerkplatform. Nu heet het overal "communityomgeving": zo heet het ook in de gebouwde website van het team, en het past bij "communitylid". De drie langste zinnen zijn gesplitst.
 
+**De laatste vragen van José verwerkt (28 december).** José Korwa beantwoordde de vier open vragen. Joris Pekel staat nu bij de contactpersonen van Amsterdam als productmanager, nog zonder e-mailadres (daar is hij nog niet over gesproken). Bij Status per regeling staat nu dat alle regelingen landelijk zijn. Bij de agenda staat dat de aparte website voor gebruikers nog niet bestaat. José zelf staat nu bij "Ook betrokken" als implementatiemanager MijnInkomen (intergemeentelijk), en niet meer als product owner van Utrecht. De voorbeelden bij Ontwikkelingen kloppen volgens haar nog niet helemaal; ze kijkt ernaar na haar verlof.
+
+**Inloggen met een pop-up (28 december).** Op de inlogpagina stonden twee knoppen naast elkaar: "Inloggen" en "Voor het eerst inloggen". In de gedeelde link werkte die tweede knop niet. Nu is er één knop "Inloggen". Daarna vraagt een pop-up: "Welkom! Is dit je eerste keer?". De grote knop gaat direct naar de communityomgeving; de tweede start de rondleiding. Dat is rustiger, en wie al vaker heeft ingelogd, klikt gewoon door. De pop-up is een echt dialoogvenster: de focus blijft erin, Esc sluit hem, en een schermlezer leest de vraag voor. Ook de link van een epic naar Vragen werkt nu in de gedeelde link.
+
 ## Wat er nog komt
 
 1. De keuzes van Vincent in de keuzelijst verwerken. Een paar punten wachten op informatie van MijnInkomen: de controle van de voorbeelden, het filmpje, Joris Pekel bij de contactpersonen en de link naar de website voor gebruikers.
@@ -315,4 +319,5 @@ Dit is nog niet getest met de opdrachtgever. Vindt de opdrachtgever het niets, d
 | 11 GBI-standaarden | Feedback en document | Mail van Hans Eggels (15 december), GDAI |
 | Ontwerpkeuzes | | onderzoek/design-decisions.md |
 | WCAG- en NLDS-evaluatie | 4 problemen opgelost, voorbeelddata gelijkgetrokken met het jaarplan | onderzoek/wcag-nlds-evaluatie.md |
+| Laatste versie | Prototype | [Vaste versie 17 december](https://claude.ai/artifact/LQ2XeFbGfWcuUxUogajc1W), [vaste versie 28 december (laatste)](https://claude.ai/artifact/PvoTZkQVKLsaGXnTcKiYuc) |
 | Alle fases | | AI-verantwoording.md, geschiedenis in GitLab |

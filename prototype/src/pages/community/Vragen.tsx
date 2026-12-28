@@ -9,6 +9,7 @@
  * Toegankelijkheid: het formulier heeft labels, verplichte velden met * en foutmeldingen bij het veld;
  * na opslaan staat er een melding in een role="status". De status staat altijd in woorden.
  */
+import { zoekParams } from '../../navigatie';
 import { Link } from '@nl-design-system-candidate/link-react/css';
 import { Button } from '@nl-design-system-candidate/button-react/css';
 import { Paragraph } from '@nl-design-system-candidate/paragraph-react/css';
@@ -159,7 +160,7 @@ function Beantwoorden({ id, klaar }: { id: number; klaar: (melding?: string) => 
 
 export function RoadmapVragen() {
   const vragen = useVragen();
-  const beginEpic = new URLSearchParams(window.location.search).get('epic') ?? '';
+  const beginEpic = zoekParams().get('epic') ?? '';
   const [antwoordOp, setAntwoordOp] = useState<number | null>(null);
   const [melding, setMelding] = useState<{ id: number; tekst: string } | null>(null);
 

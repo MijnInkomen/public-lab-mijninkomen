@@ -1,7 +1,7 @@
 /**
  * Inhoud van de pagina "Voorwaarden voor deelname" (niveau 2 › Stand van zaken steden).
  * Bron: "Aanvaardvoorwaarden deelname MijnInkomen", Fares Kamel (Public Lab team), 27 oktober 2026.
- * Status: concept. José Korwa (PO Utrecht) vult de definitieve voorwaarden aan en bevestigt ze.
+ * Status: concept. José Korwa (implementatiemanager MijnInkomen) vult de definitieve voorwaarden aan en bevestigt ze.
  * Feedback Vincent (24 november): dit document moet in het samenwerkdeel staan,
  * omdat het belangrijk is voor collega's van MijnInkomen.
  * teBevestigen: in het document gemarkeerd met [te bevestigen] of [aan te vullen door José].
@@ -11,7 +11,7 @@ export const bron = {
   titel: 'Aanvaardvoorwaarden deelname MijnInkomen',
   door: 'Fares Kamel, Public Lab team',
   datum: '2026-10-27',
-  status: 'José Korwa (product owner Utrecht) vult de voorwaarden aan en bevestigt ze. Wat nog niet zeker is, heeft het label "Nog te bevestigen".',
+  status: 'José Korwa (implementatiemanager MijnInkomen) vult de voorwaarden aan en bevestigt ze. Wat nog niet zeker is, heeft het label "Nog te bevestigen".',
 };
 
 export const uitgangspunten: { titel: string; tekst: string }[] = [

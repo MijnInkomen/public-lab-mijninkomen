@@ -118,7 +118,7 @@ export const voorbeeldGebruikers: Gebruiker[] = [
     id: 'po',
     voornaam: 'Sanne',
     naam: 'Sanne de Vries',
-    // Verzonnen gebruiker uit Utrecht. Geen product owner meer: dat is in het echt José Korwa.
+    // Verzonnen gebruiker uit Utrecht (informatieanalist).
     // Een informatieanalist uit iedere gemeente zit in team analyse (Governance MijnInkomen).
     rol: 'Informatieanalist',
     gemeente: 'Utrecht',
@@ -302,7 +302,7 @@ export const vergaderingen = {
   agendaTitel: "Agenda's",
   // Survey december (José): hier alleen de activiteiten van de community
   agendaTekst: 'De overleggen van de MijnInkomen-community en wat er op de agenda staat. Klik op een overleg voor meer informatie.',
-  agendaGebruikers: 'Werk je met MijnInkomen in je gemeente? Releasenotes, uitleg en hulp bij het invoeren staan op een aparte website voor gebruikers. De link volgt.',
+  agendaGebruikers: 'Werk je met MijnInkomen in je gemeente? Releasenotes, uitleg en hulp bij het invoeren staan op een aparte website voor gebruikers. Die website is er nog niet. Zodra hij er is, staat hier de link.',
   besluitenTitel: 'Besluitenlogboek',
   // Feedback 25 november: je kunt hier ook zelf een besluit toevoegen
   besluitenTekst: 'Alle besluiten uit de overleggen op één plek. Zo hoef je niet te zoeken in losse notulen.',
@@ -519,7 +519,8 @@ export const steden = {
   voorwaardenTekst: 'Meedoen is maatwerk. Voorlopig werken we met zeven stappen. De rest is een eerste opzet: we willen ook flexibel blijven.',
   // Feedback Vincent: de status van elke regeling per gemeente
   regelingenTitel: 'Status per regeling',
-  regelingenTekst: 'Hier zie je per gemeente hoe ver elke regeling is. Zo zie je welke gemeente al ervaring heeft, en aan wie je iets kunt vragen.',
+  // José Korwa (28 december): alle regelingen in MijnInkomen zijn landelijke regelingen
+  regelingenTekst: 'Hier zie je per gemeente hoe ver elke regeling is. Zo zie je welke gemeente al ervaring heeft, en aan wie je iets kunt vragen. Alle regelingen in MijnInkomen zijn landelijke regelingen.',
 };
 
 // Feedback Vincent (24 november): alle stakeholders erin, uit zijn stakeholderanalyse.
@@ -550,8 +551,11 @@ export const deelnemers: { gemeente: Gemeente; rol: Deelname; wat: string; teBev
 export type Stakeholder = { naam: string; rol: string; organisatie: string; gemeente?: Gemeente; groep: 'gemeente' | 'programma' | 'expert' };
 export const stakeholders: Stakeholder[] = [
   { naam: 'Selmar van Egmond', rol: 'Product owner en programmamanager landelijke samenwerking MijnInkomen', organisatie: 'Gemeente Den Haag', gemeente: 'Den Haag', groep: 'gemeente' },
-  { naam: 'José Korwa', rol: 'Product owner MijnInkomen', organisatie: 'Gemeente Utrecht', gemeente: 'Utrecht', groep: 'gemeente' },
+  // José Korwa (28 december): geen product owner bij Utrecht, maar implementatiemanager MijnInkomen, intergemeentelijk
+  { naam: 'José Korwa', rol: 'Implementatiemanager MijnInkomen (intergemeentelijk)', organisatie: 'MijnInkomen-samenwerking', groep: 'programma' },
   { naam: 'Hans Eggels', rol: 'Informatiearchitect', organisatie: 'Gemeente Amsterdam', gemeente: 'Amsterdam', groep: 'gemeente' },
+  // José Korwa (28 december): Joris Pekel is productmanager bij Amsterdam. Zijn e-mailadres nog niet: daar is hij nog niet over gesproken.
+  { naam: 'Joris Pekel', rol: 'Productmanager', organisatie: 'Gemeente Amsterdam', gemeente: 'Amsterdam', groep: 'gemeente' },
   { naam: 'Carl van der Pol', rol: 'Projectmanager pilot MijnInkomen (ALO)', organisatie: "Gemeente 's-Hertogenbosch", gemeente: "'s-Hertogenbosch", groep: 'gemeente' },
   { naam: 'Denise Fresen-van den Brink', rol: 'Programmamanager dienstverlening (PodiumD)', organisatie: 'Gemeente Enschede', gemeente: 'Enschede', groep: 'gemeente' },
   { naam: 'Gert van Norel', rol: 'Adviseur inkomen', organisatie: 'Gemeente Enschede', gemeente: 'Enschede', groep: 'gemeente' },

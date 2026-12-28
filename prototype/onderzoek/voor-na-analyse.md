@@ -15,7 +15,7 @@ Dit is een stap van mijn leerdoel. Hier zet ik het prototype van **25 november**
 | Problemen uit de heuristische evaluatie | 32 gevonden | 30 opgelost, 2 bewust niet (met reden) |
 | Problemen uit de WCAG- en NLDS-controle | 4 gevonden | 4 opgelost |
 | Teksten onder de contrastnorm (4,5:1) | Niet gemeten | 0, in licht en in donker |
-| Verbeterpunten uit de survey | 43 | 34 verwerkt, 5 bezig, 4 niet nu |
+| Verbeterpunten uit de survey | 43 | 37 verwerkt, 3 bezig, 3 niet nu |
 | Tevredenheid stakeholders | Nog niet gemeten | 4,6 van de 5 sterren |
 | Zoekvelden | Verschillend per pagina | Overal hetzelfde, met een vergrootglas |
 | Instellingen | Niet aanwezig | Tekstgrootte (5 maten), meer contrast, licht of donker |

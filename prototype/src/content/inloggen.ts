@@ -14,7 +14,11 @@ export const inloggenIntro = {
 export const inlogFormulier = {
   tweestaps: 'Daarna vul je ook een code in uit een app op je telefoon. Dat heet tweestapsverificatie. Zo blijft de communityomgeving veilig.',
   knop: 'Inloggen',
-  eersteKeer: 'Voor het eerst inloggen',
+  // Pop-up na Inloggen (28 december, keuze Isabella): rustiger dan twee knoppen naast elkaar
+  keuzeTitel: 'Welkom! Is dit je eerste keer?',
+  keuzeTekst: 'Wil je eerst een korte rondleiding langs alle onderdelen? Je kunt de rondleiding later ook starten bij Hulp.',
+  keuzeDirect: 'Ga naar de communityomgeving',
+  keuzeRondleiding: 'Ja, geef me een rondleiding',
   prototype: 'Prototype: je hoeft niets in te vullen. Klik op Inloggen om de communityomgeving te bekijken.',
 };
 

@@ -60,3 +60,31 @@
   border-radius: var(--mijninkomen-border-radius);
   font-size: 0.95rem;
 }
+
+/* Pop-up na Inloggen (28 december): direct naar de communityomgeving, of eerst een rondleiding */
+.mijninkomen-inlogkeuze {
+  inline-size: min(32rem, calc(100vw - 2rem));
+  padding: var(--mijninkomen-space-xl);
+  border: 0;
+  border-radius: var(--mijninkomen-radius-groot);
+  background-color: var(--mijninkomen-surface-background-color);
+  color: var(--mijninkomen-document-color);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 25%);
+}
+.mijninkomen-inlogkeuze::backdrop {
+  background-color: rgb(23 32 28 / 55%);
+}
+.mijninkomen-inlogkeuze .nl-heading {
+  margin-top: 0;
+}
+.mijninkomen-inlogkeuze__knoppen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mijninkomen-space-s);
+  margin-top: var(--mijninkomen-space-l);
+}
+/* De belangrijkste keuze is extra groot */
+.mijninkomen-inlogkeuze__knoppen .nl-button--primary {
+  min-block-size: 56px;
+  font-size: 1.125rem;
+}

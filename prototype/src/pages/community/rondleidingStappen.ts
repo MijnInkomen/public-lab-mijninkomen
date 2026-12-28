@@ -6,7 +6,7 @@
  *
  * Starten:
  * - Op de pagina Inloggen: "Voor het eerst? Inloggen met rondleiding". Je komt op Home met de vraag
- *   of je een rondleiding wilt (/community?eerste=ja).
+ *   of je een rondleiding wilt (pop-up na Inloggen, zie pages/Inloggen.tsx).
  * - Bij, de assistent: "Start de rondleiding" (/community?rondleiding=start).
  * - Hulp: per onderdeel "Ik snap … niet" start de uitleg van alleen dat onderdeel (startUitleg).
  * De rondleiding onthoudt de stap als je naar een andere pagina gaat (zolang je de pagina niet ververst).
