@@ -53,7 +53,6 @@ export function verwerkGithubResponse(response: githubResponseType["repository"]
 
     epics.push(vertaaldeEpic);
   }
-  console.log(epics)
   return epics;
 }
 
@@ -64,6 +63,10 @@ export function vertaalGitHubFeature(issue: githubFeatureType): featureType | nu
     labels: issue.labels.nodes.map((label) => label.name),
     isOpen: issue.state === "OPEN",
   };
+
+  if (!feature.labels.includes("Feature")) {
+    return null;
+  }
 
   return feature
 }
@@ -107,6 +110,7 @@ export function vertaalGitHubEpic(issue: githubEpicType): epicType | null {
       onderdelen,
     };
   } catch(e) {
+    console.log(issue)
     console.error(e);
     return null;
   }

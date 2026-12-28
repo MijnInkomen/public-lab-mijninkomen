@@ -163,7 +163,7 @@ export function slaEpicOp(epic: epicType) {
     text: `
       INSERT INTO issues (issue_type, code, title, description, periods, progression_name, progression_description,
       release, jira_parent_code, jira_parent_description, story_points, owners, subjects, open, status)
-      VALUES ('epic', $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+      VALUES ('epic', $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
       RETURNING id;
     `,
     values: [
@@ -178,7 +178,7 @@ export function slaFeatureOp(epicId: string, feature: featureType) {
   return {
     text: `
       INSERT INTO issues (issue_type, parent_id, title, description, open)
-      VALUES ('feature', $1, $2, $3, $4, $5)
+      VALUES ('feature', $1, $2, $3, $4)
       RETURNING id;
     `,
     values: [epicId, title, description, isOpen]
@@ -217,6 +217,7 @@ export class Opslag {
   }
 
   async slaIssuesOp(epics: epicType[]) {
+    console.log(epics)
     const client = await this.pool.connect();
     try {
       await client.query('BEGIN;');
