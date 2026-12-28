@@ -319,5 +319,5 @@ Dit is nog niet getest met de opdrachtgever. Vindt de opdrachtgever het niets, d
 | 11 GBI-standaarden | Feedback en document | Mail van Hans Eggels (15 december), GDAI |
 | Ontwerpkeuzes | | onderzoek/design-decisions.md |
 | WCAG- en NLDS-evaluatie | 4 problemen opgelost, voorbeelddata gelijkgetrokken met het jaarplan | onderzoek/wcag-nlds-evaluatie.md |
-| Laatste versie | Prototype | [Vaste versie 17 december](https://claude.ai/artifact/LQ2XeFbGfWcuUxUogajc1W), [vaste versie 28 december (laatste)](https://claude.ai/artifact/PvoTZkQVKLsaGXnTcKiYuc) |
+| Vaste versies | Prototype | [Versie 5, 17 december](https://claude.ai/artifact/LQ2XeFbGfWcuUxUogajc1W), [versie 6, 28 december](https://claude.ai/artifact/PvoTZkQVKLsaGXnTcKiYuc) |
 | Alle fases | | AI-verantwoording.md, geschiedenis in GitLab |
