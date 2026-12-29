@@ -4,8 +4,8 @@ import { Paragraph } from '@utrecht/component-library-react/dist/css-module';
 import { useEffect, useRef, useState } from 'react';
 import { AgendapuntFormulier } from './AgendapuntFormulier';
 import { hoofdletter, vandaag, voluit } from './datums';
-import { Verslag } from './Onderdelen';
-import { useVergaderingen } from './opslag';
+import { Verslag, VerwijderKnop } from './Onderdelen';
+import { useVergaderingen, verwijderAgendapunt } from './opslag';
 import type { Moment } from './types';
 import './vergaderingen.css';
 
@@ -51,6 +51,7 @@ export const OverlegPagina = () => {
   const [formulierOpen, setFormulierOpen] = useState(false);
   const [melding, setMelding] = useState('');
   const knop = useRef<HTMLButtonElement>(null);
+  const meldingRef = useRef<HTMLParagraphElement>(null);
 
   // Het adres lezen we pas in de browser, want de pagina wordt vooraf als HTML gebouwd.
   useEffect(() => {
@@ -132,6 +133,18 @@ export const OverlegPagina = () => {
                     <span className="mijninkomen-tabel__klein">
                       ({punt.doel.toLowerCase()}, {punt.minuten} minuten, door {punt.door})
                     </span>
+                    {/* Een beheerder verwijdert elk punt, een lid alleen zijn eigen. De API controleert dat ook. */}
+                    {(gegevens.isBeheerder || punt.vanMij) && (
+                      <VerwijderKnop
+                        wat={`het agendapunt "${punt.onderwerp}"`}
+                        verwijder={() => verwijderAgendapunt(punt.id)}
+                        klaar={(nieuweMelding) => {
+                          setMelding(nieuweMelding);
+                          // De knop is weg; zet de focus op de melding.
+                          requestAnimationFrame(() => meldingRef.current?.focus());
+                        }}
+                      />
+                    )}
                   </li>
                 ))}
               </ul>
@@ -148,7 +161,7 @@ export const OverlegPagina = () => {
                 Agendapunt aandragen
               </Button>
             )}
-            <p role="status" className="mijninkomen-actie-melding">
+            <p ref={meldingRef} tabIndex={-1} role="status" className="mijninkomen-actie-melding">
               {melding}
             </p>
           </div>

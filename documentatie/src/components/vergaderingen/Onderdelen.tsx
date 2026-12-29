@@ -1,7 +1,97 @@
 import { Heading } from '@nl-design-system-candidate/heading-react/css';
-import { datumMetJaar, vandaag, voluit } from './datums';
+import { useRef, useState } from 'react';
+import { datumMetJaar, hoofdletter, vandaag, voluit } from './datums';
 import { isLosOverleg } from './opslag';
 import type { Moment, Verslag as VerslagType } from './types';
+
+/**
+ * Een knop die iets verwijdert. Eerst verschijnt op dezelfde plek de vraag of je het zeker weet,
+ * met "Ja, verwijderen" en "Annuleren". "wat" staat in de vraag en in de melding,
+ * bijvoorbeeld 'het agendapunt "Huisstijl"'. Na afloop krijgt klaar() de melding, ook als het mislukte.
+ */
+export const VerwijderKnop = ({
+  wat,
+  verwijder,
+  klaar,
+}: {
+  wat: string;
+  verwijder: () => Promise<void>;
+  klaar: (melding: string) => void;
+}) => {
+  const [vragen, setVragen] = useState(false);
+  const [bezig, setBezig] = useState(false);
+  const knopRef = useRef<HTMLButtonElement>(null);
+  const vraagRef = useRef<HTMLSpanElement>(null);
+
+  const open = () => {
+    setVragen(true);
+    // De focus naar de vraag, zodat een schermlezer die voorleest.
+    requestAnimationFrame(() => vraagRef.current?.focus());
+  };
+  const annuleer = () => {
+    setVragen(false);
+    requestAnimationFrame(() => knopRef.current?.focus());
+  };
+  const bevestig = async () => {
+    if (bezig) return;
+    setBezig(true);
+    try {
+      await verwijder();
+      // Na het verwijderen verdwijnt dit onderdeel; daarom zetten we niets terug.
+      klaar(`${hoofdletter(wat)} is verwijderd.`);
+    } catch (fout) {
+      setBezig(false);
+      setVragen(false);
+      klaar(fout instanceof Error ? fout.message : 'Verwijderen is niet gelukt.');
+    }
+  };
+
+  if (!vragen) {
+    return (
+      <button ref={knopRef} type="button" className="mijninkomen-verwijder" onClick={open}>
+        Verwijderen<span className="mijninkomen-visually-hidden"> {wat}</span>
+      </button>
+    );
+  }
+
+  return (
+    <span
+      className="mijninkomen-verwijder-vraag"
+      role="group"
+      aria-label={`${hoofdletter(wat)} verwijderen`}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') annuleer();
+      }}
+    >
+      <span ref={vraagRef} tabIndex={-1} className="mijninkomen-verwijder-vraag__tekst">
+        Weet je het zeker?<span className="mijninkomen-visually-hidden"> {hoofdletter(wat)} wordt verwijderd.</span>{' '}
+        Dit kun je niet ongedaan maken.
+      </span>
+      <button type="button" className="mijninkomen-verwijder-vraag__ja" aria-disabled={bezig || undefined} onClick={bevestig}>
+        {bezig ? 'Bezig met verwijderen…' : 'Ja, verwijderen'}
+      </button>
+      <button type="button" className="mijninkomen-verwijder-vraag__nee" onClick={annuleer} disabled={bezig}>
+        Annuleren
+      </button>
+    </span>
+  );
+};
+
+/** Een meldingsvak dat de focus krijgt, voor als de knop waarmee je iets deed is verdwenen. */
+export const useMelding = () => {
+  const [tekst, setTekst] = useState('');
+  const ref = useRef<HTMLParagraphElement>(null);
+  const toon = (nieuw: string) => {
+    setTekst(nieuw);
+    requestAnimationFrame(() => ref.current?.focus());
+  };
+  const vak = (
+    <p ref={ref} tabIndex={-1} role="status" className="mijninkomen-actie-melding">
+      {tekst}
+    </p>
+  );
+  return { toon, vak };
+};
 
 export const PijlIcoon = ({ richting }: { richting: 'links' | 'rechts' }) => (
   <svg

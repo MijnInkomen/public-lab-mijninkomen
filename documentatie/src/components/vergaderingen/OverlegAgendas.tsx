@@ -4,10 +4,17 @@ import { Paragraph } from '@utrecht/component-library-react/dist/css-module';
 import { useEffect, useRef, useState } from 'react';
 import { AgendapuntFormulier } from './AgendapuntFormulier';
 import { hoofdletter, maandagVan, naarDatum, naarIso, opmaak, plusDagen, vandaag, voluit } from './datums';
-import { OverlegGegevens, PijlIcoon, PlusIcoon, Verslag } from './Onderdelen';
-import { isLosOverleg, momentenTussen, overlegLink, useVergaderingen } from './opslag';
+import { OverlegGegevens, PijlIcoon, PlusIcoon, Verslag, VerwijderKnop, useMelding } from './Onderdelen';
+import {
+  isLosOverleg,
+  momentenTussen,
+  overlegLink,
+  useVergaderingen,
+  verwijderAgendapunt,
+  verwijderOverleg,
+} from './opslag';
 import { OverlegFormulier } from './OverlegFormulier';
-import type { Moment } from './types';
+import type { Agendapunt, Moment } from './types';
 import './vergaderingen.css';
 
 type Weergave = 'dag' | 'week' | 'maand';
@@ -37,6 +44,8 @@ export const OverlegAgendas = () => {
   const aandragenKnop = useRef<HTMLButtonElement>(null);
   const detailsKnop = useRef<HTMLButtonElement>(null);
   const toevoegenKnop = useRef<HTMLButtonElement>(null);
+  const detailsMelding = useMelding();
+  const mijnMelding = useMelding();
 
   useEffect(() => {
     if (gekozen) document.getElementById('agenda-details')?.focus();
@@ -120,6 +129,31 @@ export const OverlegAgendas = () => {
   const eenheid = weergave === 'dag' ? 'dag' : weergave === 'week' ? 'week' : 'maand';
   const aangedragenVoor = (moment: Moment) =>
     agendapunten.filter((punt) => punt.overlegId === moment.overleg.id && punt.datum === moment.datum);
+
+  /** Een beheerder verwijdert elk punt, een lid alleen zijn eigen. De API controleert dat ook. */
+  // Gewone functies, geen componenten: zo blijft de knop (en of hij bezig is) bestaan bij een nieuwe render.
+  const verwijderPuntKnop = (punt: Agendapunt, klaar: (melding: string) => void) =>
+    isBeheerder || punt.vanMij ? (
+      <VerwijderKnop
+        wat={`het agendapunt "${punt.onderwerp}"`}
+        verwijder={() => verwijderAgendapunt(punt.id)}
+        klaar={klaar}
+      />
+    ) : null;
+
+  /** Alleen een beheerder verwijdert een los overleg. Vaste overleggen kunnen niet weg. */
+  const verwijderOverlegKnop = (moment: Moment) =>
+    isBeheerder && isLosOverleg(moment.overleg.id) ? (
+      <VerwijderKnop
+        wat={`het overleg "${moment.overleg.naam}" op ${voluit(moment.datum)}`}
+        verwijder={() => verwijderOverleg(moment.overleg.id)}
+        klaar={(nieuweMelding) => {
+          setGekozen(null);
+          setMelding(nieuweMelding);
+          requestAnimationFrame(() => toevoegenKnop.current?.focus());
+        }}
+      />
+    ) : null;
 
   return (
     <div className="mijninkomen-agenda">
@@ -292,6 +326,7 @@ export const OverlegAgendas = () => {
                 {!isLosOverleg(moment.overleg.id) && (
                   <a href={overlegLink(moment.overleg.id, moment.datum)}>Alles van dit overleg</a>
                 )}
+                {verwijderOverlegKnop(moment)}
               </li>
             ))}
           </ul>
@@ -371,12 +406,15 @@ export const OverlegAgendas = () => {
                       programmateam beoordeelt het
                     </span>
                   </span>
+                  {verwijderPuntKnop(punt, mijnMelding.toon)}
                 </li>
               );
             })}
           </ul>
         </section>
       )}
+      {/* Buiten de sectie: is je laatste punt weg, dan blijft de melding staan. */}
+      {mijnMelding.vak}
 
       {gekozen && weergave !== 'dag' && (
         <section
@@ -397,11 +435,13 @@ export const OverlegAgendas = () => {
                     <span className="mijninkomen-tabel__klein">
                       ({punt.doel.toLowerCase()}, {punt.minuten} minuten, door {punt.door})
                     </span>
+                    {verwijderPuntKnop(punt, detailsMelding.toon)}
                   </li>
                 ))}
               </ul>
             </>
           )}
+          {detailsMelding.vak}
           {!isLosOverleg(gekozen.overleg.id) && (
             <p>
               <a href={overlegLink(gekozen.overleg.id, gekozen.datum)}>
@@ -435,6 +475,7 @@ export const OverlegAgendas = () => {
               <Button purpose="subtle" onClick={() => setGekozen(null)}>
                 Sluiten
               </Button>
+              {verwijderOverlegKnop(gekozen)}
             </div>
           )}
         </section>

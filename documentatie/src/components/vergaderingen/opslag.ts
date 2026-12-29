@@ -117,5 +117,34 @@ export const voegOverlegToe = async (overleg: NieuwOverleg) => {
   verander({ losseMomenten: [...stand!.losseMomenten, moment] });
 };
 
+/** Verwijdert iets via de API. Was het al weg (404), dan is dat ook goed: het resultaat is hetzelfde. */
+const verwijder = async (pad: string, geenRechten: string) => {
+  let antwoord: Response;
+  try {
+    antwoord = await fetch(pad, { method: 'DELETE', credentials: 'same-origin' });
+  } catch {
+    throw new Opslagfout({ algemeen: 'Er is geen verbinding. Probeer het opnieuw.' });
+  }
+  if (antwoord.ok || antwoord.status === 404) return;
+  if (antwoord.status === 401) {
+    window.location.assign('/inloggen/');
+    throw new Opslagfout({ algemeen: 'Je bent niet meer ingelogd.' });
+  }
+  if (antwoord.status === 403) throw new Opslagfout({ algemeen: geenRechten });
+  throw new Opslagfout({ algemeen: 'Verwijderen is niet gelukt. Probeer het later opnieuw.' });
+};
+
+/** Een beheerder verwijdert elk agendapunt, een lid alleen zijn eigen. De API controleert dat. */
+export const verwijderAgendapunt = async (id: string) => {
+  await verwijder(`/api/vergaderingen/agendapunten/${encodeURIComponent(id)}`, 'Je kunt alleen je eigen agendapunten verwijderen.');
+  verander({ agendapunten: stand!.agendapunten.filter((punt) => punt.id !== id) });
+};
+
+/** Alleen een beheerder verwijdert een los overleg. De API controleert dat. */
+export const verwijderOverleg = async (id: string) => {
+  await verwijder(`/api/vergaderingen/overleggen/${encodeURIComponent(id)}`, 'Alleen een beheerder kan een overleg verwijderen.');
+  verander({ losseMomenten: stand!.losseMomenten.filter((moment) => moment.overleg.id !== id) });
+};
+
 export const overlegLink = (id: string, datum: string) =>
   `/vergaderingen/overleg/?id=${encodeURIComponent(id)}&datum=${datum}`;

@@ -273,6 +273,79 @@ select.mijninkomen-formulier__invoer {
   border: 0;
 }
 
+/* Verwijderen: een kleine rode tekstknop naast een agendapunt of overleg. */
+.mijninkomen-verwijder {
+  margin-left: var(--mijninkomen-space-s);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mijninkomen-color-rood);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.mijninkomen-verwijder:hover {
+  text-decoration-thickness: 2px;
+}
+
+.mijninkomen-verwijder:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.mijninkomen-agenda__mijn .mijninkomen-verwijder,
+.mijninkomen-agenda__mijn .mijninkomen-verwijder-vraag {
+  margin-left: auto;
+}
+
+/* De vraag "Weet je het zeker?" op de plek van de verwijderknop. */
+.mijninkomen-verwijder-vraag {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-xs) var(--mijninkomen-space-s);
+  align-items: center;
+  margin-left: var(--mijninkomen-space-s);
+  padding: var(--mijninkomen-space-xs) var(--mijninkomen-space-s);
+  border-left: 4px solid var(--mijninkomen-color-rood);
+  background-color: var(--mijninkomen-color-grijs-vlak);
+  font-size: 0.875rem;
+}
+
+.mijninkomen-verwijder-vraag__tekst {
+  font-weight: 600;
+}
+
+.mijninkomen-verwijder-vraag__tekst:focus-visible,
+.mijninkomen-verwijder-vraag button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.mijninkomen-verwijder-vraag button {
+  padding: 0.25em 0.75em;
+  border-radius: var(--mijninkomen-border-radius);
+  font: inherit;
+  cursor: pointer;
+}
+
+.mijninkomen-verwijder-vraag__ja {
+  border: 1px solid var(--mijninkomen-color-rood);
+  background-color: var(--mijninkomen-color-rood);
+  color: var(--mijninkomen-color-wit);
+}
+
+.mijninkomen-verwijder-vraag__ja[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.mijninkomen-verwijder-vraag__nee {
+  border: 1px solid var(--mijninkomen-border-color);
+  background-color: var(--mijninkomen-color-wit);
+  color: inherit;
+}
+
 /* Kleuren per overleg */
 .mijninkomen-agenda__item--stuurgroep,
 .mijninkomen-agenda__stip--stuurgroep {

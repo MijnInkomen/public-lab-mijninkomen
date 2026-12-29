@@ -64,7 +64,7 @@ export interface Vergaderingen {
   losseMomenten: Moment[];
   agendapunten: Agendapunt[];
   verslagen: Verslag[];
-  /** Mag deze bezoeker overleggen toevoegen? */
+  /** Mag deze bezoeker overleggen toevoegen en alles verwijderen? */
   isBeheerder: boolean;
 }
 
