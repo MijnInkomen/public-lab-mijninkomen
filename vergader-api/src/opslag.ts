@@ -63,6 +63,13 @@ export interface Opslag {
   haalAllesOp: () => Promise<Vergaderingen>;
   slaAgendapuntOp: (punt: NieuwAgendapunt, indiener: Indiener) => Promise<Agendapunt>;
   slaOverlegOp: (overleg: NieuwOverleg, indiener: Indiener) => Promise<Moment>;
+  /**
+   * Verwijdert een agendapunt. Met indienerId alleen als dat lid het punt zelf aandroeg;
+   * zonder indienerId (een beheerder) elk punt.
+   */
+  verwijderAgendapunt: (id: string, indienerId?: string) => Promise<'verwijderd' | 'niet-gevonden' | 'niet-van-jou'>;
+  /** Verwijdert een los overleg. Een vast overleg kan zo niet weg. Geeft false als het er niet (meer) is. */
+  verwijderLosOverleg: (id: string) => Promise<boolean>;
   /** Vult een lege database met de startgegevens. Staat er al iets in, dan gebeurt er niets. */
   vulAlsLeeg: (gegevens: Startgegevens) => Promise<boolean>;
   sluit: () => Promise<void>;
@@ -198,6 +205,23 @@ export const maakOpslag = async (databaseUrl: string): Promise<Opslag> => {
         ],
       );
       return naarMoment(rows[0]);
+    },
+
+    verwijderAgendapunt: async (id, indienerId) => {
+      const { rowCount } = await pool.query(
+        'DELETE FROM agendapunten WHERE id = $1 AND ($2::text IS NULL OR indiener_id = $2)',
+        [id, indienerId ?? null],
+      );
+      if (rowCount) return 'verwijderd';
+      // Niets verwijderd: bestaat het punt niet, of is het van iemand anders?
+      const { rowCount: bestaat } = await pool.query('SELECT 1 FROM agendapunten WHERE id = $1', [id]);
+      return bestaat ? 'niet-van-jou' : 'niet-gevonden';
+    },
+
+    verwijderLosOverleg: async (id) => {
+      // Alleen een overleg met één datum. Een vast overleg (met herhaalregel) blijft staan.
+      const { rowCount } = await pool.query('DELETE FROM overleggen WHERE id = $1 AND eenmalig_op IS NOT NULL', [id]);
+      return Boolean(rowCount);
     },
 
     vulAlsLeeg: async (gegevens) => {
