@@ -1,51 +1,1098 @@
-/* Agenda's op de pagina Vergaderingen. */
-.mijninkomen-agenda-kaarten {
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  margin-block-start: var(--basis-space-block-3xl);
-}
+/* stylelint-disable selector-class-pattern */
 
-/* Agendakaart */
-.mijninkomen-agenda-kaart {
-  --utrecht-heading-3-color: var(--basis-heading-color);
-  --utrecht-heading-3-font-size: 1.375rem;
-  --utrecht-heading-3-margin-block-end: var(--basis-space-block-lg);
-  --utrecht-heading-3-margin-block-start: 0;
-  --utrecht-heading-4-color: var(--basis-heading-color);
-  --utrecht-heading-4-font-size: 1.125rem;
-  --utrecht-heading-4-margin-block-end: var(--basis-space-block-md);
-  --utrecht-heading-4-margin-block-start: var(--basis-space-block-2xl);
+/*
+ * Vergaderondersteuning: de agenda's en de pagina per overleg.
+ * Overgenomen uit het prototype van 17 december. De kleuren volgen de huisstijl van MijnInkomen.
+ */
+.mijninkomen-agenda,
+.mijninkomen-overleg {
+  --mijninkomen-space-xs: 0.25rem;
+  --mijninkomen-space-s: 0.5rem;
+  --mijninkomen-space-m: 1rem;
+  --mijninkomen-space-l: 1.5rem;
+  --mijninkomen-space-xl: 2.5rem;
+  --mijninkomen-border-radius: 8px;
+  --mijninkomen-radius-groot: 12px;
+  --mijninkomen-color-wit: #fff;
+  --mijninkomen-color-groen: #216b50;
+  --mijninkomen-color-groen-donker: #174c39;
+  --mijninkomen-color-groen-licht: #e6f0ec;
+  --mijninkomen-color-blauw: #003976;
+  --mijninkomen-color-blauw-licht: #e3ecf6;
+  --mijninkomen-color-geel: #e8b547;
+  --mijninkomen-color-geel-licht: #fbf1d9;
+  --mijninkomen-color-geel-donker: #7a5c0e;
+  --mijninkomen-color-rood: #a52a35;
+  --mijninkomen-color-grijs: #4a5651;
+  --mijninkomen-color-grijs-donker: #1f2a26;
+  --mijninkomen-color-grijs-vlak: #f4f4f1;
+  --mijninkomen-border-color: #d9dcd7;
+  --mijninkomen-document-color: var(--mijninkomen-color-grijs-donker);
+  --mijninkomen-heading-color: var(--mijninkomen-color-groen-donker);
+  --mijninkomen-link-color: var(--mijninkomen-color-groen);
+  --mijninkomen-text-subtle-color: var(--mijninkomen-color-grijs);
+  --mijninkomen-focus-outline-color: var(--mijninkomen-color-grijs-donker);
+  --mijninkomen-form-border-color: #8a948f;
+  --mijninkomen-form-error-color: var(--mijninkomen-color-rood);
+  --agenda-lijn: var(--mijninkomen-border-color);
 
-  background-color: #fff;
-  border: 1px solid var(--basis-color-default-border-subtle);
-  border-radius: var(--basis-border-radius-md);
   font-size: 1.0625rem;
+}
+
+/* Algemeen */
+.mijninkomen-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.mijninkomen-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-m);
+}
+
+.mijninkomen-bovenkop {
+  margin: 0 0 var(--mijninkomen-space-xs);
+  color: var(--mijninkomen-text-subtle-color);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.mijninkomen-bovenkop--groen {
+  color: var(--mijninkomen-color-groen);
+}
+
+.mijninkomen-badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
   line-height: 1.6;
-  padding-block: 1.75rem;
-  padding-inline: 1.5rem;
+  white-space: nowrap;
+  vertical-align: middle;
 }
 
-.mijninkomen-agenda-kaart__gegevens {
+.mijninkomen-badge--voorbeeld {
+  border: 1px dashed var(--mijninkomen-text-subtle-color);
+  color: var(--mijninkomen-text-subtle-color);
+  background-color: var(--mijninkomen-color-wit);
+}
+
+.mijninkomen-agenda .mijninkomen-tabel__klein,
+.mijninkomen-overleg .mijninkomen-tabel__klein {
+  color: var(--mijninkomen-text-subtle-color);
+  font-size: 0.95rem;
+}
+
+.mijninkomen-home__vak {
+  padding: var(--mijninkomen-space-l) var(--mijninkomen-space-xl);
+  border: 1px solid var(--mijninkomen-border-color);
+  border-radius: var(--mijninkomen-radius-groot);
+  background-color: var(--mijninkomen-color-wit);
+}
+
+.mijninkomen-agenda .mijninkomen-home__sub,
+.mijninkomen-overleg .mijninkomen-home__sub {
+  margin: 0 0 var(--mijninkomen-space-m);
+  color: var(--mijninkomen-text-subtle-color);
+  font-size: 1rem;
+}
+
+.mijninkomen-c-sectie {
+  margin-bottom: var(--mijninkomen-space-xl);
+}
+
+.mijninkomen-c-twee {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--mijninkomen-space-l);
+}
+
+.mijninkomen-c-twee > * {
+  min-width: 0;
+}
+
+@media (width <= 48rem) {
+  .mijninkomen-c-twee {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mijninkomen-tabel-vak {
+  position: relative;
+  overflow-x: auto;
+  margin-top: var(--mijninkomen-space-m);
+  border: 1px solid var(--mijninkomen-border-color);
+  border-radius: var(--mijninkomen-radius-groot);
+  background-color: var(--mijninkomen-color-wit);
+}
+
+.mijninkomen-tabel-vak:focus-visible {
+  outline: 3px solid var(--mijninkomen-focus-outline-color);
+  outline-offset: 2px;
+}
+
+/* Formulieren */
+.mijninkomen-formulier__veld {
+  margin-bottom: var(--mijninkomen-space-l);
+}
+
+.mijninkomen-formulier__label {
+  display: block;
+  margin-bottom: var(--mijninkomen-space-xs);
+  color: var(--mijninkomen-heading-color);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.mijninkomen-formulier__uitleg {
+  margin: 0 0 var(--mijninkomen-space-l);
+  font-size: 1rem;
+}
+
+.mijninkomen-formulier__omschrijving {
+  margin: 0 0 var(--mijninkomen-space-s);
+  color: var(--mijninkomen-text-subtle-color);
+  font-size: 1rem;
+}
+
+.mijninkomen-formulier__invoer {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  border: 1px solid var(--mijninkomen-form-border-color);
+  border-radius: var(--mijninkomen-border-radius);
+  background-color: var(--mijninkomen-color-wit);
+  color: var(--mijninkomen-document-color);
+  font: inherit;
+  font-size: 1rem;
+}
+
+textarea.mijninkomen-formulier__invoer {
+  resize: vertical;
+}
+
+select.mijninkomen-formulier__invoer {
+  appearance: auto;
+}
+
+.mijninkomen-formulier__invoer:hover {
+  border-color: var(--mijninkomen-color-groen);
+}
+
+.mijninkomen-formulier__invoer--fout,
+.mijninkomen-formulier__invoer--fout:hover {
+  border: 2px solid var(--mijninkomen-form-error-color);
+}
+
+.mijninkomen-formulier__fout {
+  margin: 0 0 var(--mijninkomen-space-xs);
+  color: var(--mijninkomen-form-error-color);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.mijninkomen-formulier__groep {
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mijninkomen-formulier__groep legend {
+  padding: 0;
+}
+
+.mijninkomen-formulier__vakje {
+  display: flex;
+  gap: var(--mijninkomen-space-s);
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+}
+
+.mijninkomen-formulier__vakje input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--mijninkomen-color-groen);
+}
+
+.mijninkomen-init-paneel {
+  max-width: 44rem;
+  white-space: normal;
+}
+
+.mijninkomen-init-paneel .mijninkomen-formulier__invoer {
+  max-width: 32rem;
+}
+
+.mijninkomen-toevoegen {
+  margin: var(--mijninkomen-space-m) 0;
+  padding: var(--mijninkomen-space-l);
+  border: 1px solid var(--mijninkomen-border-color);
+  border-radius: var(--mijninkomen-radius-groot);
+  background-color: var(--mijninkomen-color-wit);
+}
+
+.mijninkomen-actie-form__kop {
+  margin: 0 0 var(--mijninkomen-space-m);
+  color: var(--mijninkomen-heading-color);
+  font-size: 1.1rem;
+}
+
+.mijninkomen-actie-form__kop:focus {
+  outline: none;
+}
+
+.mijninkomen-actie-form__kop:focus-visible {
+  outline: 3px solid var(--mijninkomen-focus-outline-color);
+  outline-offset: 2px;
+}
+
+.mijninkomen-actie-melding {
+  margin: var(--mijninkomen-space-s) 0 0;
+  padding: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  border-left: 4px solid var(--mijninkomen-color-groen);
+  background-color: var(--mijninkomen-color-groen-licht);
+  font-weight: 600;
+}
+
+.mijninkomen-actie-melding:not(:empty) {
+  margin-bottom: var(--mijninkomen-space-m);
+}
+
+.mijninkomen-actie-melding:empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Kleuren per overleg */
+.mijninkomen-agenda__item--stuurgroep,
+.mijninkomen-agenda__stip--stuurgroep {
+  --overleg-vlak: var(--mijninkomen-color-groen-licht);
+  --overleg-kleur: var(--mijninkomen-color-groen);
+  --overleg-tekst: var(--mijninkomen-color-groen-donker);
+}
+
+.mijninkomen-agenda__item--po-overleg,
+.mijninkomen-agenda__stip--po-overleg {
+  --overleg-vlak: var(--mijninkomen-color-blauw-licht);
+  --overleg-kleur: var(--mijninkomen-color-blauw);
+  --overleg-tekst: var(--mijninkomen-color-blauw);
+}
+
+.mijninkomen-agenda__item--community,
+.mijninkomen-agenda__stip--community {
+  --overleg-vlak: var(--mijninkomen-color-geel-licht);
+  --overleg-kleur: var(--mijninkomen-color-geel);
+  --overleg-tekst: var(--mijninkomen-color-grijs-donker);
+}
+
+/* Een los toegevoegd overleg is grijs met een stippellijn. */
+[class*="mijninkomen-agenda__item--los-"] {
+  --overleg-vlak: var(--mijninkomen-color-grijs-vlak);
+  --overleg-kleur: var(--mijninkomen-color-grijs);
+  --overleg-tekst: var(--mijninkomen-color-grijs-donker);
+
+  border-style: dashed;
+}
+
+.mijninkomen-agenda__kaart--stuurgroep {
+  --overleg-kleur: var(--mijninkomen-color-groen);
+}
+
+.mijninkomen-agenda__kaart--po-overleg {
+  --overleg-kleur: var(--mijninkomen-color-blauw);
+}
+
+.mijninkomen-agenda__kaart--community {
+  --overleg-kleur: var(--mijninkomen-color-geel);
+}
+
+/* Knoppenbalk boven de agenda */
+.mijninkomen-agenda__balk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-m);
+  align-items: center;
+  justify-content: space-between;
+  margin-block: var(--mijninkomen-space-l) var(--mijninkomen-space-s);
+}
+
+.mijninkomen-agenda__links,
+.mijninkomen-agenda__rechts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  align-items: center;
+}
+
+.mijninkomen-agenda__pijlen {
+  display: flex;
+  align-items: center;
+  gap: var(--mijninkomen-space-xs);
+}
+
+/* Vaste breedte, zodat de pijlen niet verspringen als de maandnaam langer of korter is. */
+.mijninkomen-agenda__pijlen .mijninkomen-agenda__periode {
+  min-width: 9.5em;
+  margin: 0;
+  text-align: center;
+}
+
+.mijninkomen-agenda__pijlen .nl-button {
+  --nl-button-padding-inline-start: var(--mijninkomen-space-s);
+  --nl-button-padding-inline-end: var(--mijninkomen-space-s);
+
+  border-radius: 50%;
+}
+
+.mijninkomen-agenda__links > .nl-button,
+.mijninkomen-agenda__schakelaar .nl-button {
+  --nl-button-padding-inline-start: var(--mijninkomen-space-m);
+  --nl-button-padding-inline-end: var(--mijninkomen-space-m);
+}
+
+.mijninkomen-agenda__filter {
+  display: flex;
+  gap: var(--mijninkomen-space-s);
+  align-items: center;
+}
+
+.mijninkomen-agenda__filter .mijninkomen-formulier__label {
   margin: 0;
 }
 
-.mijninkomen-agenda-kaart__gegevens dt {
-  color: var(--basis-color-accent-1-color-subtle);
-  font-size: 0.9375rem;
+.mijninkomen-agenda__filter .mijninkomen-formulier__invoer {
+  width: auto;
+}
+
+.mijninkomen-agenda__schakelaar {
+  display: flex;
+}
+
+.mijninkomen-agenda__schakelaar .nl-button {
+  border-radius: 0;
+}
+
+.mijninkomen-agenda__schakelaar .nl-button + .nl-button {
+  margin-inline-start: -2px;
+}
+
+.mijninkomen-agenda__schakelaar .nl-button:first-child {
+  border-radius: var(--mijninkomen-border-radius) 0 0 var(--mijninkomen-border-radius);
+}
+
+.mijninkomen-agenda__schakelaar .nl-button:last-child {
+  border-radius: 0 var(--mijninkomen-border-radius) var(--mijninkomen-border-radius) 0;
+}
+
+.mijninkomen-agenda__schakelaar .nl-button:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+/* Legenda */
+.mijninkomen-agenda__legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-xs) var(--mijninkomen-space-l);
+  margin: 0 0 var(--mijninkomen-space-m);
+  padding: 0;
+  list-style: none;
+  color: var(--mijninkomen-text-subtle-color);
+  font-size: 0.9rem;
+}
+
+.mijninkomen-agenda__legenda li {
+  display: flex;
+  gap: var(--mijninkomen-space-xs);
+  align-items: center;
+}
+
+.mijninkomen-agenda__stip {
+  display: inline-block;
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background-color: var(--overleg-kleur);
+}
+
+/* Maand */
+.mijninkomen-agenda__maand {
+  display: table;
+  width: 100%;
+  min-width: 42rem;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* Docusaurus geeft elke tweede tabelrij een achtergrond. In de kalender willen we dat niet. */
+.mijninkomen-agenda__maand tr,
+.mijninkomen-agenda__maand tr:nth-child(2n) {
+  background: none;
+  border: 0;
+}
+
+.mijninkomen-agenda__maand th {
+  padding: var(--mijninkomen-space-s) 0 var(--mijninkomen-space-xs);
+  border: 0;
+  border-bottom: 1px solid var(--agenda-lijn);
+  background: none;
+  color: var(--mijninkomen-text-subtle-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.mijninkomen-agenda__maand abbr {
+  text-decoration: none;
+}
+
+.mijninkomen-agenda__maand td {
+  height: 6.5rem;
+  padding: var(--mijninkomen-space-xs) var(--mijninkomen-space-xs) var(--mijninkomen-space-s);
+  border: 0;
+  border-right: 1px solid var(--agenda-lijn);
+  border-bottom: 1px solid var(--agenda-lijn);
+  vertical-align: top;
+  text-align: left;
+}
+
+/* Het weekend iets rustiger, zodat de werkdagen opvallen. */
+.mijninkomen-agenda__maand td:nth-child(n + 6) {
+  background-color: #fafaf8;
+}
+
+.mijninkomen-agenda__maand tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.mijninkomen-agenda__maand td:last-child {
+  border-right: 0;
+}
+
+.mijninkomen-agenda__dagnummer {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  min-height: 0;
+  margin: 0 0 var(--mijninkomen-space-xs);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: var(--mijninkomen-document-color);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mijninkomen-agenda__dagnummer:hover {
+  background-color: var(--mijninkomen-color-grijs-vlak);
+}
+
+.mijninkomen-agenda__dag--anders .mijninkomen-agenda__dagnummer {
+  color: var(--mijninkomen-text-subtle-color);
   font-weight: 400;
-  margin-block-start: var(--basis-space-block-md);
 }
 
-.mijninkomen-agenda-kaart__gegevens dt:first-child {
-  margin-block-start: 0;
+.mijninkomen-agenda__dag--vandaag .mijninkomen-agenda__dagnummer,
+.mijninkomen-agenda__dag--vandaag .mijninkomen-agenda__weeknummer {
+  background-color: var(--mijninkomen-color-groen);
+  color: var(--mijninkomen-color-wit);
 }
 
-.mijninkomen-agenda-kaart__gegevens dd {
+.mijninkomen-agenda__dag--vandaag .mijninkomen-agenda__weekdag {
+  color: var(--mijninkomen-color-groen);
+}
+
+/* Een overleg in de maand of week: één regel per overleg, zoals in een gewone agenda-app. Te lange namen krijgen puntjes. */
+.mijninkomen-agenda .mijninkomen-agenda__item {
+  display: flex;
+  gap: 0.35em;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0 0 3px;
+  padding: 0.2rem 0.45rem;
+  overflow: hidden;
+  background-color: var(--overleg-vlak);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--overleg-tekst);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mijninkomen-agenda .mijninkomen-agenda__item[aria-pressed="true"] {
+  border-color: var(--overleg-kleur);
+  box-shadow: 0 0 0 1px var(--overleg-kleur);
+}
+
+/* In de smalle maandvakjes is de kleur van het vlak genoeg. Het bolletje staat alleen in de week. */
+.mijninkomen-agenda__maand .mijninkomen-agenda__item {
+  gap: 0.3em;
+  padding-inline: 0.35rem;
+}
+
+.mijninkomen-agenda__maand .mijninkomen-agenda__item::before {
+  display: none;
+}
+
+.mijninkomen-agenda__item::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background-color: var(--overleg-kleur);
+}
+
+.mijninkomen-agenda__item:hover {
+  filter: brightness(0.96);
+}
+
+.mijninkomen-agenda__item:hover .mijninkomen-agenda__naam {
+  text-decoration: underline;
+}
+
+.mijninkomen-agenda__naam {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.mijninkomen-agenda__tijd {
+  flex: none;
+}
+
+.mijninkomen-agenda__dagnummer:focus-visible,
+.mijninkomen-agenda__item:focus-visible {
+  outline: 3px solid var(--mijninkomen-focus-outline-color);
+  outline-offset: 2px;
+}
+
+/* Week */
+.mijninkomen-agenda__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--agenda-lijn);
+  border-radius: var(--mijninkomen-radius-groot);
+  background-color: var(--mijninkomen-color-wit);
+}
+
+.mijninkomen-agenda__week > li {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   margin: 0;
 }
 
-.mijninkomen-agenda-kaart__agenda {
+/* Docusaurus geeft elk lijst-item na het eerste een marge. In rasters staat dan niet alles gelijk. */
+.mijninkomen-agenda__week > li + li,
+.mijninkomen-agenda__dag > li + li,
+.mijninkomen-agenda__mijn li + li,
+.mijninkomen-c-agendas > li + li,
+.mijninkomen-cyclus > li + li,
+.mijninkomen-agenda__legenda > li + li {
+  margin-top: 0;
+}
+
+.mijninkomen-agenda__week > li + li {
+  border-left: 1px solid var(--agenda-lijn);
+}
+
+/* In de week is er ruimte: de naam mag onder de tijd, in plaats van met puntjes. */
+.mijninkomen-agenda__week .mijninkomen-agenda__item {
+  flex-wrap: wrap;
+  white-space: normal;
+}
+
+/* Dubbele klasse: Docusaurus geeft de eerste kop in een lijst anders een eigen marge. */
+.mijninkomen-agenda__week .mijninkomen-agenda__weekkop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin: 0;
-  padding-inline-start: 1.875rem;
+  padding: var(--mijninkomen-space-s) 0;
+  border-bottom: 1px solid var(--agenda-lijn);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.mijninkomen-agenda__weekdag {
+  color: var(--mijninkomen-text-subtle-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mijninkomen-agenda__weeknummer {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: var(--mijninkomen-document-color);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.mijninkomen-agenda__weekinhoud {
+  min-height: 12rem;
+  padding: var(--mijninkomen-space-xs);
+}
+
+@media (width <= 60rem) {
+  .mijninkomen-agenda__week {
+    grid-template-columns: 1fr;
+  }
+
+  .mijninkomen-agenda__week > li {
+    flex-direction: row;
+  }
+
+  .mijninkomen-agenda__week > li + li {
+    border-left: 0;
+    border-top: 1px solid var(--agenda-lijn);
+  }
+
+  .mijninkomen-agenda__weekkop {
+    flex: none;
+    width: 4.5rem;
+    border-bottom: 0;
+  }
+
+  .mijninkomen-agenda__weekinhoud {
+    flex: 1;
+    min-height: 0;
+    padding: var(--mijninkomen-space-s);
+  }
+}
+
+/* Dag en details */
+.mijninkomen-agenda__leeg {
+  margin: 0;
+  color: var(--mijninkomen-text-subtle-color);
+  font-size: 0.95rem;
+}
+
+.mijninkomen-agenda__dag {
+  display: grid;
+  gap: var(--mijninkomen-space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+ * Kaarten met een gekleurd balkje. Het balkje is een los vlak (::before) dat de kaart met
+ * overflow: hidden afsnijdt. Zo blijft het recht, in plaats van mee te buigen met de ronde hoek.
+ */
+.mijninkomen-agenda__dag > li,
+.mijninkomen-agenda__details,
+.mijninkomen-agendapunt {
+  position: relative;
+  overflow: hidden;
+}
+
+.mijninkomen-agenda__dag > li::before,
+.mijninkomen-agenda__details::before,
+.mijninkomen-agendapunt::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 6px;
+  background-color: var(--overleg-kleur, var(--mijninkomen-color-groen));
+  content: "";
+}
+
+.mijninkomen-agenda__dag > li,
+.mijninkomen-agenda__details {
+  max-width: 48rem;
+  margin: 0;
+  padding: var(--mijninkomen-space-l) var(--mijninkomen-space-l) var(--mijninkomen-space-l) calc(var(--mijninkomen-space-l) + 6px);
+  border: 1px solid var(--mijninkomen-border-color);
+  border-radius: var(--mijninkomen-radius-groot);
+  background-color: var(--mijninkomen-color-wit);
+}
+
+.mijninkomen-agenda__details {
+  margin-top: var(--mijninkomen-space-l);
+  box-shadow: 0 4px 16px rgb(31 42 38 / 8%);
+}
+
+.mijninkomen-agenda__dag > li > .nl-heading,
+.mijninkomen-agenda__details > .nl-heading {
+  margin: 0 0 var(--mijninkomen-space-s);
+}
+
+.mijninkomen-agenda__details > .nl-heading:focus {
+  outline: none;
+}
+
+/* Wanneer, waar en wie in een rustig grijs vlak. */
+.mijninkomen-agenda__gegevens {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--mijninkomen-space-xs) var(--mijninkomen-space-l);
+  margin: 0 0 var(--mijninkomen-space-l);
+  padding: var(--mijninkomen-space-m);
+  border-radius: var(--mijninkomen-border-radius);
+  background-color: var(--mijninkomen-color-grijs-vlak);
+  font-size: 1rem;
+}
+
+.mijninkomen-agenda__gegevens dt {
+  color: var(--mijninkomen-text-subtle-color);
+  font-weight: 600;
+}
+
+.mijninkomen-agenda__gegevens dd {
+  margin: 0;
+}
+
+.mijninkomen-agenda__details .mijninkomen-formulier__label,
+.mijninkomen-agenda__dag .mijninkomen-formulier__label {
+  margin-top: var(--mijninkomen-space-m);
+}
+
+.mijninkomen-agenda__punten {
+  margin: var(--mijninkomen-space-xs) 0 var(--mijninkomen-space-m);
+  padding-left: var(--mijninkomen-space-l);
+}
+
+.mijninkomen-agenda__punten li + li {
+  margin-top: var(--mijninkomen-space-xs);
+}
+
+.mijninkomen-agenda__details > .mijninkomen-button-group {
+  margin-top: var(--mijninkomen-space-l);
+  padding-top: var(--mijninkomen-space-m);
+  border-top: 1px solid var(--mijninkomen-border-color);
+}
+
+/* Agendapunt aandragen */
+.mijninkomen-agenda__aandragen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-xs) var(--mijninkomen-space-s);
+  align-items: center;
+  justify-content: flex-end;
+  margin-block: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  font-size: 1rem;
+}
+
+.mijninkomen-agenda__aandragen p {
+  margin: 0;
+  color: var(--mijninkomen-text-subtle-color);
+}
+
+.mijninkomen-agendapunt {
+  max-width: 44rem;
+  margin: var(--mijninkomen-space-m) 0 var(--mijninkomen-space-l);
+  padding: var(--mijninkomen-space-l) var(--mijninkomen-space-l) var(--mijninkomen-space-l) calc(var(--mijninkomen-space-l) + 6px);
+  border: 1px solid var(--mijninkomen-border-color);
+  border-radius: var(--mijninkomen-radius-groot);
+  background-color: var(--mijninkomen-color-wit);
+}
+
+/* In de details van een overleg staat het formulier al in een gekleurde kaart. */
+.mijninkomen-agenda__details .mijninkomen-agendapunt {
+  margin-bottom: 0;
+  padding-left: var(--mijninkomen-space-l);
+  background-color: var(--mijninkomen-color-grijs-vlak);
+}
+
+.mijninkomen-agenda__details .mijninkomen-agendapunt::before {
+  display: none;
+}
+
+.mijninkomen-agendapunt__twee {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0 var(--mijninkomen-space-m);
+}
+
+/* Jouw agendapunten */
+.mijninkomen-agenda__mijn {
+  margin-bottom: var(--mijninkomen-space-l);
+}
+
+.mijninkomen-agenda__mijn ul {
+  display: grid;
+  gap: var(--mijninkomen-space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mijninkomen-agenda__mijn li {
+  display: flex;
+  gap: var(--mijninkomen-space-s);
+  align-items: baseline;
+  padding: var(--mijninkomen-space-s) var(--mijninkomen-space-m);
+  border: 1px solid var(--mijninkomen-border-color);
+  border-radius: var(--mijninkomen-border-radius);
+}
+
+.mijninkomen-agenda__mijn strong,
+.mijninkomen-agenda__mijn .mijninkomen-tabel__klein {
+  display: block;
+}
+
+/* Verslag */
+.mijninkomen-verslag {
+  margin: var(--mijninkomen-space-m) 0;
+  padding-top: var(--mijninkomen-space-m);
+  border-top: 1px solid var(--mijninkomen-border-color);
+}
+
+.mijninkomen-verslag__lijst {
+  margin: 0 0 var(--mijninkomen-space-m);
+  padding-left: 1.25rem;
+}
+
+.mijninkomen-verslag__opbouw dt {
+  color: var(--mijninkomen-heading-color);
+  font-weight: 700;
+}
+
+.mijninkomen-verslag__opbouw dd {
+  margin: 0 0 var(--mijninkomen-space-s);
+  color: var(--mijninkomen-text-subtle-color);
+}
+
+.mijninkomen-verslag__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-m);
+}
+
+/* Vaste overleggen */
+.mijninkomen-agenda > .mijninkomen-c-sectie {
+  margin-top: var(--mijninkomen-space-xl);
+}
+
+.mijninkomen-c-sectie > .nl-heading {
+  margin-bottom: var(--mijninkomen-space-s);
+}
+
+.mijninkomen-c-agendas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--mijninkomen-space-m);
+  margin: var(--mijninkomen-space-m) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+ * Subgrid: titel, gegevens en "Vaste agenda" staan in alle kaarten op dezelfde hoogte.
+ * Klap je één agenda open, dan groeit alleen de onderste rij; de rest blijft op zijn plek.
+ */
+.mijninkomen-c-agendas > li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
+  margin: 0;
+  padding: var(--mijninkomen-space-l);
+  border: 1px solid var(--mijninkomen-border-color);
+  border-radius: var(--mijninkomen-radius-groot);
+  background-color: var(--mijninkomen-color-wit);
+}
+
+/* Een bolletje in de kleur van het overleg, net als in de legenda en de kalender. */
+.mijninkomen-c-agendas > li > .nl-heading {
+  display: flex;
+  gap: var(--mijninkomen-space-s);
+  align-items: center;
+  margin: 0 0 var(--mijninkomen-space-m);
+}
+
+.mijninkomen-c-agendas > li > .nl-heading::before {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: var(--overleg-kleur);
+  content: "";
+}
+
+.mijninkomen-c-agendas dl {
+  margin: 0 0 var(--mijninkomen-space-m);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+/* Elk label hoort zichtbaar bij de waarde eronder: weinig ruimte ertussen, meer ruimte erboven. */
+.mijninkomen-c-agendas dt {
+  margin: var(--mijninkomen-space-m) 0 0;
+  color: var(--mijninkomen-text-subtle-color);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.mijninkomen-c-agendas dt:first-child {
+  margin-top: 0;
+}
+
+.mijninkomen-c-agendas dd {
+  margin: 0;
+}
+
+.mijninkomen-c-agendas details {
+  align-self: start;
+  margin: 0;
+  padding: var(--mijninkomen-space-s) 0 0;
+  border: 0;
+  border-top: 1px solid var(--mijninkomen-border-color);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.mijninkomen-c-agendas summary {
+  color: var(--mijninkomen-link-color);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Gewone cijfers. Docusaurus maakt van een lijst in een lijst anders i, ii, iii. */
+.mijninkomen-c-agendas ol {
+  margin: var(--mijninkomen-space-s) 0 0;
+  padding-left: var(--mijninkomen-space-l);
+  font-size: 1rem;
+  list-style-type: decimal;
+}
+
+.mijninkomen-c-agendas ol li + li {
+  margin-top: var(--mijninkomen-space-xs);
+}
+
+/* Pagina per overleg */
+.mijninkomen-overleg > .utrecht-paragraph--lead {
+  margin-block: var(--mijninkomen-space-s) var(--mijninkomen-space-l);
+}
+
+.mijninkomen-overleg .mijninkomen-agenda__gegevens + .nl-button {
+  margin-top: var(--mijninkomen-space-xs);
+}
+
+.mijninkomen-overleg .nl-button + .mijninkomen-home__sub {
+  margin-top: var(--mijninkomen-space-s);
+}
+
+.mijninkomen-cyclus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mijninkomen-space-s);
+  margin: 0 0 var(--mijninkomen-space-l);
+  padding: 0;
+  list-style: none;
+}
+
+.mijninkomen-cyclus__stap {
+  margin: 0;
+}
+
+.mijninkomen-cyclus__stap a {
+  display: inline-flex;
+  gap: var(--mijninkomen-space-s);
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--mijninkomen-space-m);
+  border: 1px solid var(--mijninkomen-border-color);
+  border-radius: 999px;
+  background-color: var(--mijninkomen-color-wit);
+  color: var(--mijninkomen-color-grijs-donker);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mijninkomen-cyclus__stap a:focus-visible {
+  outline: 3px solid var(--mijninkomen-focus-outline-color);
+  outline-offset: 2px;
+}
+
+.mijninkomen-cyclus__nummer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background-color: var(--mijninkomen-color-grijs-vlak);
+  font-size: 0.85rem;
+}
+
+.mijninkomen-cyclus__stap--klaar .mijninkomen-cyclus__nummer {
+  background-color: var(--mijninkomen-color-groen-licht);
+  color: var(--mijninkomen-color-groen-donker);
+}
+
+.mijninkomen-cyclus__stap--nu a {
+  border-color: var(--mijninkomen-color-groen-donker);
+  background-color: var(--mijninkomen-color-groen-donker);
+  color: var(--mijninkomen-color-wit);
+}
+
+.mijninkomen-cyclus__stap--nu .mijninkomen-cyclus__nummer {
+  background-color: var(--mijninkomen-color-wit);
+  color: var(--mijninkomen-color-groen-donker);
+}
+
+.mijninkomen-cyclus__nu {
+  padding: 0 var(--mijninkomen-space-xs);
+  border-radius: 4px;
+  background-color: var(--mijninkomen-color-wit);
+  color: var(--mijninkomen-color-groen-donker);
+  font-size: 0.75rem;
+}
+
+.mijninkomen-cyclus__vak {
+  margin-bottom: var(--mijninkomen-space-l);
+  scroll-margin-top: calc(var(--ifm-navbar-height, 4rem) + var(--mijninkomen-space-l));
+}
+
+.mijninkomen-cyclus__vak > .nl-heading {
+  margin-top: 0;
+  margin-bottom: var(--mijninkomen-space-xs);
+}
+
+.mijninkomen-cyclus__agenda {
+  margin: 0 0 var(--mijninkomen-space-m);
+  padding-left: 1.25rem;
+}
+
+@media (width <= 48rem) {
+  .mijninkomen-home__vak {
+    padding: var(--mijninkomen-space-m);
+  }
 }

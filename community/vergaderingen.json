@@ -1,11 +1,14 @@
 {
   "overleggen": [
     {
-      "id": "stuurgroepoverleg",
+      "id": "stuurgroep",
       "naam": "Stuurgroepoverleg",
+      "kort": "Stuurgroep",
       "wie": "Vertegenwoordigers van de gemeenten en het programmateam",
-      "hoeVaak": "Elke maand",
-      "volgendeKeer": "12 november 2026, 10.00–11.30 uur, Online",
+      "hoeVaak": "Elke maand, op de tweede donderdag",
+      "tijd": "10.00–11.30 uur",
+      "waar": "Online",
+      "herhaling": { "soort": "nde-weekdag", "n": 2, "weekdag": 4 },
       "agenda": [
         "Opening en vaststellen agenda",
         "Besluiten en acties vorige keer",
@@ -16,11 +19,14 @@
       ]
     },
     {
-      "id": "product-owner-overleg",
+      "id": "po-overleg",
       "naam": "Product Owner-overleg",
+      "kort": "PO-overleg",
       "wie": "De Product Owners van de gemeenten",
-      "hoeVaak": "Elke twee weken",
-      "volgendeKeer": "17 november 2026, 14.00–15.00 uur, Online",
+      "hoeVaak": "Elke twee weken, op dinsdag",
+      "tijd": "14.00–15.00 uur",
+      "waar": "Online",
+      "herhaling": { "soort": "om-de-twee-weken", "start": "2026-11-17" },
       "agenda": [
         "Wat is er opgeleverd?",
         "Wat staat er in de volgende sprint?",
@@ -29,16 +35,62 @@
       ]
     },
     {
-      "id": "community-sessie",
+      "id": "community",
       "naam": "Community-sessie",
+      "kort": "Community",
       "wie": "Alle communityleden",
-      "hoeVaak": "Elk kwartaal",
-      "volgendeKeer": "25 november 2026, 15.00–16.30 uur, Utrecht en online",
+      "hoeVaak": "Elk kwartaal, op de vierde woensdag",
+      "tijd": "15.00–16.30 uur",
+      "waar": "Utrecht en online",
+      "herhaling": { "soort": "nde-weekdag", "n": 4, "weekdag": 3, "maanden": [2, 5, 8, 11] },
       "agenda": [
         "Nieuws uit de samenwerking",
         "Demo van nieuwe functies",
         "Ervaringen delen per gemeente",
         "Vragen en ideeën"
+      ]
+    }
+  ],
+  "agendapunten": [
+    {
+      "overlegId": "po-overleg",
+      "onderwerp": "Planning van de eerste release in 2027",
+      "toelichting": "Welke epics gaan mee in de eerste release, en wat schuift door?",
+      "doel": "Meedenken",
+      "minuten": 15,
+      "door": "Mark Visser"
+    },
+    {
+      "overlegId": "community",
+      "onderwerp": "Ingezonden vragen en ideeën",
+      "toelichting": "Vast agendapunt: het programmateam bespreekt de nieuwe vragen en ideeën bij de roadmap.",
+      "doel": "Informeren",
+      "minuten": 15,
+      "door": "Programmateam"
+    }
+  ],
+  "verslagen": [
+    {
+      "overlegId": "stuurgroep",
+      "datum": "2026-11-12",
+      "bron": "Teams",
+      "door": "Programmateam",
+      "samenvatting": "De stuurgroep besprak de voortgang van de roadmap en de nieuwe initiatieven. De planning voor 2027 en de manier van beoordelen van initiatieven zijn vastgelegd.",
+      "besluiten": [
+        "De jaarplanning voor 2027 wordt in januari vastgesteld.",
+        "Nieuwe initiatieven worden voortaan elk kwartaal beoordeeld."
+      ],
+      "acties": [
+        {
+          "actie": "Concept-jaarplanning 2027 delen met de stuurgroep",
+          "eigenaar": "Programmateam",
+          "streefdatum": "2026-12-18"
+        },
+        {
+          "actie": "Initiatieven van het afgelopen kwartaal klaarzetten voor beoordeling",
+          "eigenaar": "Programmateam",
+          "streefdatum": "2027-01-08"
+        }
       ]
     }
   ]

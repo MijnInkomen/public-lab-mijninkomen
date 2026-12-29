@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 interface Gebruiker {
   email?: string;
   groups?: string[];
+  preferredUsername?: string;
 }
 
 // Eén gedeelde vraag aan de server: alle componenten gebruiken dezelfde uitkomst.
@@ -31,6 +32,12 @@ const useGebruiker = () => {
 
 // Alleen voor wat je ziet (menu-items). De echte beveiliging zit in Nginx en de API.
 export const useIngelogd = () => useGebruiker() !== null;
+
+/** De naam waarmee iemand bijvoorbeeld een agendapunt aandraagt. */
+export const useGebruikersnaam = () => {
+  const gebruiker = useGebruiker();
+  return gebruiker?.preferredUsername ?? gebruiker?.email ?? 'Communitylid';
+};
 
 /** Alleen voor de weergave. Nginx en de API controleren de rol zelf. */
 export const useIsAdmin = () => useGebruiker()?.groups?.includes('admin') ?? false;
