@@ -1,4 +1,6 @@
 .env
+# Eigen Docker-instellingen per laptop (bijv. databasepoorten openzetten)
+docker-compose.override.yml
 node_modules/
 dist/
 build/
