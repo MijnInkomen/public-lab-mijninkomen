@@ -2,7 +2,6 @@ import { Button } from '@nl-design-system-candidate/button-react/css';
 import { Heading } from '@nl-design-system-candidate/heading-react/css';
 import { Paragraph } from '@utrecht/component-library-react/dist/css-module';
 import { useEffect, useRef, useState } from 'react';
-import { useGebruikersnaam } from '../useIngelogd';
 import { AgendapuntFormulier } from './AgendapuntFormulier';
 import { hoofdletter, maandagVan, naarDatum, naarIso, opmaak, plusDagen, vandaag, voluit } from './datums';
 import { OverlegGegevens, PijlIcoon, PlusIcoon, Verslag } from './Onderdelen';
@@ -28,7 +27,6 @@ const laatsteVanMaand = (eerste: string) => {
 
 export const OverlegAgendas = () => {
   const gegevens = useVergaderingen();
-  const naam = useGebruikersnaam();
   const [weergave, setWeergave] = useState<Weergave>('maand');
   const [dag, setDag] = useState(vandaag);
   const [filter, setFilter] = useState('');
@@ -46,9 +44,9 @@ export const OverlegAgendas = () => {
 
   if (!gegevens) return <Paragraph>De agenda&apos;s worden geladen…</Paragraph>;
 
-  const { overleggen, losseMomenten, agendapunten, verslagen } = gegevens;
+  const { overleggen, losseMomenten, agendapunten, verslagen, isBeheerder } = gegevens;
   const nu = vandaag();
-  const mijnPunten = agendapunten.filter((punt) => punt.door === naam);
+  const mijnPunten = agendapunten.filter((punt) => punt.vanMij);
 
   // De periode die je ziet. In de maand vullen we aan tot hele weken, van maandag tot en met zondag.
   const eersteVanMaand = `${dag.slice(0, 8)}01`;
@@ -318,19 +316,22 @@ export const OverlegAgendas = () => {
         >
           Agendapunt aandragen
         </Button>
-        <Button
-          ref={toevoegenKnop}
-          purpose="subtle"
-          iconStart={<PlusIcoon />}
-          aria-expanded={overlegToevoegen}
-          aria-controls="overleg-paneel"
-          onClick={() => {
-            setMelding('');
-            setOverlegToevoegen(!overlegToevoegen);
-          }}
-        >
-          Overleg toevoegen
-        </Button>
+        {/* Alleen een beheerder voegt overleggen toe. De API controleert dat ook. */}
+        {isBeheerder && (
+          <Button
+            ref={toevoegenKnop}
+            purpose="subtle"
+            iconStart={<PlusIcoon />}
+            aria-expanded={overlegToevoegen}
+            aria-controls="overleg-paneel"
+            onClick={() => {
+              setMelding('');
+              setOverlegToevoegen(!overlegToevoegen);
+            }}
+          >
+            Overleg toevoegen
+          </Button>
+        )}
       </div>
       <p role="status" className="mijninkomen-actie-melding">
         {melding}

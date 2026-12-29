@@ -1,9 +1,7 @@
 import { Button } from '@nl-design-system-candidate/button-react/css';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
-import { useGebruikersnaam } from '../useIngelogd';
 import { hoofdletter, plusDagen, vandaag, voluit } from './datums';
-import { VoorbeeldLabel } from './Onderdelen';
-import { draagAgendapuntAan, momentenTussen } from './opslag';
+import { draagAgendapuntAan, momentenTussen, Opslagfout } from './opslag';
 import type { Doel, Overleg } from './types';
 
 const DOELEN: { doel: Doel; uitleg: string }[] = [
@@ -21,7 +19,6 @@ interface Props {
 }
 
 export const AgendapuntFormulier = ({ overleggen, overlegId: beginOverleg, datum: beginDatum, klaar }: Props) => {
-  const naam = useGebruikersnaam();
   const [overlegId, setOverlegId] = useState(beginOverleg);
   const [gekozenDatum, setDatum] = useState(beginDatum ?? '');
   const [onderwerp, setOnderwerp] = useState('');
@@ -29,7 +26,10 @@ export const AgendapuntFormulier = ({ overleggen, overlegId: beginOverleg, datum
   const [doel, setDoel] = useState<Doel>('Informeren');
   const [minuten, setMinuten] = useState('10');
   const [fout, setFout] = useState('');
+  const [algemeneFout, setAlgemeneFout] = useState('');
+  const [bezig, setBezig] = useState(false);
   const kopRef = useRef<HTMLHeadingElement>(null);
+  const foutRef = useRef<HTMLParagraphElement>(null);
   const onderwerpRef = useRef<HTMLInputElement>(null);
 
   // Je kiest uit de eerstvolgende vier keer van het gekozen overleg.
@@ -40,23 +40,36 @@ export const AgendapuntFormulier = ({ overleggen, overlegId: beginOverleg, datum
 
   useEffect(() => kopRef.current?.focus(), []);
 
-  const verstuur = (event: FormEvent) => {
+  const verstuur = async (event: FormEvent) => {
     event.preventDefault();
+    if (bezig) return;
     if (!onderwerp.trim()) {
       setFout('Vul het onderwerp in.');
       onderwerpRef.current?.focus();
       return;
     }
     const overleg = overleggen.find((o) => o.id === overlegId)!;
-    draagAgendapuntAan({
-      overlegId,
-      datum,
-      onderwerp: onderwerp.trim(),
-      toelichting: toelichting.trim(),
-      doel,
-      minuten: Number(minuten),
-      door: naam,
-    });
+    setBezig(true);
+    setAlgemeneFout('');
+    try {
+      await draagAgendapuntAan({
+        overlegId,
+        datum,
+        onderwerp: onderwerp.trim(),
+        toelichting: toelichting.trim(),
+        doel,
+        minuten: Number(minuten),
+      });
+    } catch (e) {
+      // De API controleert alles opnieuw. Een fout bij het onderwerp tonen we bij dat veld, de rest bovenaan.
+      const { onderwerp: onderwerpFout, ...rest } = e instanceof Opslagfout ? e.fouten : { algemeen: 'Er ging iets mis.' };
+      setFout(onderwerpFout ?? '');
+      setAlgemeneFout(Object.values(rest).join(' '));
+      setBezig(false);
+      if (onderwerpFout) onderwerpRef.current?.focus();
+      else foutRef.current?.focus();
+      return;
+    }
     klaar(
       `Je agendapunt "${onderwerp.trim()}" is aangedragen voor ${overleg.naam.toLowerCase()} van ${voluit(datum)}. Het programmateam laat je weten of het op de agenda komt.`,
     );
@@ -65,12 +78,18 @@ export const AgendapuntFormulier = ({ overleggen, overlegId: beginOverleg, datum
   return (
     <form className="mijninkomen-agendapunt" onSubmit={verstuur} noValidate aria-labelledby="agendapunt-kop">
       <h3 id="agendapunt-kop" ref={kopRef} tabIndex={-1} className="mijninkomen-actie-form__kop">
-        Agendapunt aandragen <VoorbeeldLabel />
+        Agendapunt aandragen
       </h3>
       <p className="mijninkomen-formulier__uitleg">
         Het programmateam maakt de agenda. Draag je punt uiterlijk een week voor het overleg aan. Je hoort of het op de
         agenda komt. Velden met een * zijn verplicht.
       </p>
+      {algemeneFout && (
+        <p ref={foutRef} tabIndex={-1} role="alert" className="mijninkomen-formulier__fout">
+          <span aria-hidden="true">⚠ </span>
+          {algemeneFout}
+        </p>
+      )}
       <div className="mijninkomen-agendapunt__twee">
         <div className="mijninkomen-formulier__veld">
           <label htmlFor="ap-overleg" className="mijninkomen-formulier__label">
@@ -171,8 +190,8 @@ export const AgendapuntFormulier = ({ overleggen, overlegId: beginOverleg, datum
         />
       </div>
       <div className="mijninkomen-button-group">
-        <Button type="submit" purpose="primary">
-          Agendapunt aandragen
+        <Button type="submit" purpose="primary" aria-disabled={bezig || undefined}>
+          {bezig ? 'Bezig met aandragen…' : 'Agendapunt aandragen'}
         </Button>
         <Button type="button" purpose="subtle" onClick={() => klaar()}>
           Annuleren

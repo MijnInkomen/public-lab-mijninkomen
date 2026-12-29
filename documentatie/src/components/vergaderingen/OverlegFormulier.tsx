@@ -1,9 +1,9 @@
 import { Button } from '@nl-design-system-candidate/button-react/css';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { vandaag, voluit } from './datums';
-import { voegOverlegToe } from './opslag';
+import { Opslagfout, voegOverlegToe } from './opslag';
 
-type Fouten = Partial<Record<'naam' | 'datum', string>>;
+type Fouten = Partial<Record<'naam' | 'datum' | 'algemeen', string>>;
 
 /** Een los overleg toevoegen aan de agenda, bijvoorbeeld een refinement. */
 export const OverlegFormulier = ({ klaar }: { klaar: (melding?: string) => void }) => {
@@ -14,26 +14,40 @@ export const OverlegFormulier = ({ klaar }: { klaar: (melding?: string) => void 
   const [wie, setWie] = useState('De MijnInkomen-community');
   const [waarover, setWaarover] = useState('');
   const [fouten, setFouten] = useState<Fouten>({});
+  const [bezig, setBezig] = useState(false);
   const kopRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => kopRef.current?.focus(), []);
 
-  const verstuur = (event: FormEvent) => {
+  const toonFouten = (nieuweFouten: Fouten) => {
+    setFouten(nieuweFouten);
+    const eersteFout = (['naam', 'datum'] as const).find((veld) => nieuweFouten[veld]);
+    if (eersteFout) document.getElementById(`no-${eersteFout}`)?.focus();
+    else if (nieuweFouten.algemeen) document.getElementById('no-algemeen-fout')?.focus();
+  };
+
+  const verstuur = async (event: FormEvent) => {
     event.preventDefault();
+    if (bezig) return;
     const nieuweFouten: Fouten = {};
     if (!naam.trim()) nieuweFouten.naam = 'Geef het overleg een naam.';
     if (!datum) nieuweFouten.datum = 'Kies een datum.';
-    setFouten(nieuweFouten);
-    const eersteFout = (['naam', 'datum'] as const).find((veld) => nieuweFouten[veld]);
-    if (eersteFout) {
-      document.getElementById(`no-${eersteFout}`)?.focus();
-      return;
+    if (Object.keys(nieuweFouten).length > 0) return toonFouten(nieuweFouten);
+
+    setBezig(true);
+    setFouten({});
+    try {
+      await voegOverlegToe({ naam: naam.trim(), datum, tijd, waar, wie, waarover: waarover.trim() });
+    } catch (e) {
+      // Fouten bij naam of datum tonen we bij het veld, de rest (tijd, waar, wie, geen rechten) bovenaan.
+      const { naam: naamFout, datum: datumFout, ...rest } = e instanceof Opslagfout ? e.fouten : { algemeen: 'Er ging iets mis.' };
+      setBezig(false);
+      return toonFouten({ naam: naamFout, datum: datumFout, algemeen: Object.values(rest).join(' ') || undefined });
     }
-    voegOverlegToe({ naam: naam.trim(), datum, tijd, waar, wie, waarover: waarover.trim() });
     klaar(`"${naam.trim()}" staat nu in de agenda op ${voluit(datum)}.`);
   };
 
-  const verplicht = (veld: keyof Fouten) => ({
+  const verplicht = (veld: 'naam' | 'datum') => ({
     'aria-required': true,
     'aria-invalid': fouten[veld] ? true : undefined,
     'aria-describedby': fouten[veld] ? `no-${veld}-fout` : undefined,
@@ -42,7 +56,7 @@ export const OverlegFormulier = ({ klaar }: { klaar: (melding?: string) => void 
 
   const Fout = ({ veld }: { veld: keyof Fouten }) =>
     fouten[veld] ? (
-      <p id={`no-${veld}-fout`} className="mijninkomen-formulier__fout">
+      <p id={`no-${veld}-fout`} className="mijninkomen-formulier__fout" tabIndex={veld === 'algemeen' ? -1 : undefined}>
         <span aria-hidden="true">⚠ </span>
         {fouten[veld]}
       </p>
@@ -56,6 +70,7 @@ export const OverlegFormulier = ({ klaar }: { klaar: (melding?: string) => void 
       <p className="mijninkomen-formulier__uitleg">
         Bijvoorbeeld een refinement met de community. Velden met een * zijn verplicht.
       </p>
+      <Fout veld="algemeen" />
       <div className="mijninkomen-agendapunt__twee">
         <div className="mijninkomen-formulier__veld">
           <label htmlFor="no-naam" className="mijninkomen-formulier__label">
@@ -112,8 +127,8 @@ export const OverlegFormulier = ({ klaar }: { klaar: (melding?: string) => void 
         />
       </div>
       <div className="mijninkomen-button-group">
-        <Button type="submit" purpose="primary">
-          Overleg opslaan
+        <Button type="submit" purpose="primary" aria-disabled={bezig || undefined}>
+          {bezig ? 'Bezig met opslaan…' : 'Overleg opslaan'}
         </Button>
         <Button type="button" purpose="subtle" onClick={() => klaar()}>
           Annuleren

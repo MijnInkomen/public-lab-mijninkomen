@@ -5,8 +5,8 @@ process.loadEnvFile("../.env");
 
 const websiteURL = `http://localhost:${process.env.SITE_PORT}`;
 
-// De echte beveiliging is de 401 van Nginx op het JSON-bestand. Het verborgen menu-item is alleen gemak,
-// want een pagina in de build blijft openbaar bereikbaar.
+// De echte beveiliging is de 401 van Nginx op de vergader-api (en op de startgegevens). Het verborgen menu-item
+// is alleen gemak, want een pagina in de build blijft openbaar bereikbaar.
 test("zonder login zijn de agenda's afgeschermd en staat Vergaderingen niet in het menu", async ({
   page,
   request,
@@ -18,6 +18,16 @@ test("zonder login zijn de agenda's afgeschermd en staat Vergaderingen niet in h
 
   expect(
     (await request.get(`${websiteURL}/community/vergaderingen.json`)).status(),
+  ).toBe(401);
+  expect((await request.get(`${websiteURL}/api/vergaderingen`)).status()).toBe(
+    401,
+  );
+  expect(
+    (
+      await request.post(`${websiteURL}/api/vergaderingen/agendapunten`, {
+        data: {},
+      })
+    ).status(),
   ).toBe(401);
 
   await page.goto(`${websiteURL}/vergaderingen/`);

@@ -1,29 +1,24 @@
 import { useEffect, useSyncExternalStore } from 'react';
-import { naarDatum, naarIso, plusDagen, vandaag } from './datums';
-import type { Agendapunt, Moment, Overleg, Vergaderingen } from './types';
+import { naarDatum, naarIso } from './datums';
+import type { Fouten, Moment, NieuwAgendapunt, NieuwOverleg, Overleg, Vergaderingen } from './types';
 
-// Aangedragen agendapunten en toegevoegde overleggen staan, net als in het prototype, alleen in het geheugen
-// van de browser. Na herladen zijn ze weg. Voor echt opslaan is een API nodig.
+// Alles staat in de database van de vergader-api (/api/vergaderingen). Nginx laat alleen ingelogde leden door.
+// Wat je aandraagt of toevoegt, gaat eerst naar de API; pas als die het heeft opgeslagen, komt het op de pagina.
 
-interface Stand {
-  overleggen: Overleg[];
-  losseMomenten: Moment[];
-  agendapunten: Agendapunt[];
-  verslagen: Vergaderingen['verslagen'];
-}
-
-let stand: Stand | undefined;
+let stand: Vergaderingen | undefined;
 let laden: Promise<void> | undefined;
-let volgendId = 1;
 const luisteraars = new Set<() => void>();
-const verander = (nieuw: Partial<Stand>) => {
+const verander = (nieuw: Partial<Vergaderingen>) => {
   stand = { ...stand!, ...nieuw };
   luisteraars.forEach((luisteraar) => luisteraar());
 };
 
 export const isLosOverleg = (id: string) => id.startsWith('los-');
 
-/** Alle keren dat er overleg is tussen twee datums, op volgorde. */
+/**
+ * Alle keren dat er overleg is tussen twee datums, op volgorde.
+ * De vergader-api rekent op dezelfde manier (vergader-api/src/datums.ts): houd die twee gelijk.
+ */
 export const momentenTussen = (van: string, tot: string, overleggen: Overleg[], losse: Moment[] = []): Moment[] => {
   const begin = naarDatum(van);
   const eind = naarDatum(tot);
@@ -43,6 +38,8 @@ export const momentenTussen = (van: string, tot: string, overleggen: Overleg[], 
         if (herhaling.maanden && !herhaling.maanden.includes(maand.getMonth() + 1)) continue;
         const dag = new Date(maand);
         dag.setDate(1 + ((herhaling.weekdag - dag.getDay() + 7) % 7) + (herhaling.n - 1) * 7);
+        // Een vijfde dinsdag bestaat niet in elke maand: dan valt de dag in de volgende maand.
+        if (dag.getMonth() !== maand.getMonth()) continue;
         if (dag >= begin && dag <= eind) momenten.push({ datum: naarIso(dag), overleg });
       }
     }
@@ -50,21 +47,13 @@ export const momentenTussen = (van: string, tot: string, overleggen: Overleg[], 
   return momenten.sort((a, b) => a.datum.localeCompare(b.datum));
 };
 
-// De inhoud staat bewust niet in de build: alles in de build is openbaar. Nginx geeft dit bestand alleen na inloggen vrij.
 const haalOp = () =>
-  (laden ??= fetch('/community/vergaderingen.json')
+  (laden ??= fetch('/api/vergaderingen', { credentials: 'same-origin' })
     .then((antwoord) => {
       if (!antwoord.ok) throw new Error('Niet ingelogd');
       return antwoord.json() as Promise<Vergaderingen>;
     })
-    .then((gegevens) => {
-      const komend = momentenTussen(vandaag(), plusDagen(vandaag(), 120), gegevens.overleggen);
-      const agendapunten = gegevens.agendapunten.flatMap((punt) => {
-        const datum = punt.datum ?? komend.find((moment) => moment.overleg.id === punt.overlegId)?.datum;
-        return datum ? [{ ...punt, datum, id: volgendId++ }] : [];
-      });
-      verander({ overleggen: gegevens.overleggen, losseMomenten: [], agendapunten, verslagen: gegevens.verslagen });
-    }));
+    .then((gegevens) => verander(gegevens)));
 
 /** De gegevens van de vergaderingen. Lukt het ophalen niet, dan gaat de bezoeker naar het inlogscherm. */
 export const useVergaderingen = () => {
@@ -82,35 +71,51 @@ export const useVergaderingen = () => {
   );
 };
 
-export const draagAgendapuntAan = (punt: Omit<Agendapunt, 'id'>) =>
-  verander({ agendapunten: [...stand!.agendapunten, { ...punt, id: volgendId++ }] });
+/** Lukt het niet, dan komen de meldingen per veld terug, of onder "algemeen" als het geen veld is. */
+export class Opslagfout extends Error {
+  constructor(readonly fouten: Fouten) {
+    super(Object.values(fouten)[0] ?? 'Er ging iets mis');
+  }
+}
 
-export const voegOverlegToe = (gegevens: {
-  naam: string;
-  datum: string;
-  tijd: string;
-  waar: string;
-  wie: string;
-  waarover: string;
-}) =>
-  verander({
-    losseMomenten: [
-      ...stand!.losseMomenten,
-      {
-        datum: gegevens.datum,
-        overleg: {
-          id: `los-${volgendId++}`,
-          naam: gegevens.naam,
-          kort: gegevens.naam,
-          wie: gegevens.wie,
-          hoeVaak: 'Eenmalig',
-          tijd: gegevens.tijd,
-          waar: gegevens.waar,
-          herhaling: { soort: 'nde-weekdag', n: 1, weekdag: 1, maanden: [] },
-          agenda: gegevens.waarover ? [gegevens.waarover] : ['De agenda volgt'],
-        },
-      },
-    ],
-  });
+const verstuur = async <T>(pad: string, inhoud: object): Promise<T> => {
+  let antwoord: Response;
+  try {
+    antwoord = await fetch(pad, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(inhoud),
+    });
+  } catch {
+    throw new Opslagfout({ algemeen: 'Er is geen verbinding. Probeer het opnieuw.' });
+  }
+  if (antwoord.ok) return antwoord.json() as Promise<T>;
 
-export const overlegLink = (id: string, datum: string) => `/vergaderingen/overleg/?id=${id}&datum=${datum}`;
+  if (antwoord.status === 401) {
+    window.location.assign('/inloggen/');
+    throw new Opslagfout({ algemeen: 'Je bent niet meer ingelogd.' });
+  }
+  if (antwoord.status === 403) throw new Opslagfout({ algemeen: 'Alleen een beheerder kan een overleg toevoegen.' });
+  if (antwoord.status === 422) {
+    const { fouten } = (await antwoord.json()) as { fouten: Fouten };
+    throw new Opslagfout(fouten);
+  }
+  throw new Opslagfout({ algemeen: 'Opslaan is niet gelukt. Probeer het later opnieuw.' });
+};
+
+export const draagAgendapuntAan = async (punt: NieuwAgendapunt) => {
+  const { agendapunt } = await verstuur<{ agendapunt: Vergaderingen['agendapunten'][number] }>(
+    '/api/vergaderingen/agendapunten',
+    punt,
+  );
+  verander({ agendapunten: [...stand!.agendapunten, agendapunt] });
+};
+
+export const voegOverlegToe = async (overleg: NieuwOverleg) => {
+  const { moment } = await verstuur<{ moment: Moment }>('/api/vergaderingen/overleggen', overleg);
+  verander({ losseMomenten: [...stand!.losseMomenten, moment] });
+};
+
+export const overlegLink = (id: string, datum: string) =>
+  `/vergaderingen/overleg/?id=${encodeURIComponent(id)}&datum=${datum}`;

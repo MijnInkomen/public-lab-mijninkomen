@@ -22,15 +22,29 @@ export interface Moment {
 
 export type Doel = 'Informeren' | 'Meedenken' | 'Besluiten';
 
-export interface Agendapunt {
-  id: number;
+export interface NieuwAgendapunt {
   overlegId: string;
   datum: string;
   onderwerp: string;
   toelichting: string;
   doel: Doel;
   minuten: number;
+}
+
+export interface Agendapunt extends NieuwAgendapunt {
+  id: string;
   door: string;
+  /** Heb jij dit punt aangedragen? */
+  vanMij: boolean;
+}
+
+export interface NieuwOverleg {
+  naam: string;
+  datum: string;
+  tijd: string;
+  waar: string;
+  wie: string;
+  waarover: string;
 }
 
 export interface Verslag {
@@ -43,9 +57,16 @@ export interface Verslag {
   acties: { actie: string; eigenaar: string; streefdatum: string }[];
 }
 
+/** Wat GET /api/vergaderingen teruggeeft. */
 export interface Vergaderingen {
   overleggen: Overleg[];
-  /** Voorbeeldpunten zonder datum horen bij de eerstvolgende keer van dat overleg. */
-  agendapunten: (Omit<Agendapunt, 'id' | 'datum'> & { datum?: string })[];
+  /** Losse overleggen, zoals een refinement, die een beheerder heeft toegevoegd. */
+  losseMomenten: Moment[];
+  agendapunten: Agendapunt[];
   verslagen: Verslag[];
+  /** Mag deze bezoeker overleggen toevoegen? */
+  isBeheerder: boolean;
 }
+
+/** Per veld een melding van de API, bijvoorbeeld { onderwerp: 'Vul het onderwerp in.' }. */
+export type Fouten = Record<string, string>;
