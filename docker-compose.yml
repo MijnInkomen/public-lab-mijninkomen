@@ -21,6 +21,7 @@ services:
       - toegang-api
       - roadmap-api
       - innovatie-api
+      - vergader-api
 
   # Keycloak regelt accounts, wachtwoorden, de code uit de app (tweestapsverificatie) en rollen.
   keycloak:
@@ -165,6 +166,34 @@ services:
     volumes:
       - ./community:/data:ro
 
+  # Backend van de vergaderondersteuning: overleggen, agendapunten en verslagen.
+  vergader-api:
+    build: ./vergader-api
+    environment:
+      DATABASE_URL: postgres://vergader:${VERGADER_DB_PASSWORD}@vergader-db/vergader
+      # Bij de eerste start vult de API de lege database met de vaste overleggen uit dit bestand.
+      STARTGEGEVENS: /data/vergaderingen.json
+    volumes:
+      - ./community:/data:ro
+    depends_on:
+      vergader-db:
+        condition: service_healthy
+
+  # Database van de vergader-api.
+  vergader-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: vergader
+      POSTGRES_USER: vergader
+      POSTGRES_PASSWORD: ${VERGADER_DB_PASSWORD}
+    volumes:
+      - vergader-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vergader"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   # API van de roadmap (gebouwd door een teamgenoot).
   roadmap-api:
     build: ./roadmap-api
@@ -207,3 +236,4 @@ volumes:
   postgres-data:
   toegang-data:
   roadmap-data:
+  vergader-data:
