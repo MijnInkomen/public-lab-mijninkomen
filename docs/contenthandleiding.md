@@ -18,13 +18,13 @@ Alle paden beginnen vanaf de hoofdmap van de repository.
 | Homepage: blok "Waarom samen?" | `documentatie/src/components/home/content.ts` (onderdeel `waarom`) | Tekst tussen de quotes aanpassen. |
 | Homepage: deelnemende gemeenten en logo's | `documentatie/src/components/home/content.ts` (onderdeel `deelnemers`). De logo's staan in `documentatie/static/img/gemeenten/`. | Naam tussen de quotes aanpassen. Voor een nieuwe gemeente heb je ook een logo nodig. |
 | Homepage: blok "Recent bijgewerkt" | `documentatie/src/components/home/content.ts` (lijst `projecten`) | Naam, status en datum aanpassen. Let op: dit zijn nu voorbeeldgegevens. |
-| Homepage: blok webinar en de datums | `documentatie/src/components/home/content.ts` (onderdeel `webinar` en lijst `webinarDatums`) | Tekst of datum (JJJJ-MM-DD) aanpassen. |
+| Homepage: blok webinar en de datums | `documentatie/src/components/home/content.ts` (onderdeel `webinar` en lijst `webinarDatums`) | Tekst tussen de quotes aanpassen. Een datum toevoegen doe je samen met een developer. Zie [Een webinardatum toevoegen](#een-webinardatum-toevoegen). |
 | Menu bovenaan | `documentatie/navConfig.ts` | Alleen de tekst achter `label:` aanpassen. |
 | Footer (onderkant van elke pagina) | `documentatie/footerConfig.ts` | Alleen de tekst achter `label:`, `title:`, `html:` en `copyright:` aanpassen. |
 | Pagina Contact | `documentatie/src/components/contact/content.ts` | Tekst tussen de quotes aanpassen. |
 | Pagina Initiatief melden | `documentatie/src/components/initiatief/content.ts` | Alleen teksten zoals `label`, `omschrijving` en `fout`. Verander nooit een `waarde`. |
 | Pagina Meer weten | `documentatie/src/pages/meer-weten.md` | Markdown-pagina. Zie [hoofdstuk 3](#3-een-tekst-op-een-pagina-aanpassen-md-bestanden). |
-| Pagina Webinar | `documentatie/src/pages/meer-weten/webinar.md` | Markdown-pagina. |
+| Pagina Webinar: titel en aanmeldformulier | `documentatie/src/components/webinar/content.ts` | Alleen bepaalde teksten tussen de quotes. Zie [De pagina Webinar aanpassen](#de-pagina-webinar-aanpassen). |
 | Pagina Communitylid worden | `documentatie/src/pages/meer-weten/communitylid.md` | Markdown-pagina. |
 | Privacyverklaring | `documentatie/src/pages/privacy.md` | Markdown-pagina. |
 | Pagina Inloggen | `documentatie/src/pages/inloggen.md` | Markdown-pagina. |
@@ -69,7 +69,7 @@ hide_table_of_contents: true
 
 ### Stappen
 
-1. Open het bestand op GitHub, bijvoorbeeld `documentatie/src/pages/meer-weten/webinar.md`.
+1. Open het bestand op GitHub, bijvoorbeeld `documentatie/src/pages/meer-weten/communitylid.md`.
 2. Klik rechtsboven op het **potloodje** (Edit this file).
 3. Pas de tekst **onder** de front matter aan. De regel met `#` is de titel die bezoekers op de pagina zien.
 4. Wil je ook de naam in het tabblad veranderen? Pas dan de tekst achter `title:` aan.
@@ -132,9 +132,32 @@ De datums staan in de lijst `webinarDatums`:
 const webinarDatums = ['2026-07-08', '2026-09-09', '2026-10-14', '2026-11-11', '2026-12-09', '2027-01-13'];
 ```
 
-1. Zet een nieuwe datum achteraan in de lijst, in de vorm `'JJJJ-MM-DD'`.
-2. Zet er een komma voor.
-3. Zet de datums op volgorde van vroeg naar laat. De homepage toont de eerste datum die vandaag of later is.
+De homepage en het aanmeldformulier op de pagina Webinar gebruiken allebei deze lijst.
+
+**Let op:** dezelfde datums staan ook in een tweede bestand: `toegang-api/src/webinar.ts` (lijst `WEBINAR_DATUMS`). Dat bestand controleert de aanmeldingen. De twee lijsten moeten gelijk zijn. Het tweede bestand hoef je **niet** zelf aan te passen. Dat doet een developer, want daarna moet ook de API opnieuw gebouwd worden.
+
+1. Vraag een developer om de nieuwe datum toe te voegen aan `WEBINAR_DATUMS` in `toegang-api/src/webinar.ts`. Wacht tot dat klaar is. Anders kunnen bezoekers de datum wel kiezen, maar krijgen ze een foutmelding als ze zich aanmelden.
+2. Open `documentatie/src/components/home/content.ts` en klik op het **potloodje**.
+3. Zet de nieuwe datum in de lijst `webinarDatums`, in de vorm `'JJJJ-MM-DD'`. Zet een komma tussen de datums.
+4. Zet de datums op volgorde van vroeg naar laat. De homepage toont de eerste datum die vandaag of later is.
+5. Sla op zoals in [hoofdstuk 7](#7-je-wijziging-opslaan-en-controleren) staat.
+
+Oude datums hoef je niet weg te halen. De site laat die vanzelf niet meer zien.
+
+### De pagina Webinar aanpassen
+
+De teksten van deze pagina staan in twee bestanden:
+
+| Wat wil je aanpassen? | Bestand | Onderdeel |
+| --- | --- | --- |
+| De titel bovenaan de pagina | `documentatie/src/components/webinar/content.ts` | `pagina`, de tekst achter `titel:` |
+| De kop boven het formulier | `documentatie/src/components/webinar/content.ts` | `pagina`, de tekst achter `formulierTitel:` |
+| De knop, het bedankje en andere teksten van het formulier | `documentatie/src/components/webinar/content.ts` | `formulier` |
+| De namen van de velden en de foutmeldingen | `documentatie/src/components/webinar/content.ts` | `velden`, alleen de tekst achter `label:`, `omschrijving:` en `fout:` |
+| De uitleg onder de titel | `documentatie/src/components/home/content.ts` | `webinar`, de tekst achter `tekst:`. Deze tekst staat ook op de homepage. |
+
+- Verander in `velden` nooit de tekst achter `naam:` of `type:`, ook al staat die tussen quotes. Dan werkt het formulier niet meer.
+- De naam in het tabblad van de browser staat in `documentatie/src/pages/meer-weten/webinar.tsx`. Vraag een developer om die aan te passen.
 
 ### Een deelnemende gemeente toevoegen
 
@@ -318,7 +341,9 @@ Let op:
 | Een regel `---` weggehaald in een `.md`-bestand | De instellingen van de pagina werken niet meer. De front matter staat dan als tekst op de pagina. | Zet de regel `---` terug, boven en onder de front matter. |
 | Een losse `{`, `}` of `<` in een `.md`-bestand | De site kan niet meer gebouwd worden. | Haal het teken weg of schrijf het anders. |
 | Een `import`-regel aangepast in `huidig.mdx` of `toekomst.mdx` | De kaarten met ontwikkelingen verdwijnen, of de site kan niet meer gebouwd worden. | Laat de regels die beginnen met `import` en de regels met `<CardGroup>` en `<PubliekeFeatures` staan. |
-| Een webinardatum in de verkeerde vorm (bijv. `'9-12-2026'`) | De homepage toont de verkeerde datum. | Gebruik altijd `'JJJJ-MM-DD'`, bijvoorbeeld `'2026-12-09'`. |
+| Een webinardatum in de verkeerde vorm (bijv. `'9-12-2026'`) | Op de homepage en in het aanmeldformulier kan "Invalid Date" staan in plaats van de datum. | Gebruik altijd `'JJJJ-MM-DD'`, bijvoorbeeld `'2026-12-09'`. |
+| Een webinardatum staat alleen in `documentatie/src/components/home/content.ts` | Bezoekers kunnen de datum kiezen, maar krijgen bij het aanmelden de melding "Kies een datum uit de lijst." | Vraag een developer om de datum ook in `toegang-api/src/webinar.ts` te zetten. |
+| Een `naam` aangepast bij `velden` in `documentatie/src/components/webinar/content.ts` | Aanmelden voor een webinar werkt niet meer. | Zet de oude naam terug. Pas alleen `label`, `omschrijving` en `fout` aan. |
 | `slug` in `projecten` past niet bij de bestandsnaam | De link op de homepage leidt naar een pagina die niet bestaat. | Maak de `slug` precies gelijk aan de bestandsnaam zonder `.md`. |
 | Epic zonder label `Epic` of `publiek` | De ontwikkeling komt niet op de site. | Voeg beide labels toe. |
 | Beschrijving van een epic niet in TOML-vorm | De kaart toont "Deze Epic moet nog uitgewerkt worden door het team". | Zet de regels `beschrijving = "..."` en `gebruikers = [...]` in de beschrijving. |
