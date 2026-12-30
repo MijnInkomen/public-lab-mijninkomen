@@ -150,6 +150,7 @@ Ik gebruik de nummers van de heuristieken van Nielsen (2024): H1 zichtbaarheid v
 ### 15. De assistent Bij
 
 - **Probleem:** ik wilde het platform persoonlijker maken, en mensen helpen die iets snel willen weten, zoals hun deadlines van deze week.
+- **Aanleiding:** het idee van een assistent had ik al langer. De vergelijking met Alkemio (adviesrapport, december) gaf me de laatste zet. Ik wilde dat MijnInkomen echt een sterk platform is, en keek daarom wat Alkemio heeft en MijnInkomen nog niet. Eén daarvan: Alkemio heeft AI-assistenten (Virtual Contributors). Het prototype is de lat voor elk platform, dus moet het ook laten zien wat MijnInkomen met een assistent zou kunnen. Zo heb ik MijnInkomen nog een stap hoger getild, en op eigen initiatief Bij toegevoegd.
 - **Wat ik overwoog:** een poppetje of een dier; als dier eerst een bij, toen een bever, en daarna toch de bij.
 - **Mijn keuze:** een bij, in het geel van het logo. Een dier staat voor iedereen, zonder dat je kiest hoe een persoon eruitziet. Een bijenvolk werkt samen aan één doel, net als de gemeenten. Bovenin het venster staat dat het een voorbeeld is met vaste antwoorden. Het venster kun je groter maken en sluiten met een kruisje.
 - **Onderbouwing:** H10: snelle hulp in gewone taal. H2: vragen stellen zoals je dat normaal doet. H8: de bij zit rustig in de hoek en opent alleen als je erop klikt. Eerlijk zijn over wat het wel en niet kan, past bij betrouwbaar ontwerpen voor de overheid.
