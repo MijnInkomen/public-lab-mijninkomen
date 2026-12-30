@@ -91,12 +91,19 @@ export const webinar = {
   link: 'Lees meer over het webinar',
 };
 
+/**
+ * De datums van de webinars (JJJJ-MM-DD), voor de homepage en het aanmeldformulier.
+ * Houd gelijk met WEBINAR_DATUMS in toegang-api/src/webinar.ts, anders weigert de API een aanmelding.
+ */
 const webinarDatums = ['2026-07-08', '2026-09-09', '2026-10-14', '2026-11-11', '2026-12-09', '2027-01-13'];
 
 // Datum in Nederland als JJJJ-MM-DD. Een webinar van vandaag telt nog als komend.
 const vandaag = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
 
 export const volgendWebinar = (datums = webinarDatums, datum = vandaag()) => datums.find((d) => d >= datum);
+
+/** Alle webinars die nog komen: de keuzes in het aanmeldformulier. */
+export const komendeWebinars = (datums = webinarDatums, datum = vandaag()) => datums.filter((d) => d >= datum);
 
 export const datumVoluit = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('nl-NL', {
