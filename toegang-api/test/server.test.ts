@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { after, before, beforeEach, test } from 'node:test';
+import { after, afterEach, before, beforeEach, mock, test } from 'node:test';
 import type { AddressInfo } from 'node:net';
 import { AccountBestaatAl, EmailInGebruik, type Account, type Keycloak, type KeycloakLid } from '../src/keycloak.ts';
 import type { InitiatiefOpslag } from '../src/initiatieven-opslag.ts';
@@ -8,6 +8,8 @@ import type { Mail } from '../src/mail.ts';
 import type { OpgeslagenAanvraag, Opslag } from '../src/opslag.ts';
 import { maakServer } from '../src/server.ts';
 import type { Aanvraag } from '../src/validatie.ts';
+import type { WebinarOpslag } from '../src/webinar-opslag.ts';
+import type { WebinarAanmelding } from '../src/webinar.ts';
 
 const ID = '11111111-1111-4111-8111-111111111111';
 const aanvraagInLijst: OpgeslagenAanvraag = {
@@ -124,7 +126,24 @@ const initiatieven: InitiatiefOpslag = {
     })),
 };
 
-const server = maakServer(opslag, keycloak, mail, initiatieven);
+const webinarOpgeslagen: WebinarAanmelding[] = [];
+const webinar: WebinarOpslag = {
+  // Zoals de unieke index in de database: een dubbele aanmelding wordt overgeslagen.
+  slaAanmeldingOp: async (aanmelding) => {
+    const dubbel = webinarOpgeslagen.some(
+      ({ email, webinarDatum }) => email === aanmelding.email && webinarDatum === aanmelding.webinarDatum,
+    );
+    if (!dubbel) webinarOpgeslagen.push(aanmelding);
+  },
+  haalAanmeldingenOp: async () =>
+    webinarOpgeslagen.map((aanmelding, index) => ({
+      ...aanmelding,
+      id: `00000000-0000-4000-8000-00000000000${index}`,
+      aangemaaktOp: '2026-10-31T10:00:00Z',
+    })),
+};
+
+const server = maakServer(opslag, keycloak, mail, initiatieven, webinar);
 let adres: string;
 
 before(async () => {
@@ -146,6 +165,7 @@ beforeEach(() => {
   aanvraagEmail = 'lid@test.nl';
   soorten.clear();
   initiatievenOpgeslagen.length = 0;
+  webinarOpgeslagen.length = 0;
 });
 
 const goedeAanvraag = {
@@ -555,4 +575,60 @@ test('beheer: alleen een admin ziet de ingediende initiatieven', async () => {
   assert.equal(lijst.length, 1);
   assert.equal(lijst[0].titel, goedeMelding.titel);
   assert.equal(lijst[0].status, 'ingediend');
+});
+
+// ---------- Webinar ----------
+
+const goedeAanmelding = {
+  naam: 'Noor Bakker',
+  organisatie: 'Gemeente Zwolle',
+  email: 'Noor@Zwolle.nl',
+  datum: '2026-11-11',
+};
+
+const meldAan = (body?: object | string, method = 'POST') => initiatiefApi('/api/webinar-aanmelden', method, {}, body);
+
+/** Zet de klok van de server vast, zodat deze tests blijven werken als de webinars geweest zijn. */
+const zetVandaag = (datum: string) => {
+  mock.timers.enable({ apis: ['Date'], now: new Date(`${datum}T12:00:00Z`) });
+};
+afterEach(() => mock.timers.reset());
+
+test('webinar: een goede aanmelding wordt opgeslagen, ook zonder login', async () => {
+  zetVandaag('2026-10-31');
+  const antwoord = await meldAan(goedeAanmelding);
+
+  assert.equal(antwoord.status, 201);
+  assert.deepEqual(await antwoord.json(), { status: 'aangemeld' });
+  assert.deepEqual(webinarOpgeslagen, [
+    { naam: 'Noor Bakker', organisatie: 'Gemeente Zwolle', email: 'noor@zwolle.nl', webinarDatum: '2026-11-11' },
+  ]);
+});
+
+test('webinar: een dubbele aanmelding krijgt hetzelfde antwoord en wordt één keer opgeslagen', async () => {
+  zetVandaag('2026-10-31');
+  const eerste = await meldAan(goedeAanmelding);
+  const tweede = await meldAan(goedeAanmelding);
+
+  assert.equal(tweede.status, eerste.status);
+  assert.deepEqual(await tweede.json(), await eerste.json());
+  assert.equal(webinarOpgeslagen.length, 1);
+
+  // Een andere datum mag wel.
+  assert.equal((await meldAan({ ...goedeAanmelding, datum: '2026-12-09' })).status, 201);
+  assert.equal(webinarOpgeslagen.length, 2);
+});
+
+test('webinar: een foute aanmelding geeft per veld een fout en wordt niet opgeslagen', async () => {
+  zetVandaag('2026-11-12');
+  const antwoord = await meldAan({ ...goedeAanmelding, email: 'geen-mail' });
+
+  assert.equal(antwoord.status, 422);
+  assert.deepEqual(Object.keys((await antwoord.json()).fouten), ['email', 'datum']);
+  assert.equal(webinarOpgeslagen.length, 0);
+});
+
+test('webinar: alleen POST met geldige JSON', async () => {
+  assert.equal((await meldAan(undefined, 'GET')).status, 405);
+  assert.equal((await meldAan('{kapot')).status, 400);
 });

@@ -5,6 +5,8 @@ import type { InitiatiefOpslag } from './initiatieven-opslag.ts';
 import { controleerIndiening, controleerMelding } from './initiatieven.ts';
 import type { Opslag, Resultaat } from './opslag.ts';
 import { controleerAanvraag, controleerAccountWijziging, controleerReden, controleerWijziging, FUNCTIES } from './validatie.ts';
+import type { WebinarOpslag } from './webinar-opslag.ts';
+import { controleerWebinarAanmelding } from './webinar.ts';
 
 // Een verzoek mag maximaal 16 kB zijn, zodat niemand de server kan overbelasten met grote berichten.
 const MAX_GROOTTE = 16 * 1024;
@@ -20,6 +22,8 @@ const INITIATIEF_MELDEN = '/api/initiatieven';
 /** Niveau 2: een ingelogd lid dient een initiatief in. */
 const INITIATIEF_INDIENEN = '/api/initiatieven/community';
 const INITIATIEVEN_BEHEER = '/api/beheer/initiatieven';
+/** Niveau 1: iedereen kan zich aanmelden voor een webinar. */
+const WEBINAR_AANMELDEN = '/api/webinar-aanmelden';
 
 // Vertaalt een resultaat uit de database naar een HTTP-statuscode en een melding.
 const MELDINGEN: Record<Exclude<Resultaat, 'gelukt'>, [number, string]> = {
@@ -74,7 +78,13 @@ const stuurFout = (antwoord: ServerResponse, fout: unknown) => {
   stuurJson(antwoord, 500, { fout: 'Er ging iets mis. Probeer het later opnieuw' });
 };
 
-export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail, initiatieven: InitiatiefOpslag) => {
+export const maakServer = (
+  opslag: Opslag,
+  keycloak: Keycloak,
+  mail: Mail,
+  initiatieven: InitiatiefOpslag,
+  webinar: WebinarOpslag,
+) => {
   /**
    * De rollen in de login kunnen tot een minuut oud zijn. Daarom vraagt de API de rollen
    * bij elk verzoek aan Keycloak: zo werkt een rolwijziging direct door.
@@ -217,6 +227,19 @@ export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail, initi
     return stuurJson(antwoord, 201, { status: 'ingediend' });
   };
 
+  /** Niveau 1: aanmelden voor een webinar. Iedereen mag dit, ook zonder account. */
+  const verwerkWebinarAanmelding = async (verzoek: IncomingMessage, antwoord: ServerResponse) => {
+    const post = await leesPost(verzoek, antwoord);
+    if (!post) return undefined;
+
+    const { aanmelding, fouten } = controleerWebinarAanmelding(post.invoer);
+    if (!aanmelding) return stuurJson(antwoord, 422, { fouten });
+
+    await webinar.slaAanmeldingOp(aanmelding);
+    // Ook bij een dubbele aanmelding: zo verraadt het antwoord niet welke e-mailadressen bekend zijn.
+    return stuurJson(antwoord, 201, { status: 'aangemeld' });
+  };
+
   const verwerkAanvraag = async (verzoek: IncomingMessage, antwoord: ServerResponse) => {
     if (verzoek.method !== 'POST') {
       antwoord.setHeader('Allow', 'POST');
@@ -301,6 +324,7 @@ export const maakServer = (opslag: Opslag, keycloak: Keycloak, mail: Mail, initi
       if (pad === ACCOUNT) return await verwerkAccount(verzoek, antwoord);
       if (pad === INITIATIEF_MELDEN) return await verwerkMelding(verzoek, antwoord);
       if (pad === INITIATIEF_INDIENEN) return await verwerkIndiening(verzoek, antwoord);
+      if (pad === WEBINAR_AANMELDEN) return await verwerkWebinarAanmelding(verzoek, antwoord);
       if (pad.startsWith('/api/beheer/')) return await verwerkBeheer(verzoek, antwoord, pad);
       return stuurJson(antwoord, 404, { fout: 'Niet gevonden' });
     } catch (fout) {
