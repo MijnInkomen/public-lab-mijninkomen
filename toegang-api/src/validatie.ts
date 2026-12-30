@@ -25,7 +25,8 @@ const MAX_LENGTE = 200;
 const E_MAILADRES = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Datum van vandaag in Nederlandse tijd, als JJJJ-MM-DD ('sv-SE' geeft precies dat formaat).
-const vandaagInNederland = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
+// Ook gebruikt in webinar.ts, daarom export.
+export const vandaagInNederland = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
 
 /** Een datumkiezer stuurt JJJJ-MM-DD. Geeft die terug als de datum echt bestaat. */
 export const leesDatum = (tekst: string) => {
