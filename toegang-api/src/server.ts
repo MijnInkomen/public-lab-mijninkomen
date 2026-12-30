@@ -24,6 +24,7 @@ const INITIATIEF_INDIENEN = '/api/initiatieven/community';
 const INITIATIEVEN_BEHEER = '/api/beheer/initiatieven';
 /** Niveau 1: iedereen kan zich aanmelden voor een webinar. */
 const WEBINAR_AANMELDEN = '/api/webinar-aanmelden';
+const WEBINAR_BEHEER = '/api/beheer/webinar-aanmeldingen';
 
 // Vertaalt een resultaat uit de database naar een HTTP-statuscode en een melding.
 const MELDINGEN: Record<Exclude<Resultaat, 'gelukt'>, [number, string]> = {
@@ -271,6 +272,10 @@ export const maakServer = (
 
     if (pad === INITIATIEVEN_BEHEER && verzoek.method === 'GET') {
       return stuurJson(antwoord, 200, { initiatieven: await initiatieven.haalInitiatievenOp() });
+    }
+
+    if (pad === WEBINAR_BEHEER && verzoek.method === 'GET') {
+      return stuurJson(antwoord, 200, { aanmeldingen: await webinar.haalAanmeldingenOp() });
     }
 
     if (pad === LIJST && verzoek.method === 'GET') {

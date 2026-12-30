@@ -632,3 +632,17 @@ test('webinar: alleen POST met geldige JSON', async () => {
   assert.equal((await meldAan(undefined, 'GET')).status, 405);
   assert.equal((await meldAan('{kapot')).status, 400);
 });
+
+test('beheer: alleen een admin ziet de webinaraanmeldingen', async () => {
+  zetVandaag('2026-10-31');
+  await meldAan(goedeAanmelding);
+
+  assert.equal((await roep('/api/beheer/webinar-aanmeldingen', '')).status, 403);
+  assert.equal((await roep('/api/beheer/webinar-aanmeldingen', '', 'GET', 'communitylid')).status, 403);
+  const antwoord = await roep('/api/beheer/webinar-aanmeldingen', '', 'GET', 'admin');
+  assert.equal(antwoord.status, 200);
+  const { aanmeldingen } = await antwoord.json();
+  assert.equal(aanmeldingen.length, 1);
+  assert.equal(aanmeldingen[0].email, 'noor@zwolle.nl');
+  assert.equal(aanmeldingen[0].webinarDatum, '2026-11-11');
+});
