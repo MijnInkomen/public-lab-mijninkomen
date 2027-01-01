@@ -8,6 +8,8 @@ Deze README legt stap voor stap uit hoe je het project op je laptop aan de praat
 
 Voor extra documentatie over het project of hoe het samenwerken binnen het project verloop kun je naar onze documentatie daarover in [het werkproces bestand](./docs/werkproces.md).
 
+Voor extra documentatie over het koppelen tussen de server, Jira en GitHub, kun je naar onze documentatie erover in [de koppelingdocumentatie](./docs/jira-github-koppeling.md)
+
 ---
 
 ## Inhoud
